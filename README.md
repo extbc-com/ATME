@@ -1,3 +1,13 @@
+---
+license: apache-2.0
+tags:
+- metadata
+- text-encoding
+- unicode
+- cbor
+- braille
+---
+
 # ATME
 
 ATME-1 (AI Text Metadata Encoding) puts machine-readable metadata inside an ordinary Unicode string, next to the text. A person reads the message. A program extracts the block and gets exact data, such as the time zone of a meeting or a customer ID, instead of guessing it from the words.
