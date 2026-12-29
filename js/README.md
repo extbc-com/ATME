@@ -41,6 +41,14 @@ Without a bundler, load `dist/atme.global.js` with an ordinary `<script>` tag: t
 | `anchorText(text, anchor)` | The fragment the anchor points to, or `null` |
 | `codePointIndex(text, offset)` | Converts a JavaScript offset (UTF-16) to code points. Needed for `anchor` and `position` if the text has emoji |
 
+### Shorter blocks
+
+```js
+const string = encode(text, blocks, { compress: true });
+```
+
+With `compress`, every block that gets shorter is written with the table of English fragments (specification, 8.3). It helps most with English text: a block with 250 characters becomes 40–46% shorter. Data that would not get shorter is written as usual, so the option never makes a block longer. The decoder of this library always reads such blocks. Compression is optional in the format, and a decoder without it answers `unsupported_compression`, so the option is off by default.
+
 `source.start` and `source.end` of a block are its place in the original string, in UTF-16 units. An application can use them to collapse the block or hide it from a screen reader.
 
 Data from a block is untrusted input: the CRC does not protect from forgery.
@@ -61,8 +69,9 @@ Optional features are not implemented, and the decoder answers them with an erro
 You need a Node.js version that runs TypeScript without a build.
 
 ```
-npm test                                  types, vectors, schemas, 110,000 damaged strings
+npm test                                  types, vectors, schemas, 130,000 damaged strings
 python ../reference/fuzz.py 20000 1       prepare strings for comparison with the reference
-npm run crosscheck                        compare the results with the reference
+npm run crosscheck                        compare the decoder and the encoder with the reference
 npm run registry                          update the built-in registry from docs/atme1-registry.json
+npm run fragments                         update the built-in fragment table from docs/atme1-fragments-en.json
 ```

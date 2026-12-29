@@ -17,6 +17,7 @@
   ],
   "scripts": {
     "registry": "node scripts/build-registry.ts",
+    "fragments": "node scripts/build-fragments.ts",
     "typecheck": "tsc --noEmit",
     "test": "npm run typecheck && node --test \"test/*.test.ts\"",
     "crosscheck": "node scripts/crosscheck.ts",

@@ -35,7 +35,7 @@ function fromSpec(b: any): BlockInput {
   };
 }
 
-test('88 vectors are present', () => assert.equal(vectorsFile.vectors.length, 88));
+test('98 vectors are present', () => assert.equal(vectorsFile.vectors.length, 98));
 
 for (const v of vectorsFile.vectors) {
   test(`decode ${v.id}: ${v.title}`, () => {
@@ -49,7 +49,9 @@ for (const v of vectorsFile.vectors) {
 
   if (v.mode === 'encode_decode' && v.input.alphabet === 'A12' && !UNSUPPORTED[v.id]) {
     test(`encode ${v.id}`, () => {
-      const got = encode(v.input.base_text, v.input.blocks.map(fromSpec), { messageId: v.input.blocks[0].message_id, anchorHash: false });
+      const got = encode(v.input.base_text, v.input.blocks.map(fromSpec), {
+        messageId: v.input.blocks[0].message_id, anchorHash: false, compress: v.input.blocks.some((b: any) => b.compression === 3),
+      });
       assert.equal(got, v.string);
     });
   }

@@ -15,10 +15,11 @@ const ERRORS = {
   alphabet_mismatch: 'The alphabet in the header is not the alphabet of the block.',
   reserved_nonzero: 'Reserved header fields are not zero.',
   unsupported_format: 'The data format is not supported (this library reads raw and CBOR).',
-  unsupported_compression: 'This library does not support compression.',
+  unsupported_compression: 'This kind of compression is not supported (this library reads only the fragment table).',
   too_large: 'The data is larger than allowed.',
   bad_length: 'The block length does not match the header.',
   bad_padding: 'Wrong padding bits.',
+  bad_compression: 'The compressed data is damaged.',
   bad_payload_crc: 'The data is damaged: its checksum does not match.',
   bad_payload: 'The data is not valid CBOR.',
 };
@@ -97,7 +98,7 @@ function encodeForm(event) {
       data,
       anchor: { type, start: withRange ? Number($('start').value) : 0, length: withRange ? Number($('length').value) : 0 },
       flags: ($('critical').checked ? ATME.FLAG_CRITICAL : 0) | ($('sensitive').checked ? ATME.FLAG_SENSITIVE : 0),
-    }]);
+    }], { compress: $('compress').checked });
   } catch (e) {
     if (!(e instanceof ATME.AtmeError)) throw e;
     return showEncodeError(`${ENCODE_ERRORS[e.code] ?? 'Check the form fields.'} ${e.message}`, e.code === 'schema_violation' || e.code === 'bad_payload');
@@ -156,12 +157,15 @@ function describeBlock(b, baseText) {
 
   const usable = !b.warnings.includes('invalid_anchor') && !b.warnings.includes('anchor_changed');
   const fragment = b.anchor.type === 1 || b.anchor.type === 2 ? ATME.anchorText(baseText, b.anchor) : null;
+  const symbols = b.source.end - b.source.start;
   const flags = [b.flags & ATME.FLAG_CRITICAL && 'critical', b.flags & ATME.FLAG_SENSITIVE && 'contains_sensitive_data'].filter(Boolean);
   entry.append(facts([
     ['Applies to', usable ? (ANCHORS[b.anchor.type] + (fragment === null ? '' : `: “${fragment}”`)) : 'nothing: the anchor cannot be trusted'],
     ['Place in the text', b.position],
     ['Block number', b.sequenceNo],
     ['message_id', b.messageId],
+    ['Compression', b.compression === ATME.COMPRESSION.table ? 'fragment table' : 'none'],
+    ['Block length', plural(symbols, 'symbol')],
     ...(flags.length ? [['Flags', flags.join(', ')]] : []),
   ]));
 

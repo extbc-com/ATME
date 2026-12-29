@@ -5,6 +5,7 @@ const Ajv = require('ajv/dist/2020').default;
 const docs = path.join(__dirname, '..', 'docs');
 const V = JSON.parse(fs.readFileSync(process.argv[2] ?? path.join(docs, 'atme1-test-vectors.json'), 'utf8'));
 const R = JSON.parse(fs.readFileSync(path.join(docs, 'atme1-registry.json'), 'utf8'));
+const F = JSON.parse(fs.readFileSync(path.join(docs, 'atme1-fragments-en.json'), 'utf8'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 
 const TAB = new Uint32Array(256).map((_, i) => { for (let k = 0; k < 8; k++) i = i & 1 ? (i >>> 1) ^ 0xEDB88320 : i >>> 1; return i >>> 0; });
@@ -53,13 +54,30 @@ function uncbor(b) {
 }
 const canonJson = v => Array.isArray(v) ? '[' + v.map(canonJson) + ']' : v && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonJson(v[k])) + '}' : JSON.stringify(v);
 
+// Fragment table (compression 3). Text is handled as latin1 strings and numbers as three hex digits: 12 bits each.
+const words = [...Array(256).keys()].map(i => String.fromCharCode(i)).concat(F.entries), wordNo = new Map(words.map((w, i) => [w, i]));
+assert.strictEqual(words.length, 4096); assert.strictEqual(sha(Buffer.from(words.map(w => String.fromCharCode(w.length) + w).join(''), 'latin1')), F.sha256);
+function tablePack(p) {
+  const s = p.toString('latin1'), n = s.length, dist = Array(n + 1).fill(Infinity); dist[n] = 0;
+  for (let end = n; end > 0; end--) for (let w = 1; w <= 32 && w <= end; w++) if (wordNo.has(s.slice(end - w, end))) dist[end - w] = Math.min(dist[end - w], dist[end] + 1);
+  let hex = '';
+  for (let i = 0, w; i < n; i += w) { for (w = Math.min(32, n - i); !(dist[i + w] === dist[i] - 1 && wordNo.has(s.slice(i, i + w))); w--); hex += wordNo.get(s.slice(i, i + w)).toString(16).padStart(3, '0'); }
+  return Buffer.from(hex.length % 2 ? hex + '0' : hex, 'hex');
+}
+function tableUnpack(b, length) {
+  let hex = b.toString('hex'), s = '';
+  while (s.length < length) { if (hex.length < 3) throw 'bad_compression'; s += words[parseInt(hex.slice(0, 3), 16)]; hex = hex.slice(3); }
+  if (s.length !== length || hex !== '' && hex !== '0') throw 'bad_compression';   // too long, extra bytes, bits after the last number
+  return Buffer.from(s, 'latin1');
+}
 function encodeBlock(b, name) {
   const p = b.payload_hex !== undefined ? Buffer.from(b.payload_hex, 'hex') : b.payload_format === 1 ? cbor(b.data) : Buffer.from(canonJson(b.data));
   const h = Buffer.alloc(60); h.write('ATME', 0, 'ascii'); h[4] = 1; h[6] = A[name][3]; h[7] = b.flags;
-  h.writeUInt16BE(60, 8); h.writeUInt16BE(b.metadata_type, 10); h[12] = b.payload_format; h[14] = b.anchor.type;
-  [p.length, p.length, b.anchor.start, b.anchor.length, b.sequence_no].forEach((x, i) => h.writeUInt32BE(x, 16 + 4 * i));
+  h.writeUInt16BE(60, 8); h.writeUInt16BE(b.metadata_type, 10); h[12] = b.payload_format; h[13] = b.compression ?? 0; h[14] = b.anchor.type;
+  assert([0, 3].includes(h[13])); const z = h[13] ? tablePack(p) : p;
+  [p.length, z.length, b.anchor.start, b.anchor.length, b.sequence_no].forEach((x, i) => h.writeUInt32BE(x, 16 + 4 * i));
   Buffer.from(b.message_id, 'hex').copy(h, 36); h.writeUInt32BE(crc32(p), 52); h.writeUInt32BE(crc32(h.subarray(0, 56)), 56);
-  const f = Buffer.concat([h, p]);
+  const f = Buffer.concat([h, z]);
   if (name === 'B8') return [str(toSymbols(f, name)), f];
   return [str([0xE000, A[name][2]]) + str(toSymbols(f, name)) + str([0xE001]), f];
 }
@@ -92,13 +110,14 @@ function frame(bytes, id, limit, fit) {
   if (h[6] !== id) throw 'alphabet_mismatch';
   if (h[15] || h[7] > 3) throw 'reserved_nonzero';
   if (h[12] > 2) throw 'unsupported_format';
-  if (h[13] > 1) throw 'unsupported_compression';
+  if (![0, 1, 3].includes(h[13])) throw 'unsupported_compression';
   const pl = u(16), el = u(20);
   if (pl > limit || el > limit) throw 'too_large';
   if (!h[13] && pl !== el) throw 'bad_length';
   fit(el);
   let p = Buffer.from(bytes.subarray(60, 60 + el));
-  if (h[13]) {
+  if (h[13] === 3) p = tableUnpack(p, pl);
+  if (h[13] === 1) {
     let z; try { z = zlib.inflateSync(p, { maxOutputLength: Math.max(pl, 1), info: true }); } catch { throw 'bad_compression'; }
     if (z.buffer.length !== pl || z.engine.bytesWritten !== el) throw 'bad_compression';   // size, bytes after the zlib stream
     p = z.buffer;

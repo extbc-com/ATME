@@ -6,7 +6,7 @@ import { a12, b8, random, vectorsFile } from './util.ts';
 
 const ERRORS = new Set(['too_many_blocks', 'unsupported_alphabet', 'truncated', 'bad_symbol', 'bad_magic', 'unsupported_version', 'bad_header',
   'bad_header_crc', 'alphabet_mismatch', 'reserved_nonzero', 'unsupported_format', 'unsupported_compression', 'too_large', 'bad_length',
-  'bad_padding', 'bad_payload_crc', 'bad_payload']);
+  'bad_padding', 'bad_compression', 'bad_payload_crc', 'bad_payload']);
 const POOL = [0xE000, 0xE001, 0xE002, 0xE010, 0xE011, 0xE012, 0xE013, 0xE05A, 0xE141, 0xE200, 0xF1FF, 0xF200, 0xF0000, 0xFFFFD, 0x10FFFD,
   0xD83D, 0xDC4D, 0x20, 0x0A, 0x200B, 0x41, 0x42F, 0x1F44D, 0x2841, 0x2854, 0x284D, 0x2845, 0x2800, 0x28FF, 0xB7];
 
@@ -55,6 +55,19 @@ test('30 000 damaged payloads with a correct CRC', () => {
     check((r.next() < .5 ? a12 : b8)(Uint8Array.from(p)), seen);
   }
   assert.ok(seen.get('ok')! > 1000 && seen.get('bad_payload')! > 1000, JSON.stringify([...seen]));
+});
+
+test('20 000 damaged lists of the fragment table with a correct CRC', () => {
+  const r = random(7), seen = new Map<string, number>();
+  const blocks: { payload: Buffer; encoded: Buffer }[] = vectorsFile.vectors.filter((v: any) => v.frames_hex).flatMap((v: any) => v.frames_hex.map((h: string, i: number) =>
+    ({ payload: Buffer.from(v.expected.blocks[i].payload_hex, 'hex'), encoded: Buffer.from(h, 'hex').subarray(60), compression: v.expected.blocks[i].compression })))
+    .filter((x: any) => x.compression === 3);
+  for (let i = 0; i < 20_000; i++) {
+    const { payload, encoded } = r.pick(blocks), e = [...encoded], at = r.int(e.length);
+    if (r.next() < .6) e[at] = r.int(256); else e.splice(at, r.int(3), r.int(256));
+    check((r.next() < .5 ? a12 : b8)(payload, { compression: 3, encoded: Uint8Array.from(e) }), seen);
+  }
+  assert.ok(seen.get('bad_compression')! > 1000 && seen.get('bad_payload_crc')! > 1000, JSON.stringify([...seen]));
 });
 
 test('20 000 random strings', () => {

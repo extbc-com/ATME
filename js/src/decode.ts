@@ -113,9 +113,9 @@ function readPuaBlock(input: string, start: number, maxPayloadLength: number, li
     const needed = HEADER_SYMBOLS + Math.ceil(header.encodedPayloadLength * 8 / 12);
     if (count < needed) throw new AtmeError('truncated');
     if (count > needed) throw new AtmeError('bad_length');
-    const payload = reader.read(header.encodedPayloadLength);
+    const encoded = reader.read(header.encodedPayloadLength);
     if (reader.padding !== 0) throw new AtmeError('bad_padding');
-    return { header, payload, ...readPayload(header, payload) };
+    return { header, ...readPayload(header, encoded) };
   });
   return { content, end };
 }
@@ -170,8 +170,7 @@ function readBrailleBlock(input: string, start: number, maxPayloadLength: number
     used = Math.min(used, needed);
     checkHeader(header, ALPHABET_B8, maxPayloadLength);
     if (signs.length < needed) throw new AtmeError('truncated');
-    const payload = Uint8Array.from(signs.slice(HEADER_LENGTH, needed));
-    return { header, payload, ...readPayload(header, payload) };
+    return { header, ...readPayload(header, Uint8Array.from(signs.slice(HEADER_LENGTH, needed))) };
   });
   if ('error' in content) {                             // a damaged block must not swallow the next one
     const next = findMagic(signs, used);

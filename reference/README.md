@@ -9,6 +9,7 @@ Two independent implementations of the format. They are used to check the test v
 | `gen_vectors.py` | Builds `../docs/atme1-test-vectors.json` |
 | `registry.py` | Type registry. Builds `../docs/atme1-registry.json` |
 | `fuzz.py` | Damaged strings and payloads: compares both codecs |
+| `fragments-en/` | How the table of English fragments in `../docs/atme1-fragments-en.json` was made and measured |
 | `mkfont.py` | Prototype font made of dots. Builds `../docs/atme-a12-prototype.ttf` |
 
 ## Installation
@@ -42,5 +43,7 @@ The first three commands compare the result with the files in `../docs` and do n
 2. Add a vector to `gen_vectors.py` and run `python gen_vectors.py --write`. The script lists the added, removed and changed vectors.
 3. For the registry, run `python registry.py --write`; for the font, `python mkfont.py --write`.
 4. Repeat the check and update the specification.
+
+The fragment table must not change either: old messages could not be read. A table for another language needs its own value of `compression`.
 
 Published vectors must not change. The exception is another version of zlib: it may compress the same data differently, and then `gen_vectors.py` reports differences in D-01, N-23 and N-36 (specification, 8.3).

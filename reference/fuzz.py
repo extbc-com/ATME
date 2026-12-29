@@ -46,16 +46,29 @@ def damage(b):
 
 
 def damaged_payload():
-    """A payload that is wrong but has a correct CRC: tests CBOR, JSON and zlib themselves."""
+    """A payload that is wrong but has a correct CRC: tests CBOR, JSON, zlib and the fragment table themselves."""
     k = r.random(); n = r.choice((8, 12, 15, B8))
     if k < .5: return "T" + block(damage(cbor_enc(r.choice(data))), 1, mid=MID, n=n, fmt=CBOR)[0]
     if k < .75: return "T" + block(damage(json_enc(r.choice(text_only))), 1, mid=MID, n=n, fmt=JSON)[0]
     p = cbor_enc(r.choice(data))
-    return "T" + block(p, 1, mid=MID, n=n, fmt=CBOR, comp=1, encoded=damage(zlib.compress(p)))[0]
+    if k < .875: return "T" + block(p, 1, mid=MID, n=n, fmt=CBOR, comp=ZLIB, encoded=damage(zlib.compress(p)))[0]
+    return "T" + block(p, 1, mid=MID, n=n, fmt=CBOR, comp=TABLE, encoded=damage(table_enc(p)))[0]
+
+
+def table_block(i):
+    """Random fragments and bytes: both encoders must choose the same list."""
+    p = b""
+    while len(table_enc(p)) >= len(p):   # an encoder compresses only if the result is shorter
+        p = b"".join(r.choice(fragments()[0]) if r.random() < .9 else r.randbytes(2) for _ in range(r.randint(3, 40)))
+    s, f = block(p, 0xFFFF, mid=MID, comp=TABLE)
+    b = dict(position=0, metadata_type=0xFFFF, payload_format=RAW, compression=TABLE, flags=0, anchor=dict(type=0, start=0, length=0),
+             sequence_no=0, message_id=MID.hex(), payload_hex=p.hex())
+    return dict(id=f"F{i}", title="", mode="encode_decode", input=dict(alphabet="A12", base_text="", blocks=[b]), frames_hex=[f.hex()], string=s, expected=decode(s))
 
 
 out = []
 for i in range(count):
+    if i % 10 == 9: out.append(table_block(i)); continue
     s = damaged_payload() if i % 3 == 2 else damaged_string()
     out.append(dict(id=f"F{i}", title="", mode="decode_only", string=s, expected=decode(s)))
 V["vectors"] = out

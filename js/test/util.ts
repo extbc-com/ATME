@@ -8,24 +8,27 @@ export const MAGIC = '\u2841\u2854\u284D\u2845';
 const json = (name: string) => JSON.parse(readFileSync(new URL(`../../docs/${name}`, import.meta.url), 'utf8'));
 export const vectorsFile = json('atme1-test-vectors.json');
 export const registryFile = json('atme1-registry.json');
+export const fragmentsFile = json('atme1-fragments-en.json');
 
 export interface FrameFields {
   alphabet?: number; type?: number; format?: number; compression?: number; flags?: number;
   anchor?: [number, number, number]; sequenceNo?: number; messageId?: string;
+  /** Payload after compression. */
+  encoded?: Uint8Array;
 }
 
 export function frame(payload: Uint8Array, f: FrameFields = {}): Buffer {
   const [anchorType, start, length] = f.anchor ?? [0, 0, 0];
-  const h = Buffer.alloc(60);
+  const h = Buffer.alloc(60), encoded = f.encoded ?? payload;
   h.write('ATME', 0, 'latin1');
   h.set([1, 0, f.alphabet ?? 0x0C, f.flags ?? 0, 0, 60], 4);
   h.writeUInt16BE(f.type ?? 1, 10);
   h.set([f.format ?? 1, f.compression ?? 0, anchorType, 0], 12);
-  [payload.length, payload.length, start, length, f.sequenceNo ?? 0].forEach((x, i) => h.writeUInt32BE(x, 16 + 4 * i));
+  [payload.length, encoded.length, start, length, f.sequenceNo ?? 0].forEach((x, i) => h.writeUInt32BE(x, 16 + 4 * i));
   h.write(f.messageId ?? MESSAGE_ID, 36, 'hex');
   h.writeUInt32BE(crc32(payload), 52);
   h.writeUInt32BE(crc32(h.subarray(0, 56)), 56);
-  return Buffer.concat([h, payload]);
+  return Buffer.concat([h, encoded]);
 }
 
 export function a12(payload: Uint8Array, f: FrameFields = {}): string {

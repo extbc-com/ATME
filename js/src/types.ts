@@ -3,6 +3,9 @@ export type JsonValue = null | boolean | number | string | JsonValue[] | { [key:
 /** payload_format values of the header. This library reads and writes raw and CBOR. */
 export const FORMAT = { raw: 0, cbor: 1, json: 2 } as const;
 
+/** compression values of the header. This library reads and writes none and table (8.3). */
+export const COMPRESSION = { none: 0, zlib: 1, table: 3 } as const;
+
 /** Bits of the flags field (4.2). */
 export const FLAG_CRITICAL = 1;
 export const FLAG_SENSITIVE = 2;
@@ -21,7 +24,7 @@ export interface Anchor {
 export type BlockErrorCode =
   | 'too_many_blocks' | 'unsupported_alphabet' | 'truncated' | 'bad_symbol' | 'bad_magic' | 'unsupported_version' | 'bad_header'
   | 'bad_header_crc' | 'alphabet_mismatch' | 'reserved_nonzero' | 'unsupported_format' | 'unsupported_compression' | 'too_large'
-  | 'bad_length' | 'bad_padding' | 'bad_payload_crc' | 'bad_payload';
+  | 'bad_length' | 'bad_padding' | 'bad_compression' | 'bad_payload_crc' | 'bad_payload';
 
 /** Warnings of the decoder (7.4). schema_violation is a separate check: validateMetadata(). */
 export type WarningCode = 'unknown_type' | 'invalid_anchor' | 'anchor_changed' | 'sequence_gap' | 'mixed_message_id';
@@ -56,6 +59,7 @@ export interface DecodedBlock extends BlockPlace {
   sequenceNo: number;
   /** 32 lower-case hex digits. */
   messageId: string;
+  /** The data after decompression. */
   payload: Uint8Array;
   /** Present for CBOR. Untrusted input: the CRC does not protect from forgery. */
   data?: JsonValue;
@@ -106,4 +110,9 @@ export interface EncodeOptions {
   messageId?: string;
   /** Write anchor_hash for ranges and paragraphs. Default true. */
   anchorHash?: boolean;
+  /**
+   * Compress with the table of English fragments every block that gets shorter. Default false:
+   * a decoder without this optional feature cannot read such blocks.
+   */
+  compress?: boolean;
 }

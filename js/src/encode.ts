@@ -1,9 +1,10 @@
 import { encodeCbor, hasLoneSurrogate } from './cbor.ts';
+import { compress } from './fragments.ts';
 import { MAX_PAYLOAD_LENGTH, KNOWN_FLAGS, writeFrame } from './frame.ts';
 import { isBaseType, typeCode, validateMetadata } from './registry.ts';
 import { ALPHABET_A12, END, SELECTOR_A12, START, packA12 } from './symbols.ts';
 import { anchorHash, anchorText, codePointLength, escapeText, sliceCodePoints } from './text.ts';
-import { ANCHOR, AtmeError, FORMAT, type Anchor, type BlockInput, type EncodeOptions, type JsonValue } from './types.ts';
+import { ANCHOR, AtmeError, COMPRESSION, FORMAT, type Anchor, type BlockInput, type EncodeOptions, type JsonValue } from './types.ts';
 
 const OPENING = String.fromCharCode(START, SELECTOR_A12);
 const CLOSING = String.fromCharCode(END);
@@ -26,13 +27,13 @@ export function encode(baseText: string, blocks: readonly BlockInput[], options:
   let out = '', done = 0;
   placed.forEach(({ block, position }, sequenceNo) => {
     out += escapeText(sliceCodePoints(baseText, done, position - done));
-    out += encodeBlock(baseText, block, sequenceNo, messageId, options.anchorHash ?? true);
+    out += encodeBlock(baseText, block, sequenceNo, messageId, options);
     done = position;
   });
   return out + escapeText(sliceCodePoints(baseText, done, textLength - done));
 }
 
-function encodeBlock(baseText: string, block: BlockInput, sequenceNo: number, messageId: string, withHash: boolean): string {
+function encodeBlock(baseText: string, block: BlockInput, sequenceNo: number, messageId: string, options: EncodeOptions): string {
   const { metadataType, flags = 0, anchor = { type: ANCHOR.text, start: 0, length: 0 } } = block;
   checkType(metadataType);
   if (!Number.isInteger(flags) || flags & ~KNOWN_FLAGS) throw invalid(`flags ${flags}`);
@@ -41,12 +42,14 @@ function encodeBlock(baseText: string, block: BlockInput, sequenceNo: number, me
   const fragment = Number.isInteger(anchor.start) && Number.isInteger(anchor.length) && anchor.start >= 0 ? anchorText(baseText, anchor) : null;
   if (fragment === null) throw new AtmeError('invalid_anchor', JSON.stringify(anchor));
 
-  const payload = block.payload ?? encodeCbor(prepareData(metadataType, block.data!, anchor, withHash ? fragment : null));
+  const payload = block.payload ?? encodeCbor(prepareData(metadataType, block.data!, anchor, (options.anchorHash ?? true) ? fragment : null));
   if (block.payload && isBaseType(metadataType)) throw invalid(`raw payload is not allowed for ${typeCode(metadataType)}`);
   if (payload.length > MAX_PAYLOAD_LENGTH) throw new AtmeError('too_large', `${payload.length} bytes`);
 
   const payloadFormat = block.payload ? FORMAT.raw : FORMAT.cbor;
-  return OPENING + packA12(writeFrame({ alphabetId: ALPHABET_A12, flags, metadataType, payloadFormat, anchor, sequenceNo, messageId }, payload)) + CLOSING;
+  const short = options.compress ? compress(payload) : payload, useTable = short.length < payload.length;
+  const info = { alphabetId: ALPHABET_A12, flags, metadataType, payloadFormat, compression: useTable ? COMPRESSION.table : COMPRESSION.none, anchor, sequenceNo, messageId };
+  return OPENING + packA12(writeFrame(info, payload, useTable ? short : payload)) + CLOSING;
 }
 
 function prepareData(metadataType: number, data: JsonValue, anchor: Anchor, fragment: string | null): JsonValue {

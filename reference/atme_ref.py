@@ -1,5 +1,7 @@
 """ATME-1.0 reference codec (used to generate the test vectors)."""
 import hashlib, json, struct, zlib
+from functools import cache
+from pathlib import Path
 
 START, END, ESC = 0xE000, 0xE001, 0xE002
 SERVICE = {0xE000, 0xE001, 0xE002, 0xE010, 0xE011, 0xE012}
@@ -10,6 +12,7 @@ B8 = 28                       # Braille mode: byte 0 = U+00B7, bytes 1..255 = U+
 DOT = 0xB7                    # U+2800 (blank) is not used: messengers turn it into a space
 BRL = "".join(chr(0x2800 + x) for x in b"ATME")
 RAW, CBOR, JSON = 0, 1, 2
+ZLIB, TABLE = 1, 3              # compression; 2 is not assigned
 MAX_INT = 2**53 - 1
 MAX_PAYLOAD = 1 << 20          # default decoder limit; format maximum is 16 MiB
 MAX_BLOCKS = 64               # default limit of blocks per string
@@ -101,6 +104,50 @@ def json_enc(v):
     return json.dumps(v, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
 
 
+# ---------- fragment table, compression = 3 ----------
+@cache
+def fragments():
+    doc = json.loads((Path(__file__).resolve().parent.parent / "docs" / "atme1-fragments-en.json").read_text(encoding="utf-8"))
+    entries = [bytes([i]) for i in range(256)] + [e.encode("ascii") for e in doc["entries"]]
+    assert len(entries) == 4096 and hashlib.sha256(b"".join(bytes([len(e)]) + e for e in entries)).hexdigest() == doc["sha256"]
+    return entries, {e: i for i, e in enumerate(entries)}, max(map(len, entries))
+
+
+def table_list(b):
+    """The fewest entries; of several such lists the one with the longest first entry, then the second and so on."""
+    _, number, longest = fragments()
+    fits = lambda i: (k for k in range(1, min(longest, len(b) - i) + 1) if b[i:i + k] in number)
+    left = [0] * (len(b) + 1)
+    for i in range(len(b) - 1, -1, -1): left[i] = 1 + min(left[i + k] for k in fits(i))
+    out, i = [], 0
+    while i < len(b):
+        k = max(k for k in fits(i) if left[i + k] == left[i] - 1)
+        out.append(number[b[i:i + k]]); i += k
+    return out
+
+
+def table_pack(numbers):
+    acc = 0
+    for v in numbers: acc = acc << 12 | v
+    if len(numbers) % 2: acc <<= 4
+    return acc.to_bytes((len(numbers) * 3 + 1) // 2, "big")
+
+
+def table_enc(b):
+    return table_pack(table_list(b))
+
+
+def table_dec(e, plen):
+    entries = fragments()[0]; out = bytearray(); n = 0
+    while len(out) < plen:
+        at = n * 3 // 2
+        if at + 2 > len(e): raise AtmeError("bad_compression")
+        pair = e[at] << 8 | e[at + 1]
+        out += entries[pair & 0xFFF if n % 2 else pair >> 4]; n += 1
+    if len(out) > plen or len(e) != (n * 3 + 1) // 2 or n % 2 and e[-1] & 15: raise AtmeError("bad_compression")
+    return bytes(out)
+
+
 # ---------- symbols ----------
 def pack(data, n):
     if n == B8: return "".join(chr(0x2800 + x if x else DOT) for x in data)
@@ -132,8 +179,8 @@ def header(*, alphabet, mtype, fmt, comp, atype, plen, elen, astart, alen, seq, 
 
 
 def block(payload, mtype, *, mid, n=12, fmt=RAW, comp=0, anchor=(0, 0, 0), seq=0, flags=0, encoded=None, **over):
-    enc = payload if comp == 0 else zlib.compress(payload, 9)
     if encoded is not None: enc = encoded
+    else: enc = table_enc(payload) if comp == TABLE else zlib.compress(payload, 9) if comp else payload
     kw = dict(alphabet={8: 8, 12: 12, 15: 15, B8: 0x28}[n], mtype=mtype, fmt=fmt, comp=comp, atype=anchor[0], plen=len(payload),
               elen=len(enc), astart=anchor[1], alen=anchor[2], seq=seq, mid=mid, pcrc=crc(payload), flags=flags)
     kw.update(over)
@@ -231,14 +278,15 @@ def check_header(f, aid, limit):
     if alphabet != aid: raise AtmeError("alphabet_mismatch")
     if reserved or flags & 0xFC: raise AtmeError("reserved_nonzero")
     if fmt > 2: raise AtmeError("unsupported_format")
-    if comp > 1: raise AtmeError("unsupported_compression")
+    if comp not in (0, ZLIB, TABLE): raise AtmeError("unsupported_compression")
     if plen > limit or elen > limit: raise AtmeError("too_large")
     if comp == 0 and plen != elen: raise AtmeError("bad_length")
 
 
 def read_payload(f, enc):
     fmt, comp, plen = f["fmt"], f["comp"], f["plen"]
-    if comp:
+    if comp == TABLE: payload = table_dec(enc, plen)
+    elif comp == ZLIB:
         d = zlib.decompressobj()
         try: payload = d.decompress(enc, plen + 1)
         except zlib.error: raise AtmeError("bad_compression")

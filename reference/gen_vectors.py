@@ -35,11 +35,12 @@ def enc(vid, title, text, specs, n=12):
         fmt = s.get("fmt", CBOR); data = s.get("data")
         payload = s["payload"] if "payload" in s else (cbor_enc(data) if fmt == CBOR else json_enc(data))
         if fmt == CBOR: assert cbor2.loads(payload) == data and cbor2.dumps(data, canonical=True) == payload
+        comp = s.get("comp", 0); assert not comp or len(table_enc(payload)) < len(payload), vid
         mid = s.get("mid", MID); a = s.get("anchor", (0, 0, 0)); pos = s.get("pos", len(text))
         seq = count.get(mid, 0); count[mid] = seq + 1
-        b, f = block(payload, s["type"], mid=mid, n=n, fmt=fmt, anchor=a, seq=seq, flags=s.get("flags", 0))
+        b, f = block(payload, s["type"], mid=mid, n=n, fmt=fmt, comp=comp, anchor=a, seq=seq, flags=s.get("flags", 0))
         placed.append((pos, b)); frames.append(f)
-        inp.append(dict(position=pos, metadata_type=s["type"], payload_format=fmt, compression=0, flags=s.get("flags", 0),
+        inp.append(dict(position=pos, metadata_type=s["type"], payload_format=fmt, compression=comp, flags=s.get("flags", 0),
                         anchor=dict(type=a[0], start=a[1], length=a[2]), sequence_no=seq, message_id=mid.hex(),
                         **({"payload_hex": payload.hex()} if data is None else {"data": data})))
     v = add(vid, title, compose(text, placed), inp=dict(alphabet="B8" if n == B8 else f"A{n}", base_text=text, blocks=inp), frames=frames)
@@ -71,6 +72,29 @@ enc("P-14", "JSON payload", MSG, [dict(type=CODE["classification"], data=EX["cla
 enc("P-15", "Frame P-07 in alphabet A8", MSG, [dict(type=CODE["event"], data=EX["event"])], n=8)
 enc("P-16", "Frame P-07 in alphabet A15", MSG, [dict(type=CODE["event"], data=EX["event"])], n=15)
 
+# Fragment table, compression = 3
+SUMMARY = ("The customer wants to extend the contract for two years, but asks for a lower price on support and a fixed response time. "
+           "We promised to send an offer by Friday. The next call is on Monday morning, and the sales manager will join it.")
+enc("P-17", "Fragment table: the event from P-07", MSG, [dict(type=CODE["event"], data=EX["event"], comp=TABLE)])
+enc("P-18", "Fragment table: English text", "", [dict(type=CODE["context"], data={"topic": "Contract renewal", "summary": SUMMARY}, comp=TABLE)])
+enc("P-19", "Fragment table: text with characters that are not in the table", "",
+    [dict(type=CODE["context"], data={"topic": "Meeting with Kováč & Syn in Žilina", "summary": "The budget is €1250 for the first month 👍"}, comp=TABLE)])
+enc("P-20", "Fragment table: anchor_hash and two blocks, one of them not compressed", MSG,
+    [dict(type=CODE["entity_reference"], data={**EX["entity_reference"], "anchor_hash": anchor_hash("Acme Ltd")}, anchor=(1, 17, 8), pos=25, comp=TABLE),
+     dict(type=TEST, fmt=RAW, payload=b"\xff\xfe\xfd")])
+lists = [table_list(bytes.fromhex(b["payload_hex"])) for v in vectors[-4:] for b in v["expected"]["blocks"] if b["compression"] == TABLE]
+assert {len(x) % 2 for x in lists} == {0, 1}   # both with and without the 4 bits at the end
+
+
+def shortest_first(b):   # the same number of entries, but the wrong choice between equal lists
+    number = fragments()[1]; left = {len(b): []}
+    for i in range(len(b) - 1, -1, -1):
+        left[i] = min(([number[b[i:j]]] + left[j] for j in range(i + 1, min(len(b), i + 32) + 1) if b[i:j] in number), key=len)
+    return left[0]
+
+
+assert all(len(x) == len(y) and x != y for x, y in ((x, shortest_first(b"".join(fragments()[0][i] for i in x))) for x in lists))
+
 big = cbor_enc({"facts": [{"name": f"item_{i}", "value": i} for i in range(20)]})
 b, f = block(big, CODE["structured_facts"], mid=MID, fmt=CBOR, comp=1)
 add("D-01", "zlib compression (decoding only)", "x" + b, "decode_only", frames=[f])
@@ -79,6 +103,11 @@ add("D-02", "Line breaks and spaces inside the block", MSG + "\n" + b7[:30] + "\
 long_form = bytes.fromhex("b90001" "7805") + b"facts" + bytes.fromhex("9801" "b90002" "64") + b"name" + bytes.fromhex("790001") + b"a" + b"\x65value" + bytes.fromhex("1b0000000000000001")
 v = add("D-03", "CBOR numbers and lengths not in the shortest form", block(long_form, CODE["structured_facts"], mid=MID, fmt=CBOR)[0], "decode_only")
 assert v["expected"]["blocks"][0]["data"] == {"facts": [{"name": "a", "value": 1}]} and v["expected"]["blocks"][0]["warnings"] == []
+
+p17 = cbor_enc(EX["event"]); at = max(range(len(lists[0])), key=lambda i: len(fragments()[0][lists[0][i]]))
+longer = lists[0][:at] + [*fragments()[0][lists[0][at]]] + lists[0][at + 1:]   # the longest fragment written byte by byte
+add("D-04", "Fragment table: a longer list than necessary", MSG + block(p17, CODE["event"], mid=MID, fmt=CBOR, comp=TABLE, encoded=table_pack(longer))[0], "decode_only")
+assert vectors[-1]["expected"]["blocks"][0]["data"] == EX["event"]
 
 for c, n, _, _, e in TYPES: enc(f"R-{c:02d}", f"Type 0x{c:04X} {n}", MSG if n == "relations" else "", [dict(type=c, data=e)])
 
@@ -135,6 +164,14 @@ neg("N-37", "CBOR integer −2^53, below the allowed range", mk(bytes.fromhex("a
 neg("N-38", "Invalid UTF-8 in JSON", mk(b'{"topic":"\xff"}', 1, fmt=JSON), "bad_payload")
 neg("N-39", "NaN in JSON", mk(b'{"topic":NaN}', 1, fmt=JSON), "bad_payload")
 neg("N-40", "Repeated key in CBOR, its length written in two forms", mk(b"\xa2" + ok[1:] + b"\x78\x05" + ok[2:], 1, fmt=CBOR), "bad_payload")
+two_entries = table_list(b"The meeting"); assert len(two_entries) == 2
+def negt(vid, title, numbers, plen=11, tail=b""):
+    neg(vid, "Fragment table: " + title, mk(b"The meeting", TEST, comp=TABLE, encoded=table_pack(numbers) + tail, plen=plen), "bad_compression")
+negt("N-41", "the list ends before payload_length", two_entries[:1])
+negt("N-42", "the last fragment goes beyond payload_length", two_entries, plen=10)
+negt("N-43", "extra byte after the list", two_entries, tail=b"\0")
+odd = bytearray(table_pack(two_entries + [0x2E])); odd[-1] |= 1
+neg("N-44", "Fragment table: the last 4 bits are not zero", mk(b"The meeting.", TEST, comp=TABLE, encoded=bytes(odd)), "bad_compression")
 
 # ---------- B8: Braille ----------
 b8 = lambda p=b"\xab\xcd", ty=TEST, **k: block(p, ty, mid=k.pop("mid", MID), n=B8, **k)[0]
@@ -169,6 +206,7 @@ neg8("B-17", "Damaged start of the block: it stays in the text", "T" + broken, [
 neg8("B-18", "More blocks than the limit (1 in this vector)", "T" + good8 + b8(seq=1) + b8(seq=2) + "Z", ["ok", "too_many_blocks"], "TZ", max_blocks=1)
 cut = good8.index("·")
 neg8("B-19", "U+2800 instead of “·”: not in the alphabet, the block is cut", "T" + good8.replace("·", "\u2800", 1), ["truncated"], "T\u2800" + good8[cut + 1:])
+neg8("B-20", "Fragment table in a Braille block", "T" + b8(p17, CODE["event"], fmt=CBOR, comp=TABLE) + "Z", ["ok"], "TZ")
 assert not any("\u2800" in v["string"] for v in vectors if v["id"] != "B-19")
 
 prim = []

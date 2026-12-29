@@ -59,6 +59,7 @@ The library has no dependencies and works in Node.js and in browsers. All functi
 
 - **Block.** A 60-byte header and the data in CBOR, written as a row of special characters. Two CRC-32 sums find accidental damage. A damaged block gives an error code, and the rest of the message can still be read.
 - **Types.** The registry has 10 types of metadata, such as `event`, `entity_reference`, `classification` and `provenance`. Each has a JSON Schema and an example.
+- **Compression.** Optional. A shared table of 4,096 English fragments lets one A12 symbol stand for a whole piece of text, such as ` meeting`. A block with 250 characters of English text becomes 40–46% shorter.
 - **Anchor.** A block can apply to the whole text, a fragment, certain paragraphs or an external object. A hash shows whether the fragment has changed since the block was created.
 
 There are four ways to write the bytes as characters:
@@ -85,10 +86,11 @@ The reference codecs support all four.
 |---|---|
 | [docs/ATME_SPEC_1.0.docx](docs/ATME_SPEC_1.0.docx) | Specification of ATME-1.0 |
 | [docs/atme1-registry.json](docs/atme1-registry.json) | Metadata types with JSON Schemas and examples |
+| [docs/atme1-fragments-en.json](docs/atme1-fragments-en.json) | Table of English fragments for compression |
 | [docs/atme1-test-vectors.json](docs/atme1-test-vectors.json) | Test vectors for checking any implementation |
 | [docs/atme-a12-prototype.ttf](docs/atme-a12-prototype.ttf) | Prototype A12 font |
 | [js/](js/README.md) | Library in TypeScript and the demo page |
-| [reference/](reference/README.md) | Reference codecs in Python and JavaScript, generators of the vectors, the registry and the font |
+| [reference/](reference/README.md) | Reference codecs in Python and JavaScript, generators of the vectors, the registry, the font and the fragment table |
 
 To write your own implementation, start with the specification and check the result against the test vectors.
 

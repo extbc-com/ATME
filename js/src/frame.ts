@@ -1,7 +1,8 @@
 // The binary frame: a 60-byte header and the payload (4).
 import { crc32 } from './checksum.ts';
 import { decodeCbor } from './cbor.ts';
-import { AtmeError, FLAG_CRITICAL, FLAG_SENSITIVE, FORMAT, type Anchor, type JsonValue } from './types.ts';
+import { decompress } from './fragments.ts';
+import { AtmeError, COMPRESSION, FLAG_CRITICAL, FLAG_SENSITIVE, FORMAT, type Anchor, type JsonValue } from './types.ts';
 
 export const HEADER_LENGTH = 60;
 /** Limit of the format (4.3). */
@@ -16,6 +17,7 @@ export interface FrameInfo {
   flags: number;
   metadataType: number;
   payloadFormat: number;
+  compression: number;
   anchor: Anchor;
   sequenceNo: number;
   /** 32 hex digits. */
@@ -23,7 +25,6 @@ export interface FrameInfo {
 }
 
 export interface Header extends FrameInfo {
-  compression: number;
   reserved: number;
   payloadLength: number;
   encodedPayloadLength: number;
@@ -32,8 +33,9 @@ export interface Header extends FrameInfo {
 
 const viewOf = (b: Uint8Array) => new DataView(b.buffer, b.byteOffset, b.byteLength);
 
-export function writeFrame(info: FrameInfo, payload: Uint8Array): Uint8Array {
-  const frame = new Uint8Array(HEADER_LENGTH + payload.length);
+/** encoded: the payload after compression; the payload itself if there is none. */
+export function writeFrame(info: FrameInfo, payload: Uint8Array, encoded: Uint8Array): Uint8Array {
+  const frame = new Uint8Array(HEADER_LENGTH + encoded.length);
   const view = viewOf(frame);
   view.setUint32(0, MAGIC);
   frame[4] = MAJOR_VERSION;
@@ -42,16 +44,17 @@ export function writeFrame(info: FrameInfo, payload: Uint8Array): Uint8Array {
   view.setUint16(8, HEADER_LENGTH);
   view.setUint16(10, info.metadataType);
   frame[12] = info.payloadFormat;
+  frame[13] = info.compression;
   frame[14] = info.anchor.type;
   view.setUint32(16, payload.length);
-  view.setUint32(20, payload.length);
+  view.setUint32(20, encoded.length);
   view.setUint32(24, info.anchor.start);
   view.setUint32(28, info.anchor.length);
   view.setUint32(32, info.sequenceNo);
   for (let i = 0; i < 16; i++) frame[36 + i] = parseInt(info.messageId.slice(2 * i, 2 * i + 2), 16);
   view.setUint32(52, crc32(payload));
   view.setUint32(56, crc32(frame.subarray(0, 56)));
-  frame.set(payload, HEADER_LENGTH);
+  frame.set(encoded, HEADER_LENGTH);
   return frame;
 }
 
@@ -83,13 +86,14 @@ export function checkHeader(h: Header, alphabetId: number, maxPayloadLength: num
   if (h.alphabetId !== alphabetId) throw new AtmeError('alphabet_mismatch');
   if (h.reserved !== 0 || h.flags & ~KNOWN_FLAGS) throw new AtmeError('reserved_nonzero');
   if (h.payloadFormat !== FORMAT.raw && h.payloadFormat !== FORMAT.cbor) throw new AtmeError('unsupported_format');
-  if (h.compression !== 0) throw new AtmeError('unsupported_compression');
+  if (h.compression !== COMPRESSION.none && h.compression !== COMPRESSION.table) throw new AtmeError('unsupported_compression');
   if (Math.max(h.payloadLength, h.encodedPayloadLength) > maxPayloadLength) throw new AtmeError('too_large');
-  if (h.payloadLength !== h.encodedPayloadLength) throw new AtmeError('bad_length');
+  if (h.compression === COMPRESSION.none && h.payloadLength !== h.encodedPayloadLength) throw new AtmeError('bad_length');
 }
 
-/** Checks 20–21. */
-export function readPayload(h: Header, payload: Uint8Array): { data?: JsonValue } {
+/** Checks 19–21. */
+export function readPayload(h: Header, encoded: Uint8Array): { payload: Uint8Array; data?: JsonValue } {
+  const payload = h.compression === COMPRESSION.table ? decompress(encoded, h.payloadLength) : encoded;
   if (crc32(payload) !== h.payloadCrc) throw new AtmeError('bad_payload_crc');
-  return h.payloadFormat === FORMAT.cbor ? { data: decodeCbor(payload) } : {};
+  return h.payloadFormat === FORMAT.cbor ? { payload, data: decodeCbor(payload) } : { payload };
 }

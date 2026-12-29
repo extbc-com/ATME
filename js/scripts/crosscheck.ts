@@ -1,16 +1,16 @@
-// Compares this library with the Python reference codec on damaged strings.
+// Compares this library with the Python reference codec: the decoder on damaged strings, the encoder on random fragments.
 //   python ../reference/fuzz.py 20000 1
 //   npm run crosscheck
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
-import { decode, type Block } from '../src/index.ts';
+import { decode, encode, type Block } from '../src/index.ts';
 
 const file = process.argv[2] ?? new URL('../../reference/out/fuzz.json', import.meta.url);
 const { vectors } = JSON.parse(readFileSync(file, 'utf8'));
 const hex = (b: Uint8Array) => Buffer.from(b).toString('hex');
 
 const LATER = ['too_large', 'bad_length', 'truncated', 'bad_padding', 'bad_compression', 'bad_payload_crc', 'bad_payload'];
-const count: Record<string, number> = { same: 0 };
+const count: Record<string, number> = { same: 0, encoded: 0 };
 const failed: string[] = [];
 
 /** Why a different answer is right: the reference has optional features that this library does not. */
@@ -23,6 +23,11 @@ function reason(ours: Block, theirs: any, selector: number): string | undefined 
 }
 
 for (const v of vectors) {
+  if (v.mode === 'encode_decode') {
+    const [b] = v.input.blocks;
+    const got = encode(v.input.base_text, [{ metadataType: b.metadata_type, payload: Buffer.from(b.payload_hex, 'hex') }], { messageId: b.message_id, compress: true });
+    if (got !== v.string) failed.push(`${v.id} encode`); else count.encoded++;
+  }
   const ours = decode(v.string), theirs = v.expected;
   let ok = ours.baseText === theirs.base_text && isDeepStrictEqual(ours.strayService, theirs.stray_service) && ours.blocks.length === theirs.blocks.length;
   const reasons = new Set<string>();
