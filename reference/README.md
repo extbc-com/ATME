@@ -9,6 +9,7 @@ Two independent implementations of the format. They are used to check the test v
 | `gen_vectors.py` | Builds `../docs/atme1-test-vectors.json` |
 | `registry.py` | Type registry. Builds `../docs/atme1-registry.json` |
 | `fuzz.py` | Damaged strings and payloads: compares both codecs |
+| `mkfont.py` | Prototype font made of dots. Builds `../docs/atme-a12-prototype.ttf` |
 
 ## Installation
 
@@ -25,18 +26,21 @@ npm ci
 ```
 python registry.py
 python gen_vectors.py
+python mkfont.py
 node verify.js
 python fuzz.py
 node verify.js out/fuzz.json
 ```
 
-The first two commands compare the result with the files in `../docs` and change nothing. The `fail` list printed by `verify.js` must be empty. On an error, `registry.py`, `gen_vectors.py` and `verify.js` exit with code 1.
+The first three commands compare the result with the files in `../docs` and do not change them. The `fail` list printed by `verify.js` must be empty. On an error, `registry.py`, `gen_vectors.py`, `mkfont.py` and `verify.js` exit with code 1.
+
+`mkfont.py` also writes the WOFF2 file of the A12 font and an A8 font for debugging to `out/`.
 
 ## Changing the format
 
 1. Make the change in `atme_ref.py` and, separately, in `verify.js`. Do not copy code from one to the other: the check works only because the implementations are independent.
 2. Add a vector to `gen_vectors.py` and run `python gen_vectors.py --write`. The script lists the added, removed and changed vectors.
-3. For the registry, run `python registry.py --write`.
+3. For the registry, run `python registry.py --write`; for the font, `python mkfont.py --write`.
 4. Repeat the check and update the specification.
 
 Published vectors must not change. The exception is another version of zlib: it may compress the same data differently, and then `gen_vectors.py` reports differences in D-01, N-23 and N-36 (specification, 8.3).
