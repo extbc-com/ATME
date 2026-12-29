@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ATME-1: encoding and decoding</title>
+<style>
+@font-face {
+  font-family: "ATME A12";
+  src: url("../../docs/atme-a12-prototype.ttf");
+  font-display: block;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#e9edf0, #161d22);
+  --paper: light-dark(#ffffff, #1f282f);
+  --ink: light-dark(#1a2730, #e4eaee);
+  --soft: light-dark(#4f606c, #a3b2bd);
+  --line: light-dark(#b9c5cd, #42515c);
+  --accent: light-dark(#00695c, #6fd0c0);
+  --on-accent: light-dark(#ffffff, #10201d);
+  --bad: light-dark(#a8201a, #ff9d94);
+  --warn: light-dark(#7d4b00, #f0bd6a);
+  --block: light-dark(#777777, #96a3ad);
+  --text: system-ui, "Segoe UI", sans-serif;
+  --code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  accent-color: var(--accent);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  padding: 2rem clamp(1rem, 4vw, 3.5rem) 4rem;
+  background: var(--ground);
+  color: var(--ink);
+  font: 1rem/1.5 var(--text);
+}
+
+main { max-width: 84rem; margin-inline: auto; }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
+h2 { margin: 0 0 1rem; font-size: 1.25rem; line-height: 1.3; }
+h3 { margin: 0; font-size: 1.0625rem; }
+p { margin: 0; max-width: 70ch; }
+.soft { color: var(--soft); }
+.bad { color: var(--bad); }
+.warn { color: var(--warn); }
+
+/* The message as a person sees it: the main thing on the page */
+.message { margin: 1.5rem 0 2.25rem; }
+.message-text {
+  margin: .5rem 0 0;
+  max-width: none;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--accent);
+  font: 1.625rem/1.45 "ATME A12", var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.block { color: var(--block); }
+
+.columns { display: grid; gap: 2rem 3rem; }
+.columns > * { min-width: 0; }
+@media (min-width: 62rem) { .columns { grid-template-columns: 5fr 6fr; align-items: start; } }
+
+form, .string { background: var(--paper); padding: 1.5rem; border-radius: 6px; }
+.field { display: grid; gap: .375rem; margin-bottom: 1.25rem; }
+label, legend { font-weight: 600; }
+.option { display: flex; gap: .5rem; align-items: baseline; font-weight: 400; }
+fieldset { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: .375rem; }
+.options { display: flex; flex-wrap: wrap; gap: .375rem 1.25rem; }
+
+textarea, select, input[type="number"] {
+  width: 100%;
+  padding: .5rem .625rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+textarea { resize: vertical; field-sizing: content; min-height: 4.5rem; max-height: 26rem; overflow-wrap: anywhere; }
+#data { font: .875rem/1.5 var(--code); min-height: 9rem; }
+#string { font-family: "ATME A12", var(--text); min-height: 7rem; }
+input[type="number"] { width: 7rem; }
+[aria-invalid="true"] { border-color: var(--bad); }
+
+.range { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin-top: .75rem; }
+.range label { display: grid; gap: .25rem; font-weight: 400; }
+
+button {
+  min-height: 2.5rem;
+  padding: .375rem .875rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; padding-inline: 1.5rem; }
+button:disabled { color: var(--soft); border-style: dashed; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .625rem; align-items: center; margin-top: .75rem; }
+
+/* Decoded blocks */
+.result { margin-top: 2rem; }
+.entry { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.entry > * + * { margin-top: .75rem; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem 1rem; margin-bottom: 0; }
+#summary + #blocked + .facts { margin-block: .75rem 1.25rem; }
+.facts dt { color: var(--soft); }
+.facts dd { margin: 0; overflow-wrap: anywhere; }
+pre { margin: 0; padding: .875rem 1rem; background: var(--paper); border-radius: 4px; font: .875rem/1.5 var(--code); white-space: pre-wrap; overflow-wrap: anywhere; }
+ul { margin: 0; padding-left: 1.25rem; }
+summary { cursor: pointer; width: max-content; }
+summary + pre { margin-top: .5rem; }
+.base-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ATME-1: encoding and decoding</h1>
+  <p id="missing" class="bad" hidden>The library is not built yet. Run npm ci and npm run build in the js folder, then reload the page.</p>
+
+  <section class="message" aria-labelledby="message-title">
+    <p id="message-title" class="soft">The message as a person sees it</p>
+    <p id="message" class="message-text"></p>
+    <p id="font-problem" class="warn" hidden>The ATME font did not load, so you see squares instead of dots. The data is not affected. If you opened the page as a file, open it through a local server.</p>
+  </section>
+
+  <div class="columns">
+    <form id="form" aria-labelledby="encode-title">
+      <h2 id="encode-title">Encode</h2>
+
+      <div class="field">
+        <label for="text">Message text</label>
+        <textarea id="text" name="text" rows="2">Tomorrow we meet Acme Ltd at 3 PM</textarea>
+      </div>
+
+      <div class="field">
+        <label for="type">Metadata type</label>
+        <select id="type" name="type" aria-describedby="type-help"></select>
+        <p id="type-help" class="soft"></p>
+      </div>
+
+      <div class="field">
+        <label for="data">Data, JSON</label>
+        <textarea id="data" name="data" rows="8" spellcheck="false" autocapitalize="none" autocorrect="off" aria-describedby="encode-error"></textarea>
+        <div><button type="button" id="example">Insert the example for this type</button></div>
+      </div>
+
+      <fieldset>
+        <legend>What the metadata applies to</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="anchor" value="0" checked> the whole text</label>
+          <label class="option"><input type="radio" name="anchor" value="1"> a fragment</label>
+          <label class="option"><input type="radio" name="anchor" value="2"> paragraphs</label>
+          <label class="option"><input type="radio" name="anchor" value="3"> an external object</label>
+        </div>
+        <div id="range" class="range" hidden>
+          <label><span id="start-label">Start</span> <input type="number" id="start" name="start" min="0" value="0"></label>
+          <label><span id="length-label">Length</span> <input type="number" id="length" name="length" min="1" value="1"></label>
+          <button type="button" id="selection">Use the selected text</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Flags</legend>
+        <div class="options">
+          <label class="option"><input type="checkbox" id="critical" name="critical"> do not process the message without the metadata (critical)</label>
+          <label class="option"><input type="checkbox" id="sensitive" name="sensitive"> sensitive data (contains_sensitive_data)</label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="primary">Encode</button>
+      <p id="encode-error" class="bad" role="alert"></p>
+    </form>
+
+    <div>
+      <section class="string" aria-labelledby="decode-title">
+        <h2 id="decode-title">Decode</h2>
+        <div class="field">
+          <label for="string">ATME string</label>
+          <textarea id="string" rows="5" spellcheck="false" autocapitalize="none" autocorrect="off" aria-describedby="string-size"></textarea>
+          <p id="string-size" class="soft"></p>
+        </div>
+        <div class="actions">
+          <button type="button" id="copy">Copy the string</button>
+          <button type="button" id="braille">Show the Braille example (B8)</button>
+          <button type="button" id="damage">Damage one symbol</button>
+          <span id="action-status" class="soft" role="status"></span>
+        </div>
+      </section>
+
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Decoder result</h2>
+        <p id="summary" role="status"></p>
+        <p id="blocked" class="bad" hidden>A block marked critical cannot be used. Do not process this message automatically.</p>
+        <dl class="facts">
+          <dt>Base text</dt>
+          <dd id="base-text" class="base-text"></dd>
+        </dl>
+        <div id="blocks"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="../dist/atme.global.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

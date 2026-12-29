@@ -1,0 +1,31 @@
+{
+  "name": "atme-codec",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ATME-1.0: A12 encoder, A12 and B8 decoder",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "registry": "node scripts/build-registry.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && node --test \"test/*.test.ts\"",
+    "crosscheck": "node scripts/crosscheck.ts",
+    "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --format=iife --global-name=ATME --target=es2022 --charset=ascii --outfile=dist/atme.global.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "ajv": "^8.21.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

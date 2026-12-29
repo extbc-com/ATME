@@ -39,41 +39,41 @@ FACT = {"type": "object", "required": ["name", "value"], "not": {"required": ["u
 
 CLIENT = {"kind": "customer", "ns": "crm", "id": "C-1042"}
 TYPES = [
-    (0x0001, "context", "Контекст сообщения: тема, роль автора, область обсуждения.",
+    (0x0001, "context", "Context of the message: topic, role of the author, subject area.",
      schema("context", {"topic": T, "role": T, "domain": T, "summary": T}, any_of=["topic", "role", "domain", "summary"]),
-     {"topic": "Продление договора", "domain": "sales", "role": "account_manager"}),
-    (0x0002, "entity_reference", "Ссылки на внешние объекты: клиент, товар, документ, человек.",
+     {"topic": "Contract renewal", "domain": "sales", "role": "account_manager"}),
+    (0x0002, "entity_reference", "References to external objects: customer, product, document, person.",
      schema("entity_reference", {"entities": arr(ref("Ref"))}, ["entities"]),
-     {"entities": [{**CLIENT, "name": "ООО «Пример»"}]}),
-    (0x0003, "structured_facts", "Факты и атрибуты вида «имя — значение».",
+     {"entities": [{**CLIENT, "name": "Acme Ltd"}]}),
+    (0x0003, "structured_facts", "Facts and attributes as name and value pairs.",
      schema("structured_facts", {"facts": arr(FACT)}, ["facts"]),
      {"facts": [{"name": "budget", "value": "1250.00", "currency": "EUR"}, {"name": "weight", "value": 12, "unit": "kg"}]}),
-    (0x0004, "classification", "Категория, метки, приоритет, класс документа.",
+    (0x0004, "classification", "Category, labels, priority, document class.",
      schema("classification", {"category": T, "labels": arr(T), "priority": enum("low", "normal", "high", "urgent"),
                                "doc_class": T, "scheme": T}, any_of=["category", "labels", "priority", "doc_class"]),
      {"category": "sales", "priority": "high", "labels": ["vip", "renewal"]}),
-    (0x0005, "constraints", "Ограничения интерпретации и предпочтения. Не команды.",
+    (0x0005, "constraints", "Limits on interpretation and preferences. Not commands.",
      schema("constraints", {"rules": arr({"type": "object", "required": ["kind", "value"], "properties": {
          "kind": enum("language", "audience", "tone", "length", "scope", "confidentiality", "other"), "value": T}})}, ["rules"]),
-     {"rules": [{"kind": "language", "value": "ru"}, {"kind": "tone", "value": "formal"}]}),
-    (0x0006, "provenance", "Происхождение данных: источник, система, автор, время.",
+     {"rules": [{"kind": "language", "value": "en"}, {"kind": "tone", "value": "formal"}]}),
+    (0x0006, "provenance", "Origin of the data: source, system, author, time.",
      schema("provenance", {"source": enum("user", "system", "import", "ai", "third_party"), "system": T,
                            "author": ref("Ref"), "obtained_at": DT, "uri": T}, ["source"]),
      {"source": "import", "system": "crm", "obtained_at": "2026-12-29T13:00:00+01:00"}),
-    (0x0007, "relations", "Связи между объектами и фрагментами текста.",
+    (0x0007, "relations", "Relations between objects and fragments of the text.",
      schema("relations", {"relations": arr({"type": "object", "required": ["from", "rel", "to"], "properties": {
          "from": ref("Node"), "rel": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}, "to": ref("Node")}})}, ["relations"]),
      {"relations": [{"from": {"span": [17, 8]}, "rel": "mentions", "to": CLIENT}]}),
-    (0x0008, "task_context", "Описание задачи для дальнейшей обработки. Не запускает действий.",
+    (0x0008, "task_context", "Description of a task for further processing. Does not start any action.",
      schema("task_context", {"goal": T, "expected": T, "deadline": WHEN, "inputs": arr(ref("Ref")),
                              "status": enum("open", "in_progress", "done", "cancelled")}, ["goal"]),
-     {"goal": "Подготовить предложение", "deadline": "2026-12-30", "status": "open"}),
-    (0x0009, "event", "Событие: встреча, звонок, срок, напоминание, поездка.",
+     {"goal": "Prepare a proposal", "deadline": "2026-12-30", "status": "open"}),
+    (0x0009, "event", "Event: meeting, call, deadline, reminder, travel.",
      schema("event", {"kind": enum("meeting", "call", "deadline", "reminder", "travel", "other"), "start": WHEN, "end": WHEN,
                       "tz": T, "title": T, "place": T, "participants": arr(ref("Ref")),
                       "status": enum("confirmed", "tentative", "cancelled")}, ["kind", "start"]),
      {"kind": "meeting", "start": "2026-12-30T15:00:00+01:00", "tz": "Europe/Bratislava", "participants": [CLIENT]}),
-    (0x000A, "bundle", "Несколько записей разных типов в одном блоке с общим якорем.",
+    (0x000A, "bundle", "Several records of different types in one block with a shared anchor.",
      schema("bundle", {"items": arr({"type": "object", "required": ["type", "data"], "properties": {
          "type": {"type": "integer", "minimum": 1, "maximum": 65535, "not": {"const": 10}}, "data": {"type": "object"}}}, 16)}, ["items"]),
      {"items": [{"type": 9, "data": {"kind": "meeting", "start": "2026-12-30T15:00:00+01:00", "tz": "Europe/Bratislava",
@@ -81,9 +81,9 @@ TYPES = [
                 {"type": 4, "data": {"priority": "normal"}}, {"type": 6, "data": {"source": "user"}}]}),
 ]
 RANGES = [
-    ("0x0000", "Не назначается"), ("0x0001–0x000A", "Базовый реестр ATME-1.0"),
-    ("0x000B–0x00FF", "Резерв базового реестра"), ("0x0100–0x7FFF", "Регистрируемые расширения"),
-    ("0x8000–0xFEFF", "Частные типы внедрений (vendor-specific)"), ("0xFF00–0xFFFF", "Эксперименты и тесты; не для рабочих данных"),
+    ("0x0000", "Not assigned"), ("0x0001–0x000A", "Base registry of ATME-1.0"),
+    ("0x000B–0x00FF", "Reserved for the base registry"), ("0x0100–0x7FFF", "Registered extensions"),
+    ("0x8000–0xFEFF", "Private types (vendor-specific)"), ("0xFF00–0xFFFF", "Experiments and tests; not for production data"),
 ]
 
 def registry():

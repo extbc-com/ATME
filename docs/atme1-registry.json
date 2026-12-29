@@ -5,27 +5,27 @@
   "ranges": [
     {
       "range": "0x0000",
-      "use": "Не назначается"
+      "use": "Not assigned"
     },
     {
       "range": "0x0001-0x000A",
-      "use": "Базовый реестр ATME-1.0"
+      "use": "Base registry of ATME-1.0"
     },
     {
       "range": "0x000B-0x00FF",
-      "use": "Резерв базового реестра"
+      "use": "Reserved for the base registry"
     },
     {
       "range": "0x0100-0x7FFF",
-      "use": "Регистрируемые расширения"
+      "use": "Registered extensions"
     },
     {
       "range": "0x8000-0xFEFF",
-      "use": "Частные типы внедрений (vendor-specific)"
+      "use": "Private types (vendor-specific)"
     },
     {
       "range": "0xFF00-0xFFFF",
-      "use": "Эксперименты и тесты; не для рабочих данных"
+      "use": "Experiments and tests; not for production data"
     }
   ],
   "types": [
@@ -35,7 +35,7 @@
       "name": "context",
       "status": "permanent",
       "schema_id": "org.atme.context/1",
-      "description": "Контекст сообщения: тема, роль автора, область обсуждения.",
+      "description": "Context of the message: topic, role of the author, subject area.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.context/1",
@@ -152,7 +152,7 @@
         ]
       },
       "example": {
-        "topic": "Продление договора",
+        "topic": "Contract renewal",
         "domain": "sales",
         "role": "account_manager"
       }
@@ -163,7 +163,7 @@
       "name": "entity_reference",
       "status": "permanent",
       "schema_id": "org.atme.entity_reference/1",
-      "description": "Ссылки на внешние объекты: клиент, товар, документ, человек.",
+      "description": "References to external objects: customer, product, document, person.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.entity_reference/1",
@@ -258,7 +258,7 @@
             "kind": "customer",
             "ns": "crm",
             "id": "C-1042",
-            "name": "ООО «Пример»"
+            "name": "Acme Ltd"
           }
         ]
       }
@@ -269,7 +269,7 @@
       "name": "structured_facts",
       "status": "permanent",
       "schema_id": "org.atme.structured_facts/1",
-      "description": "Факты и атрибуты вида «имя — значение».",
+      "description": "Facts and attributes as name and value pairs.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.structured_facts/1",
@@ -419,7 +419,7 @@
       "name": "classification",
       "status": "permanent",
       "schema_id": "org.atme.classification/1",
-      "description": "Категория, метки, приоритет, класс документа.",
+      "description": "Category, labels, priority, document class.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.classification/1",
@@ -564,7 +564,7 @@
       "name": "constraints",
       "status": "permanent",
       "schema_id": "org.atme.constraints/1",
-      "description": "Ограничения интерпретации и предпочтения. Не команды.",
+      "description": "Limits on interpretation and preferences. Not commands.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.constraints/1",
@@ -679,7 +679,7 @@
         "rules": [
           {
             "kind": "language",
-            "value": "ru"
+            "value": "en"
           },
           {
             "kind": "tone",
@@ -694,7 +694,7 @@
       "name": "provenance",
       "status": "permanent",
       "schema_id": "org.atme.provenance/1",
-      "description": "Происхождение данных: источник, система, автор, время.",
+      "description": "Origin of the data: source, system, author, time.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.provenance/1",
@@ -812,7 +812,7 @@
       "name": "relations",
       "status": "permanent",
       "schema_id": "org.atme.relations/1",
-      "description": "Связи между объектами и фрагментами текста.",
+      "description": "Relations between objects and fragments of the text.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.relations/1",
@@ -943,7 +943,7 @@
       "name": "task_context",
       "status": "permanent",
       "schema_id": "org.atme.task_context/1",
-      "description": "Описание задачи для дальнейшей обработки. Не запускает действий.",
+      "description": "Description of a task for further processing. Does not start any action.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.task_context/1",
@@ -1062,7 +1062,7 @@
         ]
       },
       "example": {
-        "goal": "Подготовить предложение",
+        "goal": "Prepare a proposal",
         "deadline": "2026-12-30",
         "status": "open"
       }
@@ -1073,7 +1073,7 @@
       "name": "event",
       "status": "permanent",
       "schema_id": "org.atme.event/1",
-      "description": "Событие: встреча, звонок, срок, напоминание, поездка.",
+      "description": "Event: meeting, call, deadline, reminder, travel.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.event/1",
@@ -1237,7 +1237,7 @@
       "name": "bundle",
       "status": "permanent",
       "schema_id": "org.atme.bundle/1",
-      "description": "Несколько записей разных типов в одном блоке с общим якорем.",
+      "description": "Several records of different types in one block with a shared anchor.",
       "schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": "org.atme.bundle/1",

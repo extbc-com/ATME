@@ -12,7 +12,7 @@ from registry import TYPES
 sys.stdout.reconfigure(encoding="utf-8")
 MID = bytes.fromhex("0f1e2d3c4b5a46789abcdef012345678")
 MID2 = bytes.fromhex("a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d")
-MSG = "Завтра встреча с клиентом в 15:00"
+MSG = "Tomorrow we meet Acme Ltd at 3 PM"
 TEST = 0xFFFF
 EX = {n: e for _, n, _, _, e in TYPES}
 CODE = {n: c for c, n, *_ in TYPES}
@@ -48,36 +48,39 @@ def enc(vid, title, text, specs, n=12):
 
 
 raw = lambda b: [dict(type=TEST, fmt=RAW, payload=b)]
-enc("P-01", "Пустой raw-payload", "", raw(b""))
-enc("P-02", "1 байт, дополнение 4 бита", "", raw(b"\xab"))
-enc("P-03", "2 байта, дополнение 8 бит", "", raw(b"\xab\xcd"))
-enc("P-04", "3 байта, без дополнения", "", raw(b"\xab\xcd\xef"))
-enc("P-05", "Нулевые байты в конце payload сохраняются", "", raw(b"\x01\x00\x00\x00"))
-enc("P-06", "Все 256 значений байта", "", raw(bytes(range(256))))
-enc("P-07", "Событие, якорь «весь текст»", MSG, [dict(type=CODE["event"], data=EX["event"])])
-enc("P-08", "Основной сценарий: bundle из события, приоритета и источника", MSG, [dict(type=CODE["bundle"], data=EX["bundle"])])
-t = "👍 " + MSG; s = t.index("клиентом")
-enc("P-09", "Диапазон после эмодзи (вне BMP) и anchor_hash", t,
-    [dict(type=CODE["entity_reference"], data={**EX["entity_reference"], "anchor_hash": anchor_hash("клиентом")}, anchor=(1, s, 8))])
-enc("P-10", "Два блока: внутри текста и в конце", MSG,
+enc("P-01", "Empty raw payload", "", raw(b""))
+enc("P-02", "1 byte, 4 padding bits", "", raw(b"\xab"))
+enc("P-03", "2 bytes, 8 padding bits", "", raw(b"\xab\xcd"))
+enc("P-04", "3 bytes, no padding", "", raw(b"\xab\xcd\xef"))
+enc("P-05", "Zero bytes at the end of the payload are kept", "", raw(b"\x01\x00\x00\x00"))
+enc("P-06", "All 256 byte values", "", raw(bytes(range(256))))
+enc("P-07", "Event, anchor: the whole text", MSG, [dict(type=CODE["event"], data=EX["event"])])
+enc("P-08", "Main scenario: a bundle of event, priority and source", MSG, [dict(type=CODE["bundle"], data=EX["bundle"])])
+t = "👍 " + MSG; s = t.index("Acme Ltd")
+enc("P-09", "Range after an emoji (outside the BMP) and anchor_hash", t,
+    [dict(type=CODE["entity_reference"], data={**EX["entity_reference"], "anchor_hash": anchor_hash("Acme Ltd")}, anchor=(1, s, 8))])
+enc("P-10", "Two blocks: inside the text and at the end", MSG,
     [dict(type=CODE["entity_reference"], data=EX["entity_reference"], anchor=(1, 17, 8), pos=25),
      dict(type=CODE["event"], data=EX["event"])])
-enc("P-11", "Служебные символы и чужой PUA в базовом тексте",
+enc("P-11", "Service symbols and foreign PUA in the base text",
     "a\ue000b\ue001c\ue002d\ue010e\ue011f\ue012g\ue200\uf8ff", raw(b"\x01"))
-enc("P-12", "Якорь «абзацы»: CRLF, пустая строка", "Первый\r\n\r\nВторой\nТретий",
-    [dict(type=CODE["context"], data={"topic": "Тест", "anchor_hash": anchor_hash("Второй\nТретий")}, anchor=(2, 1, 2))])
-enc("P-13", "Якорь «внешний объект», флаги critical и sensitive", "", [dict(type=CODE["entity_reference"], data=EX["entity_reference"], anchor=(3, 0, 0), flags=3)])
-enc("P-14", "JSON-payload", MSG, [dict(type=CODE["classification"], data=EX["classification"], fmt=JSON)])
-enc("P-15", "Кадр P-07 в алфавите A8", MSG, [dict(type=CODE["event"], data=EX["event"])], n=8)
-enc("P-16", "Кадр P-07 в алфавите A15", MSG, [dict(type=CODE["event"], data=EX["event"])], n=15)
+enc("P-12", "Anchor: paragraphs; CRLF and an empty line", "Agenda\r\n\r\nCafé at noon\nBudget: €40",
+    [dict(type=CODE["context"], data={"topic": "Café", "anchor_hash": anchor_hash("Café at noon\nBudget: €40")}, anchor=(2, 1, 2))])
+enc("P-13", "Anchor: an external object; flags critical and sensitive", "", [dict(type=CODE["entity_reference"], data=EX["entity_reference"], anchor=(3, 0, 0), flags=3)])
+enc("P-14", "JSON payload", MSG, [dict(type=CODE["classification"], data=EX["classification"], fmt=JSON)])
+enc("P-15", "Frame P-07 in alphabet A8", MSG, [dict(type=CODE["event"], data=EX["event"])], n=8)
+enc("P-16", "Frame P-07 in alphabet A15", MSG, [dict(type=CODE["event"], data=EX["event"])], n=15)
 
 big = cbor_enc({"facts": [{"name": f"item_{i}", "value": i} for i in range(20)]})
 b, f = block(big, CODE["structured_facts"], mid=MID, fmt=CBOR, comp=1)
-add("D-01", "Сжатие zlib (только декодирование)", "x" + b, "decode_only", frames=[f])
+add("D-01", "zlib compression (decoding only)", "x" + b, "decode_only", frames=[f])
 b7, _ = block(cbor_enc(EX["event"]), CODE["event"], mid=MID, fmt=CBOR)
-add("D-02", "Переносы строк и пробелы внутри блока", MSG + "\n" + b7[:30] + "\r\n" + b7[30:70] + " \u200b" + b7[70:] + "\n", "decode_only")
+add("D-02", "Line breaks and spaces inside the block", MSG + "\n" + b7[:30] + "\r\n" + b7[30:70] + " \u200b" + b7[70:] + "\n", "decode_only")
+long_form = bytes.fromhex("b90001" "7805") + b"facts" + bytes.fromhex("9801" "b90002" "64") + b"name" + bytes.fromhex("790001") + b"a" + b"\x65value" + bytes.fromhex("1b0000000000000001")
+v = add("D-03", "CBOR numbers and lengths not in the shortest form", block(long_form, CODE["structured_facts"], mid=MID, fmt=CBOR)[0], "decode_only")
+assert v["expected"]["blocks"][0]["data"] == {"facts": [{"name": "a", "value": 1}]} and v["expected"]["blocks"][0]["warnings"] == []
 
-for c, n, _, _, e in TYPES: enc(f"R-{c:02d}", f"Тип 0x{c:04X} {n}", MSG if n == "relations" else "", [dict(type=c, data=e)])
+for c, n, _, _, e in TYPES: enc(f"R-{c:02d}", f"Type 0x{c:04X} {n}", MSG if n == "relations" else "", [dict(type=c, data=e)])
 
 ok = cbor_enc({"topic": "ok"})
 def neg(vid, title, string, code):
@@ -86,51 +89,52 @@ def neg(vid, title, string, code):
     assert got == code, (vid, got, code); v["checks"] = code
 mk = lambda p=b"\xab\xcd", ty=TEST, **k: "T" + block(p, ty, mid=k.pop("mid", MID), **k)[0]
 good = mk()
-neg("N-01", "Нет END", good[:-1], "truncated")
-neg("N-02", "Обрыв внутри заголовка", good[:20], "truncated")
-neg("N-03", "Блок короче заголовка, END есть", good[:20] + "\ue001", "truncated")
-neg("N-04", "Не хватает символа payload", good[:-2] + "\ue001", "truncated")
-neg("N-05", "Лишний символ перед END", good[:-1] + "\ue200\ue001", "bad_length")
-neg("N-06", "Неверный magic", mk(magic=b"ATMX"), "bad_magic")
+neg("N-01", "No END", good[:-1], "truncated")
+neg("N-02", "Cut inside the header", good[:20], "truncated")
+neg("N-03", "Block shorter than the header, END present", good[:20] + "\ue001", "truncated")
+neg("N-04", "One payload symbol missing", good[:-2] + "\ue001", "truncated")
+neg("N-05", "Extra symbol before END", good[:-1] + "\ue200\ue001", "bad_length")
+neg("N-06", "Wrong magic", mk(magic=b"ATMX"), "bad_magic")
 neg("N-07", "major_version = 2", mk(major=2), "unsupported_version")
 neg("N-08", "header_length = 64", mk(hlen=64), "bad_header")
-neg("N-09", "Неверный header_crc32", mk(hcrc=0xDEADBEEF), "bad_header_crc")
-neg("N-10", "Искажён символ заголовка (поле message_id)", good[:30] + chr(ord(good[30]) ^ 1) + good[31:], "bad_header_crc")
-neg("N-11", "alphabet_id не совпадает с селектором", mk(alphabet=8), "alphabet_mismatch")
+neg("N-09", "Wrong header_crc32", mk(hcrc=0xDEADBEEF), "bad_header_crc")
+neg("N-10", "Damaged header symbol (field message_id)", good[:30] + chr(ord(good[30]) ^ 1) + good[31:], "bad_header_crc")
+neg("N-11", "alphabet_id does not match the selector", mk(alphabet=8), "alphabet_mismatch")
 neg("N-12", "reserved = 1", mk(reserved=1), "reserved_nonzero")
-neg("N-13", "Установлен бит 2 поля flags", mk(flags=4), "reserved_nonzero")
+neg("N-13", "Bit 2 of flags is set", mk(flags=4), "reserved_nonzero")
 neg("N-14", "payload_format = 3", mk(fmt=3), "unsupported_format")
 neg("N-15", "compression = 2", mk(comp=2, encoded=b"\xab\xcd"), "unsupported_compression")
 neg("N-16", "payload_length = 0xFFFFFFFF", mk(plen=0xFFFFFFFF), "too_large")
-neg("N-17", "Без сжатия длины не равны", mk(plen=3), "bad_length")
-neg("N-18", "Ненулевые биты дополнения", good[:-2] + chr(ord(good[-2]) | 1) + "\ue001", "bad_padding")
-neg("N-19", "Неверный payload_crc32", mk(pcrc=1), "bad_payload_crc")
-neg("N-20", "Символ A8 внутри блока A12", good[:-2] + "\ue141\ue001", "bad_symbol")
-neg("N-21", "Неизвестный селектор U+E013", good.replace("\ue011", "\ue013"), "unsupported_alphabet")
-neg("N-22", "START без селектора: обычный текст", "T\ue000x", "stray_service")
-neg("N-23", "Распакованный размер больше payload_length", mk(b"0123456789", comp=1, encoded=zlib.compress(b"0" * 100000)), "bad_compression")
-neg("N-24", "Оборванный CBOR", mk(ok[:-1], CODE["context"], fmt=CBOR), "bad_payload")
-neg("N-25", "Повтор ключа в CBOR", mk(b"\xa2" + ok[1:] * 2, CODE["context"], fmt=CBOR), "bad_payload")
-neg("N-26", "Дробное число CBOR (float)", mk(bytes.fromhex("a16161f93e00"), TEST, fmt=CBOR), "bad_payload")
-neg("N-27", "Незарегистрированный тип", mk(ok, 0x0123, fmt=CBOR), "unknown_type")
-neg("N-28", "Диапазон за пределами текста", mk(ok, 1, fmt=CBOR, anchor=(1, 0, 5)), "invalid_anchor")
-neg("N-29", "Диапазон: переполнение start + length", mk(ok, 1, fmt=CBOR, anchor=(1, 0xFFFFFFFF, 2)), "invalid_anchor")
-neg("N-30", "anchor_type = 0 с ненулевой длиной", mk(ok, 1, fmt=CBOR, anchor=(0, 0, 1)), "invalid_anchor")
-neg("N-31", "Текст изменён после создания блока", "Послезавтра" + block(cbor_enc({"topic": "ok", "anchor_hash": anchor_hash("Завтра")}), 1, mid=MID, fmt=CBOR)[0], "anchor_changed")
+neg("N-17", "Lengths differ without compression", mk(plen=3), "bad_length")
+neg("N-18", "Non-zero padding bits", good[:-2] + chr(ord(good[-2]) | 1) + "\ue001", "bad_padding")
+neg("N-19", "Wrong payload_crc32", mk(pcrc=1), "bad_payload_crc")
+neg("N-20", "A8 symbol inside an A12 block", good[:-2] + "\ue141\ue001", "bad_symbol")
+neg("N-21", "Unknown selector U+E013", good.replace("\ue011", "\ue013"), "unsupported_alphabet")
+neg("N-22", "START without a selector: ordinary text", "T\ue000x", "stray_service")
+neg("N-23", "Decompressed size is larger than payload_length", mk(b"0123456789", comp=1, encoded=zlib.compress(b"0" * 100000)), "bad_compression")
+neg("N-24", "Truncated CBOR", mk(ok[:-1], CODE["context"], fmt=CBOR), "bad_payload")
+neg("N-25", "Repeated key in CBOR", mk(b"\xa2" + ok[1:] * 2, CODE["context"], fmt=CBOR), "bad_payload")
+neg("N-26", "CBOR floating-point number", mk(bytes.fromhex("a16161f93e00"), TEST, fmt=CBOR), "bad_payload")
+neg("N-27", "Unregistered type", mk(ok, 0x0123, fmt=CBOR), "unknown_type")
+neg("N-28", "Range outside the text", mk(ok, 1, fmt=CBOR, anchor=(1, 0, 5)), "invalid_anchor")
+neg("N-29", "Range: overflow of start + length", mk(ok, 1, fmt=CBOR, anchor=(1, 0xFFFFFFFF, 2)), "invalid_anchor")
+neg("N-30", "anchor_type = 0 with a non-zero length", mk(ok, 1, fmt=CBOR, anchor=(0, 0, 1)), "invalid_anchor")
+neg("N-31", "Text changed after the block was created", "The day after tomorrow" + block(cbor_enc({"topic": "ok", "anchor_hash": anchor_hash("Tomorrow")}), 1, mid=MID, fmt=CBOR)[0], "anchor_changed")
 two = block(ok, 1, mid=MID, fmt=CBOR, seq=1)[0]
-neg("N-32", "Повреждённый блок не мешает следующему", good[:20] + two + "Z", "truncated")
-neg("N-33", "Пропущен первый блок", "T" + two, "sequence_gap")
-neg("N-34", "Блоки двух разных сообщений (цитата)", mk(ok, 1, fmt=CBOR) + block(ok, 1, mid=MID2, fmt=CBOR)[0], "mixed_message_id")
+neg("N-32", "A damaged block does not affect the next one", good[:20] + two + "Z", "truncated")
+neg("N-33", "The first block is missing", "T" + two, "sequence_gap")
+neg("N-34", "Blocks of two different messages (a quote)", mk(ok, 1, fmt=CBOR) + block(ok, 1, mid=MID2, fmt=CBOR)[0], "mixed_message_id")
 assert vectors[-3]["expected"]["blocks"][1]["status"] == "ok" and vectors[-3]["expected"]["base_text"] == "TZ"
 
 s35 = "T" + "".join(block(b"", TEST, mid=MID, seq=i)[0] for i in range(3))
-v = dict(id="N-35", title="Блоков больше предела (предел в векторе — 2)", mode="decode_only", options=dict(max_blocks=2), string=s35,
+v = dict(id="N-35", title="More blocks than the limit (2 in this vector)", mode="decode_only", options=dict(max_blocks=2), string=s35,
          expected=decode(s35, max_blocks=2), checks="too_many_blocks")
 assert [b.get("error", "ok") for b in v["expected"]["blocks"]] == ["ok", "ok", "too_many_blocks"]; vectors.append(v)
-neg("N-36", "Лишний байт после сжатых данных zlib", mk(ok, 1, fmt=CBOR, comp=1, encoded=zlib.compress(ok) + b"\0"), "bad_compression")
-neg("N-37", "Целое CBOR −2^53, меньше допустимого", mk(bytes.fromhex("a161613b001fffffffffffff"), 1, fmt=CBOR), "bad_payload")
-neg("N-38", "Неверный UTF-8 в JSON", mk(b'{"topic":"\xff"}', 1, fmt=JSON), "bad_payload")
-neg("N-39", "NaN в JSON", mk(b'{"topic":NaN}', 1, fmt=JSON), "bad_payload")
+neg("N-36", "Extra byte after the zlib data", mk(ok, 1, fmt=CBOR, comp=1, encoded=zlib.compress(ok) + b"\0"), "bad_compression")
+neg("N-37", "CBOR integer −2^53, below the allowed range", mk(bytes.fromhex("a161613b001fffffffffffff"), 1, fmt=CBOR), "bad_payload")
+neg("N-38", "Invalid UTF-8 in JSON", mk(b'{"topic":"\xff"}', 1, fmt=JSON), "bad_payload")
+neg("N-39", "NaN in JSON", mk(b'{"topic":NaN}', 1, fmt=JSON), "bad_payload")
+neg("N-40", "Repeated key in CBOR, its length written in two forms", mk(b"\xa2" + ok[1:] + b"\x78\x05" + ok[2:], 1, fmt=CBOR), "bad_payload")
 
 # ---------- B8: Braille ----------
 b8 = lambda p=b"\xab\xcd", ty=TEST, **k: block(p, ty, mid=k.pop("mid", MID), n=B8, **k)[0]
@@ -141,30 +145,30 @@ def neg8(vid, title, string, codes, base, **opt):
     got = [b.get("error") or ",".join(b["warnings"]) or "ok" for b in e["blocks"]]
     assert got == codes and e["base_text"] == base, (vid, got, e["base_text"])
     v["checks"] = codes[0] if codes else "text"; vectors.append(v)
-enc("B-01", "Событие P-07 символами Брайля", MSG, [dict(type=CODE["event"], data=EX["event"])], n=B8)
-enc("B-02", "Все 256 значений байта", "", raw(bytes(range(256))), n=B8)
-enc("B-03", "Блок внутри текста, сразу за ним — «·» и текст Брайля", "До·\u2803После", [dict(type=TEST, fmt=RAW, payload=b"\x00\x01\x00", pos=2)], n=B8)
-enc("B-04", "Буквы ATME внутри payload", "Т", [dict(type=CODE["context"], data={"topic": "ATME и ATME"})], n=B8)
-enc("B-05", "Начало блока ⡁⡔⡍⡅ как обычный текст: экранирование", "x" + BRL + "\ue002" + BRL + "y", raw(b"\x01"), n=B8)
-enc("B-06", "То же экранирование при блоке A12", BRL, raw(b"\x01"))
+enc("B-01", "Event P-07 in Braille signs", MSG, [dict(type=CODE["event"], data=EX["event"])], n=B8)
+enc("B-02", "All 256 byte values", "", raw(bytes(range(256))), n=B8)
+enc("B-03", "Block inside the text, directly followed by “·” and Braille text", "Before·\u2803After", [dict(type=TEST, fmt=RAW, payload=b"\x00\x01\x00", pos=6)], n=B8)
+enc("B-04", "Letters ATME inside the payload", "T", [dict(type=CODE["context"], data={"topic": "ATME and ATME"})], n=B8)
+enc("B-05", "Start of a block ⡁⡔⡍⡅ as ordinary text: escaping", "x" + BRL + "\ue002" + BRL + "y", raw(b"\x01"), n=B8)
+enc("B-06", "The same escaping with an A12 block", BRL, raw(b"\x01"))
 okc = cbor_enc({"topic": "ok"}); good8 = b8(okc, 1, fmt=CBOR)
 two12 = "T" + block(okc, 1, mid=MID, fmt=CBOR)[0] + b8(okc, 1, fmt=CBOR, seq=1) + "Z"
-neg8("B-07", "Блоки A12 и B8 подряд", two12, ["ok", "ok"], "TZ")
-neg8("B-08", "Переносы строк и пробелы внутри блока", "T\n" + good8[:20] + "\r\n" + good8[20:50] + " " + good8[50:] + "\nZ", ["ok"], "T\n\nZ")
-neg8("B-09", "Обрыв внутри заголовка", "T" + good8[:40], ["truncated"], "T")
-neg8("B-10", "Обрыв внутри payload", "T" + good8[:-1] + "Z", ["truncated"], "TZ")
-neg8("B-11", "Искажён знак заголовка", "T" + good8[:40] + chr(ord(good8[40]) ^ 1) + good8[41:] + "Z", ["bad_header_crc"], "TZ")
-neg8("B-12", "Искажён знак payload", "T" + good8[:-1] + chr(ord(good8[-1]) ^ 1) + "Z", ["bad_payload_crc"], "TZ")
-neg8("B-13", "Обрыв заголовка, сразу следом целый блок", "T" + good8[:30] + b8(okc, 1, fmt=CBOR, seq=1) + "Z", ["bad_header_crc", "sequence_gap"], "TZ")
+neg8("B-07", "A12 and B8 blocks in a row", two12, ["ok", "ok"], "TZ")
+neg8("B-08", "Line breaks and spaces inside the block", "T\n" + good8[:20] + "\r\n" + good8[20:50] + " " + good8[50:] + "\nZ", ["ok"], "T\n\nZ")
+neg8("B-09", "Cut inside the header", "T" + good8[:40], ["truncated"], "T")
+neg8("B-10", "Cut inside the payload", "T" + good8[:-1] + "Z", ["truncated"], "TZ")
+neg8("B-11", "Damaged header sign", "T" + good8[:40] + chr(ord(good8[40]) ^ 1) + good8[41:] + "Z", ["bad_header_crc"], "TZ")
+neg8("B-12", "Damaged payload sign", "T" + good8[:-1] + chr(ord(good8[-1]) ^ 1) + "Z", ["bad_payload_crc"], "TZ")
+neg8("B-13", "Cut header, directly followed by an intact block", "T" + good8[:30] + b8(okc, 1, fmt=CBOR, seq=1) + "Z", ["bad_header_crc", "sequence_gap"], "TZ")
 long8 = b8(cbor_enc(EX["event"]), CODE["event"], fmt=CBOR)
-neg8("B-14", "Потерян знак payload, сразу следом целый блок", "T" + long8[:90] + long8[91:] + b8(okc, 1, fmt=CBOR, seq=1) + "Z", ["bad_payload_crc", "sequence_gap"], "TZ")
-neg8("B-15", "alphabet_id = 0x0C в блоке Брайля", "T" + b8(alphabet=12) + "Z", ["alphabet_mismatch"], "TZ")
-neg8("B-16", "Канал удалил все «·»", "T" + good8.replace("·", "") + "Z", ["truncated"], "TZ")
+neg8("B-14", "Lost payload sign, directly followed by an intact block", "T" + long8[:90] + long8[91:] + b8(okc, 1, fmt=CBOR, seq=1) + "Z", ["bad_payload_crc", "sequence_gap"], "TZ")
+neg8("B-15", "alphabet_id = 0x0C in a Braille block", "T" + b8(alphabet=12) + "Z", ["alphabet_mismatch"], "TZ")
+neg8("B-16", "The channel removed every “·”", "T" + good8.replace("·", "") + "Z", ["truncated"], "TZ")
 broken = "\u2840" + good8[1:]
-neg8("B-17", "Искажено начало блока: остаётся текстом", "T" + broken, [], "T" + broken)
-neg8("B-18", "Блоков больше предела (предел в векторе — 1)", "T" + good8 + b8(seq=1) + b8(seq=2) + "Z", ["ok", "too_many_blocks"], "TZ", max_blocks=1)
+neg8("B-17", "Damaged start of the block: it stays in the text", "T" + broken, [], "T" + broken)
+neg8("B-18", "More blocks than the limit (1 in this vector)", "T" + good8 + b8(seq=1) + b8(seq=2) + "Z", ["ok", "too_many_blocks"], "TZ", max_blocks=1)
 cut = good8.index("·")
-neg8("B-19", "U+2800 вместо «·»: не входит в алфавит, блок обрывается", "T" + good8.replace("·", "\u2800", 1), ["truncated"], "T\u2800" + good8[cut + 1:])
+neg8("B-19", "U+2800 instead of “·”: not in the alphabet, the block is cut", "T" + good8.replace("·", "\u2800", 1), ["truncated"], "T\u2800" + good8[cut + 1:])
 assert not any("\u2800" in v["string"] for v in vectors if v["id"] != "B-19")
 
 prim = []
@@ -188,7 +192,7 @@ for L in (0, 1, 2, 3, 7, 8, 15, 16, 255, 256, 1024, 1048576):
 
 for h in ("", "41", "abcdef", "000000", "ffffff"): prim.append(dict(alphabet="B8", bytes_hex=h, code_points=[f"U+{ord(c):04X}" for c in pack(bytes.fromhex(h), B8)]))
 doc = dict(spec="ATME-1.0", date="2026-12-29", decoder_limit_bytes=MAX_PAYLOAD, decoder_max_blocks=MAX_BLOCKS,
-           note="PUA и невидимые символы записаны как \\uXXXX. position, stray_service и anchor считаются в кодовых точках базового текста.",
+           note="PUA and invisible characters are written as \\uXXXX. position, stray_service and anchor are counted in code points of the base text.",
            crc32=crcs, packing=prim, vectors=vectors,
            length_matrix=dict(rule="payload[i] = (i*31+7) mod 256; metadata_type 0xFFFF, raw, compression 0, anchor 0/0/0, sequence_no 0, message_id " + MID.hex(), rows=matrix))
 js = json.dumps(doc, ensure_ascii=False, indent=1)

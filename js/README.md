@@ -1,0 +1,68 @@
+# ATME-1.0 for JavaScript and TypeScript
+
+A12 encoder, A12 and B8 decoder (stage 2 of the specification). Works in browsers and in Node.js, without dependencies. Tested in Node.js 26, Chrome and Firefox.
+
+## Test page
+
+```
+cd js
+npm ci
+npm run build
+```
+
+Then open `js/demo/index.html`. If you see squares instead of dots, the browser did not load the font from a file. In that case run `python -m http.server` in the project root and open `http://localhost:8000/js/demo/`.
+
+## Usage
+
+```js
+import { encode, decode, validateMetadata, unusableCriticalBlocks } from 'atme-codec';
+
+const string = encode('Tomorrow we meet Acme Ltd at 3 PM', [
+  { metadataType: 9, data: { kind: 'meeting', start: '2026-12-30T15:00:00+01:00' } },
+  { metadataType: 2, data: { entities: [{ kind: 'customer', ns: 'crm', id: 'C-1042' }] },
+    anchor: { type: 1, start: 17, length: 8 } },
+]);
+
+const { baseText, blocks, strayService } = decode(string);
+for (const b of blocks) {
+  if (b.status === 'error') console.log(b.error);                  // 'truncated', 'bad_header_crc', …
+  else console.log(b.metadataType, b.data, b.warnings);
+}
+```
+
+Without a bundler, load `dist/atme.global.js` with an ordinary `<script>` tag: the functions are in the `ATME` object.
+
+| Function | What it does |
+|---|---|
+| `encode(text, blocks, options?)` | Adds A12 blocks to the text. Numbers them, checks the data against the schema, writes `anchor_hash` for a fragment and for paragraphs. Throws `AtmeError` with a `code` field if the input breaks the specification |
+| `decode(string, options?)` | Returns the base text, blocks, errors and warnings (specification, 7.3–7.5). Does not throw on damaged strings |
+| `validateMetadata(type, data)` | The `schema_violation` check (specification, 7.4). An empty list means that the type is known and the data is valid. Items of a `bundle` are checked against their own schemas |
+| `unusableCriticalBlocks(result)` | `critical` blocks that cannot be used (specification, 4.2). If the list is not empty, do not process the message automatically |
+| `anchorText(text, anchor)` | The fragment the anchor points to, or `null` |
+| `codePointIndex(text, offset)` | Converts a JavaScript offset (UTF-16) to code points. Needed for `anchor` and `position` if the text has emoji |
+
+`source.start` and `source.end` of a block are its place in the original string, in UTF-16 units. An application can use them to collapse the block or hide it from a screen reader.
+
+Data from a block is untrusted input: the CRC does not protect from forgery.
+
+## What is missing
+
+Optional features are not implemented, and the decoder answers them with an error code:
+
+| Feature | Decoder answer |
+|---|---|
+| JSON payload (F-06) | `unsupported_format` |
+| zlib compression (F-07) | `unsupported_compression` |
+| Alphabets A8 (F-13) and A15 | `unsupported_alphabet` |
+| B8 encoder (F-15) | — |
+
+## Development
+
+You need a Node.js version that runs TypeScript without a build.
+
+```
+npm test                                  types, vectors, schemas, 110,000 damaged strings
+python ../reference/fuzz.py 20000 1       prepare strings for comparison with the reference
+npm run crosscheck                        compare the results with the reference
+npm run registry                          update the built-in registry from docs/atme1-registry.json
+```

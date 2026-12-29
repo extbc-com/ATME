@@ -3,7 +3,7 @@
  "date": "2026-12-29",
  "decoder_limit_bytes": 1048576,
  "decoder_max_blocks": 64,
- "note": "PUA и невидимые символы записаны как \\uXXXX. position, stray_service и anchor считаются в кодовых точках базового текста.",
+ "note": "PUA and invisible characters are written as \\uXXXX. position, stray_service and anchor are counted in code points of the base text.",
  "crc32": [
   {
    "ascii": "",
@@ -238,7 +238,7 @@
  "vectors": [
   {
    "id": "P-01",
-   "title": "Пустой raw-payload",
+   "title": "Empty raw payload",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -293,7 +293,7 @@
   },
   {
    "id": "P-02",
-   "title": "1 байт, дополнение 4 бита",
+   "title": "1 byte, 4 padding bits",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -348,7 +348,7 @@
   },
   {
    "id": "P-03",
-   "title": "2 байта, дополнение 8 бит",
+   "title": "2 bytes, 8 padding bits",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -403,7 +403,7 @@
   },
   {
    "id": "P-04",
-   "title": "3 байта, без дополнения",
+   "title": "3 bytes, no padding",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -458,7 +458,7 @@
   },
   {
    "id": "P-05",
-   "title": "Нулевые байты в конце payload сохраняются",
+   "title": "Zero bytes at the end of the payload are kept",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -513,7 +513,7 @@
   },
   {
    "id": "P-06",
-   "title": "Все 256 значений байта",
+   "title": "All 256 byte values",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -568,11 +568,11 @@
   },
   {
    "id": "P-07",
-   "title": "Событие, якорь «весь текст»",
+   "title": "Event, anchor: the whole text",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 33,
@@ -605,9 +605,9 @@
    "frames_hex": [
     "41544d4501000c00003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d71b449b6a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
    ],
-   "string": "Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -644,11 +644,11 @@
   },
   {
    "id": "P-08",
-   "title": "Основной сценарий: bundle из события, приоритета и источника",
+   "title": "Main scenario: a bundle of event, priority and source",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 33,
@@ -700,9 +700,9 @@
    "frames_hex": [
     "41544d4501000c00003c000a01000000000000bc000000bc0000000000000000000000000f1e2d3c4b5a46789abcdef012345678657f6a7ae28d24baa1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506"
    ],
-   "string": "Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue20a\ue210\ue200\ue200\ue200\ue20b\uee00\ue200\ue2bc\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue986\ue77f\ue8a7\uece2\uead2\ue6ba\uec16\ue769\ue946\ue76d\ue938\ue5a2\ue846\ue661\ue946\ue3a4\ue827\ue67a\ue914\ue775\ue926\uf170\ue852\uf142\ue926\ue374\ue897\ue56c\ue817\ue861\ue846\ued69\ue8e6\ue667\ue8d6\ue765\ue946\ueb6e\ue876\ue773\ue946\ue372\ue947\uea19\ue523\ue232\ue562\uef31\ue522\uef33\ue505\ue631\ue553\uec30\ue503\uec30\ue502\ued30\ue513\uec30\ue506\uee70\ue817\ue474\ue896\ue569\ue906\ue36e\ue947\ue581\uec36\ue469\ue846\ue843\ue4d3\ue330\ue543\ue462\ue8e7\ue563\ue837\ue46d\ue846\ued69\ue8e6\ue668\ue837\ue773\ue946\uf16d\ue857\ue464\ue947\ueb70\ue850\ueba2\ue846\ue661\ue946\ue3a1\ue887\ue272\ue896\uf172\ue897\ue679\ue866\uf06f\ue926\uef61\ue8c6\ue674\ue997\ue265\ue24a\ue464\ue846\ue374\ue81a\ue366\ue936\uf175\ue926\ue565\ue847\ue773\ue857\ue464\ue947\ueb70\ue850\ue800\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue20a\ue210\ue200\ue200\ue200\ue20b\uee00\ue200\ue2bc\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue986\ue77f\ue8a7\uece2\uead2\ue6ba\uec16\ue769\ue946\ue76d\ue938\ue5a2\ue846\ue661\ue946\ue3a4\ue827\ue67a\ue914\ue775\ue926\uf170\ue852\uf142\ue926\ue374\ue897\ue56c\ue817\ue861\ue846\ued69\ue8e6\ue667\ue8d6\ue765\ue946\ueb6e\ue876\ue773\ue946\ue372\ue947\uea19\ue523\ue232\ue562\uef31\ue522\uef33\ue505\ue631\ue553\uec30\ue503\uec30\ue502\ued30\ue513\uec30\ue506\uee70\ue817\ue474\ue896\ue569\ue906\ue36e\ue947\ue581\uec36\ue469\ue846\ue843\ue4d3\ue330\ue543\ue462\ue8e7\ue563\ue837\ue46d\ue846\ued69\ue8e6\ue668\ue837\ue773\ue946\uf16d\ue857\ue464\ue947\ueb70\ue850\ueba2\ue846\ue661\ue946\ue3a1\ue887\ue272\ue896\uf172\ue897\ue679\ue866\uf06f\ue926\uef61\ue8c6\ue674\ue997\ue265\ue24a\ue464\ue846\ue374\ue81a\ue366\ue936\uf175\ue926\ue565\ue847\ue773\ue857\ue464\ue947\ueb70\ue850\ue800\ue001",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -758,11 +758,11 @@
   },
   {
    "id": "P-09",
-   "title": "Диапазон после эмодзи (вне BMP) и anchor_hash",
+   "title": "Range after an emoji (outside the BMP) and anchor_hash",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
-    "base_text": "👍 Завтра встреча с клиентом в 15:00",
+    "base_text": "👍 Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 35,
@@ -783,20 +783,20 @@
          "kind": "customer",
          "ns": "crm",
          "id": "C-1042",
-         "name": "ООО «Пример»"
+         "name": "Acme Ltd"
         }
        ],
-       "anchor_hash": "ed7817335b753cd8"
+       "anchor_hash": "0f72986d73ffd220"
       }
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00020100010000000065000000650000001300000008000000000f1e2d3c4b5a46789abcdef0123456789c95b3cdea68b90ba268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb6b616e63686f725f686173687065643738313733333562373533636438"
+    "41544d4501000c00003c00020100010000000056000000560000001300000008000000000f1e2d3c4b5a46789abcdef012345678ee81430da9b79098a268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c74646b616e63686f725f686173687030663732393836643733666664323230"
    ],
-   "string": "👍 Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue201\ue200\ue200\ue206\ue700\ue200\ue265\ue200\ue200\ue330\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\uee95\ued3c\uefea\ue88b\ueb0b\uec26\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue97d\ue29e\uef09\uf0d0\uebe2\ue2c2\uecbd\ue29f\uef18\ue2d0\ued8d\ue2bc\uef0b\ue7d1\uea0c\ue4bb\ue8b6\ue36e\ue836\uea6f\ue925\uf168\ue817\ue568\ue906\ue764\ue573\uea31\ue573\ue533\ue556\ue437\ue553\ue563\ue843\uea00\ue001",
+   "string": "👍 Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue201\ue200\ue200\ue205\ue800\ue200\ue256\ue200\ue200\ue330\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uf081\ue630\uefa9\ued79\ue298\uec26\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue8b6\ue36e\ue836\uea6f\ue925\uf168\ue817\ue568\ue903\ue266\ue573\ue439\ue583\ue864\ue573\ue566\ue866\ue632\ue523\ue200\ue001",
    "expected": {
-    "base_text": "👍 Завтра встреча с клиентом в 15:00",
+    "base_text": "👍 Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -811,7 +811,7 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb6b616e63686f725f686173687065643738313733333562373533636438",
+      "payload_hex": "a268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c74646b616e63686f725f686173687030663732393836643733666664323230",
       "warnings": [],
       "data": {
        "entities": [
@@ -819,10 +819,10 @@
          "id": "C-1042",
          "ns": "crm",
          "kind": "customer",
-         "name": "ООО «Пример»"
+         "name": "Acme Ltd"
         }
        ],
-       "anchor_hash": "ed7817335b753cd8"
+       "anchor_hash": "0f72986d73ffd220"
       },
       "position": 35
      }
@@ -832,11 +832,11 @@
   },
   {
    "id": "P-10",
-   "title": "Два блока: внутри текста и в конце",
+   "title": "Two blocks: inside the text and at the end",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 25,
@@ -857,7 +857,7 @@
          "kind": "customer",
          "ns": "crm",
          "id": "C-1042",
-         "name": "ООО «Пример»"
+         "name": "Acme Ltd"
         }
        ]
       }
@@ -891,12 +891,12 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00020100010000000048000000480000001100000008000000000f1e2d3c4b5a46789abcdef0123456787b6bef1c2008da65a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb",
+    "41544d4501000c00003c00020100010000000039000000390000001100000008000000000f1e2d3c4b5a46789abcdef012345678f26108f1516e4bafa168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
     "41544d4501000c00003c00090100000000000072000000720000000000000000000000010f1e2d3c4b5a46789abcdef012345678bde1746dee6eca28a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
    ],
-   "string": "Завтра встреча с клиентом\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue201\ue200\ue200\ue204\uea00\ue200\ue248\ue200\ue200\ue310\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue987\ued6b\uf0f1\uee20\ue28d\uec65\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue97d\ue29e\uef09\uf0d0\uebe2\ue2c2\uecbd\ue29f\uef18\ue2d0\ued8d\ue2bc\uef0b\ue7d1\uea0c\ue4bb\ue001 в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uefee\ue8ec\uec28\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
+   "string": "Tomorrow we meet Acme Ltd\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue201\ue200\ue200\ue203\ueb00\ue200\ue239\ue200\ue200\ue310\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\ue461\ue28f\ue351\ue8e4\uedaf\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue001 at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uefee\ue8ec\uec28\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -911,7 +911,7 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb",
+      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
       "warnings": [],
       "data": {
        "entities": [
@@ -919,7 +919,7 @@
          "id": "C-1042",
          "ns": "crm",
          "kind": "customer",
-         "name": "ООО «Пример»"
+         "name": "Acme Ltd"
         }
        ]
       },
@@ -960,7 +960,7 @@
   },
   {
    "id": "P-11",
-   "title": "Служебные символы и чужой PUA в базовом тексте",
+   "title": "Service symbols and foreign PUA in the base text",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1015,14 +1015,14 @@
   },
   {
    "id": "P-12",
-   "title": "Якорь «абзацы»: CRLF, пустая строка",
+   "title": "Anchor: paragraphs; CRLF and an empty line",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
-    "base_text": "Первый\r\n\r\nВторой\nТретий",
+    "base_text": "Agenda\r\n\r\nCafé at noon\nBudget: €40",
     "blocks": [
      {
-      "position": 23,
+      "position": 34,
       "metadata_type": 1,
       "payload_format": 1,
       "compression": 0,
@@ -1035,18 +1035,18 @@
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
       "data": {
-       "topic": "Тест",
-       "anchor_hash": "f3b276e70a95cbb7"
+       "topic": "Café",
+       "anchor_hash": "2d8e0ac6027ca2b0"
       }
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c0001010002000000002d0000002d0000000100000002000000000f1e2d3c4b5a46789abcdef012345678b87a4dbeede2df53a265746f70696368d0a2d0b5d181d1826b616e63686f725f686173687066336232373665373061393563626237"
+    "41544d4501000c00003c0001010002000000002a0000002a0000000100000002000000000f1e2d3c4b5a46789abcdef0123456783785d4c2ab9fda91a265746f70696365436166c3a96b616e63686f725f686173687032643865306163363032376361326230"
    ],
-   "string": "Первый\r\n\r\nВторой\nТретий\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue202\ue200\ue200\ue202\uef00\ue200\ue22d\ue200\ue200\ue210\ue200\ue200\ue400\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uea7a\ue6db\uf0ed\uf02d\uf153\uec26\ue774\ue8f7\ue269\ue836\uead0\uec2d\ue2b5\uef18\ue3d1\uea26\ued61\ue8e6\ue568\ue8f7\ue45f\ue886\ue373\ue887\ue266\ue536\ue432\ue573\ue865\ue573\ue261\ue593\ue763\ue826\ue437\ue001",
+   "string": "Agenda\r\n\r\nCafé at noon\nBudget: €40\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue202\ue200\ue200\ue202\uec00\ue200\ue22a\ue200\ue200\ue210\ue200\ue200\ue400\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue983\ue985\uef4c\ue4ab\uebfd\uec91\uec26\ue774\ue8f7\ue269\ue836\ue743\ue816\ue8c3\uec96\ued61\ue8e6\ue568\ue8f7\ue45f\ue886\ue373\ue887\ue232\ue843\uea65\ue506\ue363\ue563\ue232\ue576\ue561\ue526\ue430\ue001",
    "expected": {
-    "base_text": "Первый\r\n\r\nВторой\nТретий",
+    "base_text": "Agenda\r\n\r\nCafé at noon\nBudget: €40",
     "blocks": [
      {
       "status": "ok",
@@ -1061,13 +1061,13 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a265746f70696368d0a2d0b5d181d1826b616e63686f725f686173687066336232373665373061393563626237",
+      "payload_hex": "a265746f70696365436166c3a96b616e63686f725f686173687032643865306163363032376361326230",
       "warnings": [],
       "data": {
-       "topic": "Тест",
-       "anchor_hash": "f3b276e70a95cbb7"
+       "topic": "Café",
+       "anchor_hash": "2d8e0ac6027ca2b0"
       },
-      "position": 23
+      "position": 34
      }
     ],
     "stray_service": []
@@ -1075,7 +1075,7 @@
   },
   {
    "id": "P-13",
-   "title": "Якорь «внешний объект», флаги critical и sensitive",
+   "title": "Anchor: an external object; flags critical and sensitive",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1100,7 +1100,7 @@
          "kind": "customer",
          "ns": "crm",
          "id": "C-1042",
-         "name": "ООО «Пример»"
+         "name": "Acme Ltd"
         }
        ]
       }
@@ -1108,9 +1108,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c03003c00020100030000000048000000480000000000000000000000000f1e2d3c4b5a46789abcdef0123456787b6bef1c3a57651aa168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb"
+    "41544d4501000c03003c00020100030000000039000000390000000000000000000000000f1e2d3c4b5a46789abcdef012345678f26108f14b31f4d0a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue500\ue5c0\ue202\ue210\ue203\ue200\ue200\ue204\uea00\ue200\ue248\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue987\ued6b\uf0f1\uee3a\ue776\ue71a\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue97d\ue29e\uef09\uf0d0\uebe2\ue2c2\uecbd\ue29f\uef18\ue2d0\ued8d\ue2bc\uef0b\ue7d1\uea0c\ue4bb\ue001",
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue500\ue5c0\ue202\ue210\ue203\ue200\ue200\ue203\ueb00\ue200\ue239\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\ue461\ue28f\ue34b\ue51f\ue6d0\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1127,7 +1127,7 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb",
+      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
       "warnings": [],
       "data": {
        "entities": [
@@ -1135,7 +1135,7 @@
          "id": "C-1042",
          "ns": "crm",
          "kind": "customer",
-         "name": "ООО «Пример»"
+         "name": "Acme Ltd"
         }
        ]
       },
@@ -1147,11 +1147,11 @@
   },
   {
    "id": "P-14",
-   "title": "JSON-payload",
+   "title": "JSON payload",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 33,
@@ -1180,9 +1180,9 @@
    "frames_hex": [
     "41544d4501000c00003c00040200000000000041000000410000000000000000000000000f1e2d3c4b5a46789abcdef012345678c2c5c2789633090e7b2263617465676f7279223a2273616c6573222c226c6162656c73223a5b22766970222c2272656e6577616c225d2c227072696f72697479223a2268696768227d"
    ],
-   "string": "Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue204\ue220\ue200\ue200\ue200\ue204\ue300\ue200\ue241\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98c\ue4c5\uee27\uea96\ue530\ueb0e\ue9b2\ue463\ue817\ue665\ue876\uf172\ue992\ue43a\ue427\ue561\ue8c6\ue773\ue422\uee22\ue8c6\ue362\ue856\uee73\ue423\uec5b\ue427\ue869\ue902\ue42c\ue427\ue465\ue8e6\ue777\ue816\uee22\ue7d2\uee22\ue907\ue469\ue8f7\ue469\ue947\ueb22\ue5a2\ue468\ue896\ue968\ue427\uef00\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue204\ue220\ue200\ue200\ue200\ue204\ue300\ue200\ue241\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98c\ue4c5\uee27\uea96\ue530\ueb0e\ue9b2\ue463\ue817\ue665\ue876\uf172\ue992\ue43a\ue427\ue561\ue8c6\ue773\ue422\uee22\ue8c6\ue362\ue856\uee73\ue423\uec5b\ue427\ue869\ue902\ue42c\ue427\ue465\ue8e6\ue777\ue816\uee22\ue7d2\uee22\ue907\ue469\ue8f7\ue469\ue947\ueb22\ue5a2\ue468\ue896\ue968\ue427\uef00\ue001",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -1215,11 +1215,11 @@
   },
   {
    "id": "P-15",
-   "title": "Кадр P-07 в алфавите A8",
+   "title": "Frame P-07 in alphabet A8",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A8",
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 33,
@@ -1252,9 +1252,9 @@
    "frames_hex": [
     "41544d4501000800003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d0ce324b1a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
    ],
-   "string": "Завтра встреча с клиентом в 15:00\ue000\ue010\ue141\ue154\ue14d\ue145\ue101\ue100\ue108\ue100\ue100\ue13c\ue100\ue109\ue101\ue100\ue100\ue100\ue100\ue100\ue100\ue172\ue100\ue100\ue100\ue172\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue10f\ue11e\ue12d\ue13c\ue14b\ue15a\ue146\ue178\ue19a\ue1bc\ue1de\ue1f0\ue112\ue134\ue156\ue178\ue1bd\ue1e1\ue174\ue16d\ue10c\ue1e3\ue124\ue1b1\ue1a4\ue162\ue174\ue17a\ue171\ue145\ue175\ue172\ue16f\ue170\ue165\ue12f\ue142\ue172\ue161\ue174\ue169\ue173\ue16c\ue161\ue176\ue161\ue164\ue16b\ue169\ue16e\ue164\ue167\ue16d\ue165\ue165\ue174\ue169\ue16e\ue167\ue165\ue173\ue174\ue161\ue172\ue174\ue178\ue119\ue132\ue130\ue132\ue136\ue12d\ue131\ue132\ue12d\ue133\ue130\ue154\ue131\ue135\ue13a\ue130\ue130\ue13a\ue130\ue130\ue12b\ue130\ue131\ue13a\ue130\ue130\ue16c\ue170\ue161\ue172\ue174\ue169\ue163\ue169\ue170\ue161\ue16e\ue174\ue173\ue181\ue1a3\ue162\ue169\ue164\ue166\ue143\ue12d\ue131\ue130\ue134\ue132\ue162\ue16e\ue173\ue163\ue163\ue172\ue16d\ue164\ue16b\ue169\ue16e\ue164\ue168\ue163\ue175\ue173\ue174\ue16f\ue16d\ue165\ue172\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue010\ue141\ue154\ue14d\ue145\ue101\ue100\ue108\ue100\ue100\ue13c\ue100\ue109\ue101\ue100\ue100\ue100\ue100\ue100\ue100\ue172\ue100\ue100\ue100\ue172\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue10f\ue11e\ue12d\ue13c\ue14b\ue15a\ue146\ue178\ue19a\ue1bc\ue1de\ue1f0\ue112\ue134\ue156\ue178\ue1bd\ue1e1\ue174\ue16d\ue10c\ue1e3\ue124\ue1b1\ue1a4\ue162\ue174\ue17a\ue171\ue145\ue175\ue172\ue16f\ue170\ue165\ue12f\ue142\ue172\ue161\ue174\ue169\ue173\ue16c\ue161\ue176\ue161\ue164\ue16b\ue169\ue16e\ue164\ue167\ue16d\ue165\ue165\ue174\ue169\ue16e\ue167\ue165\ue173\ue174\ue161\ue172\ue174\ue178\ue119\ue132\ue130\ue132\ue136\ue12d\ue131\ue132\ue12d\ue133\ue130\ue154\ue131\ue135\ue13a\ue130\ue130\ue13a\ue130\ue130\ue12b\ue130\ue131\ue13a\ue130\ue130\ue16c\ue170\ue161\ue172\ue174\ue169\ue163\ue169\ue170\ue161\ue16e\ue174\ue173\ue181\ue1a3\ue162\ue169\ue164\ue166\ue143\ue12d\ue131\ue130\ue134\ue132\ue162\ue16e\ue173\ue163\ue163\ue172\ue16d\ue164\ue16b\ue169\ue16e\ue164\ue168\ue163\ue175\ue173\ue174\ue16f\ue16d\ue165\ue172\ue001",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -1291,11 +1291,11 @@
   },
   {
    "id": "P-16",
-   "title": "Кадр P-07 в алфавите A15",
+   "title": "Frame P-07 in alphabet A15",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A15",
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 33,
@@ -1328,9 +1328,9 @@
    "frames_hex": [
     "41544d4501000f00003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d269665e4a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
    ],
-   "string": "Завтра встреча с клиентом в 15:00\ue000\ue012\udb88\udcaa\udb84\udf51\udb88\udc20\udb80\udcf0\udb80\udc01\udb9c\udc00\udb84\ude02\udb80\udc00\udb80\udc00\udb80\udc00\udb83\ude40\udb80\udc00\udb80\udf90\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udcf1\udb9c\udd69\udb9c\udd2d\udb8d\udc8c\udb9e\udc9a\udb97\ude6f\udb8f\udc04\udb91\ude8a\udb99\udf8b\udb9b\udf0b\udb94\uddb4\udb93\udd2c\udb99\udde4\udb94\ude31\udb87\udd1e\udb93\ude28\udb95\udf57\udb84\udf7b\udb90\udd94\udb97\ude84\udb9c\ude61\udb8e\ude34\udb97\udcdb\udb83\udc2e\udb99\ude16\udb88\udf5b\udb89\uddb9\udb92\udcce\udb9b\udd65\udb8c\udeba\udb86\ude5b\udb93\udcec\udb95\udf37\udb88\udf0b\udb92\uddd1\udb9c\udc32\udb8c\ude30\udb86\udd1b\udb82\udf4c\udb89\ude45\udb94\udf33\udb80\udea1\udb91\udcd4\udb9d\udc60\udb8c\udc3a\udb86\udc18\udb82\udecc\udb81\ude27\udb88\udf03\udb80\udf63\udb90\udd85\udb99\udce8\udb9a\udd63\udb8d\udcb8\udb86\udc5b\udb93\ude8e\udb8e\udc1a\udb86\udf13\udb89\udd91\udb93\udc86\udb8b\udd31\udb86\udc1a\udb83\udc98\udb93\uddce\udb8d\ude36\udb86\udf93\udb8d\udd91\udb95\uded2\udb9b\ude64\udb8d\udc31\udb97\udd5c\udb9b\ude8d\udb9d\uded6\udb8a\udf90\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue012\udb88\udcaa\udb84\udf51\udb88\udc20\udb80\udcf0\udb80\udc01\udb9c\udc00\udb84\ude02\udb80\udc00\udb80\udc00\udb80\udc00\udb83\ude40\udb80\udc00\udb80\udf90\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udcf1\udb9c\udd69\udb9c\udd2d\udb8d\udc8c\udb9e\udc9a\udb97\ude6f\udb8f\udc04\udb91\ude8a\udb99\udf8b\udb9b\udf0b\udb94\uddb4\udb93\udd2c\udb99\udde4\udb94\ude31\udb87\udd1e\udb93\ude28\udb95\udf57\udb84\udf7b\udb90\udd94\udb97\ude84\udb9c\ude61\udb8e\ude34\udb97\udcdb\udb83\udc2e\udb99\ude16\udb88\udf5b\udb89\uddb9\udb92\udcce\udb9b\udd65\udb8c\udeba\udb86\ude5b\udb93\udcec\udb95\udf37\udb88\udf0b\udb92\uddd1\udb9c\udc32\udb8c\ude30\udb86\udd1b\udb82\udf4c\udb89\ude45\udb94\udf33\udb80\udea1\udb91\udcd4\udb9d\udc60\udb8c\udc3a\udb86\udc18\udb82\udecc\udb81\ude27\udb88\udf03\udb80\udf63\udb90\udd85\udb99\udce8\udb9a\udd63\udb8d\udcb8\udb86\udc5b\udb93\ude8e\udb8e\udc1a\udb86\udf13\udb89\udd91\udb93\udc86\udb8b\udd31\udb86\udc1a\udb83\udc98\udb93\uddce\udb8d\ude36\udb86\udf93\udb8d\udd91\udb95\uded2\udb9b\ude64\udb8d\udc31\udb97\udd5c\udb9b\ude8d\udb9d\uded6\udb8a\udf90\ue001",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -1367,7 +1367,7 @@
   },
   {
    "id": "D-01",
-   "title": "Сжатие zlib (только декодирование)",
+   "title": "zlib compression (decoding only)",
    "mode": "decode_only",
    "frames_hex": [
     "41544d4501000c00003c000301010000000001a2000000830000000000000000000000000f1e2d3c4b5a46789abcdef01234567848aa393169a8be6b78da55cf491201511444517de92936a26f56237ef04a8850268a95d8002b35c81c644ecfe8de6f14e95c3d3fbfcb239551dcaa284f8b78a7fb2b6a6a4b585d6d056ba8ad614db50daca5b685b5d576b08eda1e96a91d605db523ac07bba299237d439e0c0cb93234e4cbc890336343de4c0cb93335e44f6ec8a199218fe67fa6d9a2bc"
@@ -1483,11 +1483,11 @@
   },
   {
    "id": "D-02",
-   "title": "Переносы строк и пробелы внутри блока",
+   "title": "Line breaks and spaces inside the block",
    "mode": "decode_only",
-   "string": "Завтра встреча с клиентом в 15:00\n\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\r\n\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678 \u200b\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001\n",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\n\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\r\n\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678 \u200b\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001\n",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00\n\n",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM\n\n",
     "blocks": [
      {
       "status": "ok",
@@ -1523,8 +1523,45 @@
    }
   },
   {
+   "id": "D-03",
+   "title": "CBOR numbers and lengths not in the shortest form",
+   "mode": "decode_only",
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue203\ue210\ue200\ue200\ue200\ue202\ue900\ue200\ue227\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\uebe8\ue274\ueab9\uee84\ue8a9\ued90\ue201\ue980\ue766\ue816\ue574\ue939\uea01\ued90\ue202\ue846\uf061\ue8d6\ue779\ue200\ue361\ue857\ue861\ue8c7\ue765\ue3b0\ue200\ue200\ue200\ue200\ue201\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 3,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "b90001780566616374739801b90002646e616d65790001616576616c75651b0000000000000001",
+      "warnings": [],
+      "data": {
+       "facts": [
+        {
+         "name": "a",
+         "value": 1
+        }
+       ]
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
    "id": "R-01",
-   "title": "Тип 0x0001 context",
+   "title": "Type 0x0001 context",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1544,7 +1581,7 @@
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
       "data": {
-       "topic": "Продление договора",
+       "topic": "Contract renewal",
        "domain": "sales",
        "role": "account_manager"
       }
@@ -1552,9 +1589,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c0001010000000000004e0000004e0000000000000000000000000f1e2d3c4b5a46789abcdef012345678be114eb80b81e289a364726f6c656f6163636f756e745f6d616e6167657265746f7069637823d09fd180d0bed0b4d0bbd0b5d0bdd0b8d0b520d0b4d0bed0b3d0bed0b2d0bed180d0b066646f6d61696e6573616c6573"
+    "41544d4501000c00003c0001010000000000003a0000003a0000000000000000000000000f1e2d3c4b5a46789abcdef01234567804ba2ec1c0f8d815a364726f6c656f6163636f756e745f6d616e6167657265746f70696370436f6e74726163742072656e6577616c66646f6d61696e6573616c6573"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue204\uf000\ue200\ue24e\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uf011\ue6eb\uea0b\uea1e\ue489\uec36\ue672\ue8f6\uee65\ue8f6\ue363\ue836\uf175\ue8e7\ue65f\ue8d6\ue36e\ue816\ue965\ue926\ue774\ue8f7\ue269\ue837\uea23\uef09\uf1d1\uea0d\ue2be\uef0b\ue6d0\uedbd\ue2b5\uef0b\uefd0\ued8d\ue2b5\ue40d\ue2b4\uef0b\uf0d0\ued3d\ue2be\uef0b\ue4d0\ueded\ue380\uef0b\ue266\ue846\uf16d\ue816\ueb6e\ue857\ue561\ue8c6\ue773\ue001",
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue203\uec00\ue200\ue23a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue6ba\ue4ec\ue3c0\uf18d\uea15\uec36\ue672\ue8f6\uee65\ue8f6\ue363\ue836\uf175\ue8e7\ue65f\ue8d6\ue36e\ue816\ue965\ue926\ue774\ue8f7\ue269\ue837\ue243\ue8f6\uf074\ue926\ue363\ue942\ue272\ue856\uf065\ue976\ue36c\ue866\ue66f\ue8d6\ue369\ue8e6\ue773\ue816\uee65\ue930\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1571,11 +1608,11 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a364726f6c656f6163636f756e745f6d616e6167657265746f7069637823d09fd180d0bed0b4d0bbd0b5d0bdd0b8d0b520d0b4d0bed0b3d0bed0b2d0bed180d0b066646f6d61696e6573616c6573",
+      "payload_hex": "a364726f6c656f6163636f756e745f6d616e6167657265746f70696370436f6e74726163742072656e6577616c66646f6d61696e6573616c6573",
       "warnings": [],
       "data": {
        "role": "account_manager",
-       "topic": "Продление договора",
+       "topic": "Contract renewal",
        "domain": "sales"
       },
       "position": 0
@@ -1586,7 +1623,7 @@
   },
   {
    "id": "R-02",
-   "title": "Тип 0x0002 entity_reference",
+   "title": "Type 0x0002 entity_reference",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1611,7 +1648,7 @@
          "kind": "customer",
          "ns": "crm",
          "id": "C-1042",
-         "name": "ООО «Пример»"
+         "name": "Acme Ltd"
         }
        ]
       }
@@ -1619,9 +1656,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00020100000000000048000000480000000000000000000000000f1e2d3c4b5a46789abcdef0123456787b6bef1c48f5991da168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb"
+    "41544d4501000c00003c00020100000000000039000000390000000000000000000000000f1e2d3c4b5a46789abcdef012345678f26108f1399308d7a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue200\ue200\ue200\ue204\uea00\ue200\ue248\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue987\ued6b\uf0f1\uee48\uf159\ueb1d\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue97d\ue29e\uef09\uf0d0\uebe2\ue2c2\uecbd\ue29f\uef18\ue2d0\ued8d\ue2bc\uef0b\ue7d1\uea0c\ue4bb\ue001",
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue200\ue200\ue200\ue203\ueb00\ue200\ue239\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\ue461\ue28f\ue339\ueb30\uead7\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1638,7 +1675,7 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb",
+      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
       "warnings": [],
       "data": {
        "entities": [
@@ -1646,7 +1683,7 @@
          "id": "C-1042",
          "ns": "crm",
          "kind": "customer",
-         "name": "ООО «Пример»"
+         "name": "Acme Ltd"
         }
        ]
       },
@@ -1658,7 +1695,7 @@
   },
   {
    "id": "R-03",
-   "title": "Тип 0x0003 structured_facts",
+   "title": "Type 0x0003 structured_facts",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1738,7 +1775,7 @@
   },
   {
    "id": "R-04",
-   "title": "Тип 0x0004 classification",
+   "title": "Type 0x0004 classification",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1806,7 +1843,7 @@
   },
   {
    "id": "R-05",
-   "title": "Тип 0x0005 constraints",
+   "title": "Type 0x0005 constraints",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1829,7 +1866,7 @@
        "rules": [
         {
          "kind": "language",
-         "value": "ru"
+         "value": "en"
         },
         {
          "kind": "tone",
@@ -1841,9 +1878,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00050100000000000038000000380000000000000000000000000f1e2d3c4b5a46789abcdef012345678295d227d04d07b12a16572756c657382a2646b696e64686c616e67756167656576616c7565627275a2646b696e6464746f6e656576616c756566666f726d616c"
+    "41544d4501000c00003c00050100000000000038000000380000000000000000000000000f1e2d3c4b5a46789abcdef0123456781a3d00a98895b790a16572756c657382a2646b696e64686c616e67756167656576616c756562656ea2646b696e6464746f6e656576616c756566666f726d616c"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue205\ue210\ue200\ue200\ue200\ue203\uea00\ue200\ue238\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ueb5d\ue427\uef04\uef07\ued12\uec16\ue772\ue956\uee65\ue938\ue4a2\ue846\ued69\ue8e6\ue668\ue8c6\ue36e\ue877\ue761\ue876\ue765\ue966\ue36c\ue956\ue762\ue927\ue7a2\ue846\ued69\ue8e6\ue664\ue946\uf16e\ue856\ue776\ue816\uee75\ue856\ue866\ue8f7\ue46d\ue816\uee00\ue001",
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue205\ue210\ue200\ue200\ue200\ue203\uea00\ue200\ue238\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue981\uec3d\ue20a\ueb88\ueb5b\ue990\uec16\ue772\ue956\uee65\ue938\ue4a2\ue846\ued69\ue8e6\ue668\ue8c6\ue36e\ue877\ue761\ue876\ue765\ue966\ue36c\ue956\ue762\ue856\uf0a2\ue846\ued69\ue8e6\ue664\ue946\uf16e\ue856\ue776\ue816\uee75\ue856\ue866\ue8f7\ue46d\ue816\uee00\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1860,13 +1897,13 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a16572756c657382a2646b696e64686c616e67756167656576616c7565627275a2646b696e6464746f6e656576616c756566666f726d616c",
+      "payload_hex": "a16572756c657382a2646b696e64686c616e67756167656576616c756562656ea2646b696e6464746f6e656576616c756566666f726d616c",
       "warnings": [],
       "data": {
        "rules": [
         {
          "kind": "language",
-         "value": "ru"
+         "value": "en"
         },
         {
          "kind": "tone",
@@ -1882,7 +1919,7 @@
   },
   {
    "id": "R-06",
-   "title": "Тип 0x0006 provenance",
+   "title": "Type 0x0006 provenance",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1944,11 +1981,11 @@
   },
   {
    "id": "R-07",
-   "title": "Тип 0x0007 relations",
+   "title": "Type 0x0007 relations",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 33,
@@ -1987,9 +2024,9 @@
    "frames_hex": [
     "41544d4501000c00003c0007010000000000004b0000004b0000000000000000000000000f1e2d3c4b5a46789abcdef01234567842b327a35f9ab42fa16972656c6174696f6e7381a362746fa362696466432d31303432626e736363726d646b696e6468637573746f6d65726372656c686d656e74696f6e736466726f6da1647370616e821108"
    ],
-   "string": "Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue207\ue210\ue200\ue200\ue200\ue204\ued00\ue200\ue24b\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue984\ue4b3\ue47a\ue55f\uebab\ue62f\uec16\ueb72\ue856\uee61\ue946\ueb6f\ue8e7\ue581\uec36\ue474\ue8fa\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue837\ue465\ue8c6\uea6d\ue856\uf074\ue896\uf16e\ue936\ue666\ue926\uf16d\uec16\ue673\ue906\ue36e\uea21\ue308\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue207\ue210\ue200\ue200\ue200\ue204\ued00\ue200\ue24b\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue984\ue4b3\ue47a\ue55f\uebab\ue62f\uec16\ueb72\ue856\uee61\ue946\ueb6f\ue8e7\ue581\uec36\ue474\ue8fa\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue837\ue465\ue8c6\uea6d\ue856\uf074\ue896\uf16e\ue936\ue666\ue926\uf16d\uec16\ue673\ue906\ue36e\uea21\ue308\ue001",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -2032,7 +2069,7 @@
   },
   {
    "id": "R-08",
-   "title": "Тип 0x0008 task_context",
+   "title": "Type 0x0008 task_context",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -2052,7 +2089,7 @@
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
       "data": {
-       "goal": "Подготовить предложение",
+       "goal": "Prepare a proposal",
        "deadline": "2026-12-30",
        "status": "open"
       }
@@ -2060,9 +2097,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00080100000000000055000000550000000000000000000000000f1e2d3c4b5a46789abcdef012345678713659e35425c460a364676f616c782dd09fd0bed0b4d0b3d0bed182d0bed0b2d0b8d182d18c20d0bfd180d0b5d0b4d0bbd0bed0b6d0b5d0bdd0b8d0b566737461747573646f70656e68646561646c696e656a323032362d31322d3330"
+    "41544d4501000c00003c00080100000000000039000000390000000000000000000000000f1e2d3c4b5a46789abcdef012345678b98e4acf54ad7724a364676f616c725072657061726520612070726f706f73616c66737461747573646f70656e68646561646c696e656a323032362d31322d3330"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue208\ue210\ue200\ue200\ue200\ue205\ue700\ue200\ue255\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue987\ue336\ue79e\ue554\ue45c\ue660\uec36\ue667\ue8f6\ue36c\ue982\uefd0\uebfd\ue2be\uef0b\ue6d0\ued3d\ue2be\uef18\ue4d0\ueded\ue2b2\uef0b\uead1\uea2d\ue38c\ue40d\ue2bf\uef18\ue2d0\ued5d\ue2b4\uef0b\uedd0\ueded\ue2b6\uef0b\ue7d0\ueddd\ue2b8\uef0b\ue766\ue937\ue661\ue947\ue773\ue846\uf170\ue856\uf068\ue846\ue761\ue846\uee69\ue8e6\ue76a\ue523\ue232\ue562\uef31\ue522\uef33\ue500\ue001",
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue208\ue210\ue200\ue200\ue200\ue203\ueb00\ue200\ue239\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\ueb8e\ue6ac\uf154\uecd7\ue924\uec36\ue667\ue8f6\ue36c\ue925\ue272\ue857\ue261\ue926\ue720\ue812\ue270\ue926\uf170\ue8f7\ue561\ue8c6\ue873\ue946\ue374\ue957\ue564\ue8f7\ue265\ue8e6\uea64\ue856\ue364\ue8c6\ueb6e\ue856\uec32\ue503\ue436\ue4d3\ue332\ue4d3\ue530\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2079,10 +2116,10 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a364676f616c782dd09fd0bed0b4d0b3d0bed182d0bed0b2d0b8d182d18c20d0bfd180d0b5d0b4d0bbd0bed0b6d0b5d0bdd0b8d0b566737461747573646f70656e68646561646c696e656a323032362d31322d3330",
+      "payload_hex": "a364676f616c725072657061726520612070726f706f73616c66737461747573646f70656e68646561646c696e656a323032362d31322d3330",
       "warnings": [],
       "data": {
-       "goal": "Подготовить предложение",
+       "goal": "Prepare a proposal",
        "status": "open",
        "deadline": "2026-12-30"
       },
@@ -2094,7 +2131,7 @@
   },
   {
    "id": "R-09",
-   "title": "Тип 0x0009 event",
+   "title": "Type 0x0009 event",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -2170,7 +2207,7 @@
   },
   {
    "id": "R-10",
-   "title": "Тип 0x000A bundle",
+   "title": "Type 0x000A bundle",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -2284,7 +2321,7 @@
   },
   {
    "id": "N-01",
-   "title": "Нет END",
+   "title": "No END",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00",
    "expected": {
@@ -2302,7 +2339,7 @@
   },
   {
    "id": "N-02",
-   "title": "Обрыв внутри заголовка",
+   "title": "Cut inside the header",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200",
    "expected": {
@@ -2320,7 +2357,7 @@
   },
   {
    "id": "N-03",
-   "title": "Блок короче заголовка, END есть",
+   "title": "Block shorter than the header, END present",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue001",
    "expected": {
@@ -2338,7 +2375,7 @@
   },
   {
    "id": "N-04",
-   "title": "Не хватает символа payload",
+   "title": "One payload symbol missing",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\ue001",
    "expected": {
@@ -2356,7 +2393,7 @@
   },
   {
    "id": "N-05",
-   "title": "Лишний символ перед END",
+   "title": "Extra symbol before END",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue200\ue001",
    "expected": {
@@ -2374,7 +2411,7 @@
   },
   {
    "id": "N-06",
-   "title": "Неверный magic",
+   "title": "Wrong magic",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue780\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2dc\ueaae\uead1\uecbc\uef00\ue001",
    "expected": {
@@ -2428,7 +2465,7 @@
   },
   {
    "id": "N-09",
-   "title": "Неверный header_crc32",
+   "title": "Wrong header_crc32",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2de\uecdb\uf0ef\uecbc\uef00\ue001",
    "expected": {
@@ -2446,7 +2483,7 @@
   },
   {
    "id": "N-10",
-   "title": "Искажён символ заголовка (поле message_id)",
+   "title": "Damaged header symbol (field message_id)",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5b\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue001",
    "expected": {
@@ -2464,7 +2501,7 @@
   },
   {
    "id": "N-11",
-   "title": "alphabet_id не совпадает с селектором",
+   "title": "alphabet_id does not match the selector",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue280\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue23f\ue9e6\ue34c\uecbc\uef00\ue001",
    "expected": {
@@ -2500,7 +2537,7 @@
   },
   {
    "id": "N-13",
-   "title": "Установлен бит 2 поля flags",
+   "title": "Bit 2 of flags is set",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue600\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue212\uefab\uecc4\uecbc\uef00\ue001",
    "expected": {
@@ -2572,7 +2609,7 @@
   },
   {
    "id": "N-17",
-   "title": "Без сжатия длины не равны",
+   "title": "Lengths differ without compression",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue500\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2c2\uef91\ued54\uecbc\uef00\ue001",
    "expected": {
@@ -2590,7 +2627,7 @@
   },
   {
    "id": "N-18",
-   "title": "Ненулевые биты дополнения",
+   "title": "Non-zero padding bits",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef01\ue001",
    "expected": {
@@ -2608,7 +2645,7 @@
   },
   {
    "id": "N-19",
-   "title": "Неверный payload_crc32",
+   "title": "Wrong payload_crc32",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue3bc\ue4ab\uea51\uecbc\uef00\ue001",
    "expected": {
@@ -2626,7 +2663,7 @@
   },
   {
    "id": "N-20",
-   "title": "Символ A8 внутри блока A12",
+   "title": "A8 symbol inside an A12 block",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\ue141\ue001",
    "expected": {
@@ -2644,7 +2681,7 @@
   },
   {
    "id": "N-21",
-   "title": "Неизвестный селектор U+E013",
+   "title": "Unknown selector U+E013",
    "mode": "decode_only",
    "string": "T\ue000\ue013\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue001",
    "expected": {
@@ -2662,7 +2699,7 @@
   },
   {
    "id": "N-22",
-   "title": "START без селектора: обычный текст",
+   "title": "START without a selector: ordinary text",
    "mode": "decode_only",
    "string": "T\ue000x",
    "expected": {
@@ -2676,7 +2713,7 @@
   },
   {
    "id": "N-23",
-   "title": "Распакованный размер больше payload_length",
+   "title": "Decompressed size is larger than payload_length",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue300\ue200\ue200\ue200\uec00\ue200\ue279\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98a\ue884\uee7c\ue87f\ue283\ue2da\ue989\ueeed\uee13\ue301\ue200\ue200\uee2a\ue24a\uf0b9\uf1ce\ue3a1\uf040\ue210\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue209\uef1a\uf09a\ue942\ue680\ue001",
    "expected": {
@@ -2694,7 +2731,7 @@
   },
   {
    "id": "N-24",
-   "title": "Оборванный CBOR",
+   "title": "Truncated CBOR",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\ueb00\ue200\ue209\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue981\ue5f3\ue5db\uecc2\ue7b8\ue37f\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue001",
    "expected": {
@@ -2712,7 +2749,7 @@
   },
   {
    "id": "N-25",
-   "title": "Повтор ключа в CBOR",
+   "title": "Repeated key in CBOR",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue201\ue500\ue200\ue213\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue988\uf076\ue6fb\uee22\ue45a\ue71d\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b6\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
    "expected": {
@@ -2730,7 +2767,7 @@
   },
   {
    "id": "N-26",
-   "title": "Дробное число CBOR (float)",
+   "title": "CBOR floating-point number",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue210\ue200\ue200\ue200\ue200\ue800\ue200\ue206\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uf19a\uf1e5\ue377\ue7a6\ued6d\uec16\ue361\uf193\uf000\ue001",
    "expected": {
@@ -2748,7 +2785,7 @@
   },
   {
    "id": "N-27",
-   "title": "Незарегистрированный тип",
+   "title": "Unregistered type",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue323\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue41b\ue5da\uea70\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
    "expected": {
@@ -2783,7 +2820,7 @@
   },
   {
    "id": "N-28",
-   "title": "Диапазон за пределами текста",
+   "title": "Range outside the text",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue201\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue700\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue474\ue5f7\uefbd\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
    "expected": {
@@ -2818,7 +2855,7 @@
   },
   {
    "id": "N-29",
-   "title": "Диапазон: переполнение start + length",
+   "title": "Range: overflow of start + length",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue201\ue200\ue200\ue200\uec00\ue200\ue20a\uf1ff\uf1ff\uf1f0\ue200\ue200\ue400\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue45c\ueba2\ued47\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
    "expected": {
@@ -2853,7 +2890,7 @@
   },
   {
    "id": "N-30",
-   "title": "anchor_type = 0 с ненулевой длиной",
+   "title": "anchor_type = 0 with a non-zero length",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue42e\uedbb\ue5a8\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
    "expected": {
@@ -2888,11 +2925,11 @@
   },
   {
    "id": "N-31",
-   "title": "Текст изменён после создания блока",
+   "title": "Text changed after the block was created",
    "mode": "decode_only",
-   "string": "Послезавтра\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue202\ue900\ue200\ue227\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue985\uef21\ue999\uea68\uef90\ueed8\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b6\ued61\ue8e6\ue568\ue8f7\ue45f\ue886\ue373\ue887\ue236\ue586\ue835\ue823\ue761\ue813\ue963\ue526\ue538\ue586\ue562\ue001",
+   "string": "The day after tomorrow\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue202\ue900\ue200\ue227\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue93a\uea88\ue42c\ueff8\ue809\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b6\ued61\ue8e6\ue568\ue8f7\ue45f\ue886\ue373\ue887\ue234\ue553\ue861\ue573\ue562\ue826\ue565\ue866\ue431\ue846\ue766\ue001",
    "expected": {
-    "base_text": "Послезавтра",
+    "base_text": "The day after tomorrow",
     "blocks": [
      {
       "status": "ok",
@@ -2907,15 +2944,15 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a265746f706963626f6b6b616e63686f725f686173687036386635623561613763326338386362",
+      "payload_hex": "a265746f706963626f6b6b616e63686f725f686173687034353661373362626365666231646566",
       "warnings": [
        "anchor_changed"
       ],
       "data": {
        "topic": "ok",
-       "anchor_hash": "68f5b5aa7c2c88cb"
+       "anchor_hash": "456a73bbcefb1def"
       },
-      "position": 11
+      "position": 22
      }
     ],
     "stray_service": []
@@ -2924,7 +2961,7 @@
   },
   {
    "id": "N-32",
-   "title": "Повреждённый блок не мешает следующему",
+   "title": "A damaged block does not affect the next one",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue414\uf0aa\ue238\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001Z",
    "expected": {
@@ -2964,7 +3001,7 @@
   },
   {
    "id": "N-33",
-   "title": "Пропущен первый блок",
+   "title": "The first block is missing",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue414\uf0aa\ue238\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
    "expected": {
@@ -2999,7 +3036,7 @@
   },
   {
    "id": "N-34",
-   "title": "Блоки двух разных сообщений (цитата)",
+   "title": "Blocks of two different messages (a quote)",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue48b\ue502\ue5a6\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\uec1b\ue4c3\uef4e\ue7f6\ue6a7\ued8c\uebd0\uf01f\ue4a3\ued4c\ue7d2\ue5c5\uf1ef\ue4aa\ue20b\ue535\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
    "expected": {
@@ -3056,7 +3093,7 @@
   },
   {
    "id": "N-35",
-   "title": "Блоков больше предела (предел в векторе — 2)",
+   "title": "More blocks than the limit (2 in this vector)",
    "mode": "decode_only",
    "options": {
     "max_blocks": 2
@@ -3115,7 +3152,7 @@
   },
   {
    "id": "N-36",
-   "title": "Лишний байт после сжатых данных zlib",
+   "title": "Extra byte after the zlib data",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue300\ue200\ue200\ue200\uec00\ue200\ue213\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue44f\uf1fc\ue9c5\ue989\uee5b\ueb85\uec92\ue7f9\ue299\uebc9\ue69f\ue2d0\ue219\ue520\ue662\ue200\ue001",
    "expected": {
@@ -3133,7 +3170,7 @@
   },
   {
    "id": "N-37",
-   "title": "Целое CBOR −2^53, меньше допустимого",
+   "title": "CBOR integer −2^53, below the allowed range",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uee00\ue200\ue20c\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\uec10\uf062\ue7c3\ue8fe\ue3aa\uec16\ue361\ue5b0\ue21f\uf1ff\uf1ff\uf1ff\uf1ff\ue001",
    "expected": {
@@ -3151,7 +3188,7 @@
   },
   {
    "id": "N-38",
-   "title": "Неверный UTF-8 в JSON",
+   "title": "Invalid UTF-8 in JSON",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue220\ue200\ue200\ue200\ue200\uef00\ue200\ue20d\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98d\ue35d\ueac9\ue220\ue9dd\uee62\ue9b2\ue474\ue8f7\ue269\ue832\ue43a\ue42f\uf122\ue9d0\ue001",
    "expected": {
@@ -3169,7 +3206,7 @@
   },
   {
    "id": "N-39",
-   "title": "NaN в JSON",
+   "title": "NaN in JSON",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue220\ue200\ue200\ue200\ue200\uef00\ue200\ue20d\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\uf068\ue957\uec44\ue2be\ue4e0\ue9b2\ue474\ue8f7\ue269\ue832\ue43a\ue6e6\ue34e\ue9d0\ue001",
    "expected": {
@@ -3186,12 +3223,30 @@
    "checks": "bad_payload"
   },
   {
+   "id": "N-40",
+   "title": "Repeated key in CBOR, its length written in two forms",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue201\ue600\ue200\ue214\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\ue795\ued8e\ue3cf\ue972\uef4c\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b7\uea05\ue946\uf170\ue896\ue562\ue8f6\ued00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload"
+  },
+  {
    "id": "B-01",
-   "title": "Событие P-07 символами Брайля",
+   "title": "Event P-07 in Braille signs",
    "mode": "encode_decode",
    "input": {
     "alphabet": "B8",
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "position": 33,
@@ -3224,9 +3279,9 @@
    "frames_hex": [
     "41544d4501002800003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d50ba400ba462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
    ],
-   "string": "Завтра встреча с клиентом в 15:00⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁······⡲···⡲············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⡐⢺⡀⠋⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁······⡲···⡲············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⡐⢺⡀⠋⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲",
    "expected": {
-    "base_text": "Завтра встреча с клиентом в 15:00",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
      {
       "status": "ok",
@@ -3263,7 +3318,7 @@
   },
   {
    "id": "B-02",
-   "title": "Все 256 значений байта",
+   "title": "All 256 byte values",
    "mode": "encode_decode",
    "input": {
     "alphabet": "B8",
@@ -3318,14 +3373,14 @@
   },
   {
    "id": "B-03",
-   "title": "Блок внутри текста, сразу за ним — «·» и текст Брайля",
+   "title": "Block inside the text, directly followed by “·” and Braille text",
    "mode": "encode_decode",
    "input": {
     "alphabet": "B8",
-    "base_text": "До·⠃После",
+    "base_text": "Before·⠃After",
     "blocks": [
      {
-      "position": 2,
+      "position": 6,
       "metadata_type": 65535,
       "payload_format": 0,
       "compression": 0,
@@ -3344,9 +3399,9 @@
    "frames_hex": [
     "41544d4501002800003cffff0000000000000003000000030000000000000000000000000f1e2d3c4b5a46789abcdef012345678e65ae853aadbcabe000100"
    ],
-   "string": "До⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠃···⠃············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣦⡚⣨⡓⢪⣛⣊⢾·⠁··⠃После",
+   "string": "Before⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠃···⠃············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣦⡚⣨⡓⢪⣛⣊⢾·⠁··⠃After",
    "expected": {
-    "base_text": "До·⠃После",
+    "base_text": "Before·⠃After",
     "blocks": [
      {
       "status": "ok",
@@ -3365,7 +3420,7 @@
       "warnings": [
        "unknown_type"
       ],
-      "position": 2
+      "position": 6
      }
     ],
     "stray_service": []
@@ -3373,11 +3428,11 @@
   },
   {
    "id": "B-04",
-   "title": "Буквы ATME внутри payload",
+   "title": "Letters ATME inside the payload",
    "mode": "encode_decode",
    "input": {
     "alphabet": "B8",
-    "base_text": "Т",
+    "base_text": "T",
     "blocks": [
      {
       "position": 1,
@@ -3393,17 +3448,17 @@
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
       "data": {
-       "topic": "ATME и ATME"
+       "topic": "ATME and ATME"
       }
      }
     ]
    },
    "frames_hex": [
-    "41544d4501002800003c00010100000000000014000000140000000000000000000000000f1e2d3c4b5a46789abcdef01234567844b0d53054b67eada165746f7069636c41544d4520d0b82041544d45"
+    "41544d4501002800003c00010100000000000015000000150000000000000000000000000f1e2d3c4b5a46789abcdef012345678311b7806bf6b4c53a165746f7069636d41544d4520616e642041544d45"
    ],
-   "string": "Т⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠔···⠔············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⡄⢰⣕⠰⡔⢶⡾⢭⢡⡥⡴⡯⡰⡩⡣⡬⡁⡔⡍⡅⠠⣐⢸⠠⡁⡔⡍⡅",
+   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠕···⠕············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠱⠛⡸⠆⢿⡫⡌⡓⢡⡥⡴⡯⡰⡩⡣⡭⡁⡔⡍⡅⠠⡡⡮⡤⠠⡁⡔⡍⡅",
    "expected": {
-    "base_text": "Т",
+    "base_text": "T",
     "blocks": [
      {
       "status": "ok",
@@ -3418,10 +3473,10 @@
       },
       "sequence_no": 0,
       "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a165746f7069636c41544d4520d0b82041544d45",
+      "payload_hex": "a165746f7069636d41544d4520616e642041544d45",
       "warnings": [],
       "data": {
-       "topic": "ATME и ATME"
+       "topic": "ATME and ATME"
       },
       "position": 1
      }
@@ -3431,7 +3486,7 @@
   },
   {
    "id": "B-05",
-   "title": "Начало блока ⡁⡔⡍⡅ как обычный текст: экранирование",
+   "title": "Start of a block ⡁⡔⡍⡅ as ordinary text: escaping",
    "mode": "encode_decode",
    "input": {
     "alphabet": "B8",
@@ -3486,7 +3541,7 @@
   },
   {
    "id": "B-06",
-   "title": "То же экранирование при блоке A12",
+   "title": "The same escaping with an A12 block",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -3541,7 +3596,7 @@
   },
   {
    "id": "B-07",
-   "title": "Блоки A12 и B8 подряд",
+   "title": "A12 and B8 blocks in a row",
    "mode": "decode_only",
    "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue48b\ue502\ue5a6\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
    "expected": {
@@ -3594,7 +3649,7 @@
   },
   {
    "id": "B-08",
-   "title": "Переносы строк и пробелы внутри блока",
+   "title": "Line breaks and spaces inside the block",
    "mode": "decode_only",
    "string": "T\n⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊\r\n···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴ ⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫\nZ",
    "expected": {
@@ -3627,7 +3682,7 @@
   },
   {
    "id": "B-09",
-   "title": "Обрыв внутри заголовка",
+   "title": "Cut inside the header",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼",
    "expected": {
@@ -3645,7 +3700,7 @@
   },
   {
    "id": "B-10",
-   "title": "Обрыв внутри payload",
+   "title": "Cut inside the payload",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯Z",
    "expected": {
@@ -3663,7 +3718,7 @@
   },
   {
    "id": "B-11",
-   "title": "Искажён знак заголовка",
+   "title": "Damaged header sign",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡊⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
    "expected": {
@@ -3681,7 +3736,7 @@
   },
   {
    "id": "B-12",
-   "title": "Искажён знак payload",
+   "title": "Damaged payload sign",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡪Z",
    "expected": {
@@ -3699,7 +3754,7 @@
   },
   {
    "id": "B-13",
-   "title": "Обрыв заголовка, сразу следом целый блок",
+   "title": "Cut header, directly followed by an intact block",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊······⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
    "expected": {
@@ -3739,7 +3794,7 @@
   },
   {
    "id": "B-14",
-   "title": "Потерян знак payload, сразу следом целый блок",
+   "title": "Lost payload sign, directly followed by an intact block",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁······⡲···⡲············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⡐⢺⡀⠋⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
    "expected": {
@@ -3779,7 +3834,7 @@
   },
   {
    "id": "B-15",
-   "title": "alphabet_id = 0x0C в блоке Брайля",
+   "title": "alphabet_id = 0x0C in a Braille block",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁·⠌··⠼⣿⣿·······⠂···⠂············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣩⣿⣉⣐⡂⠩⠌⡋⢫⣍Z",
    "expected": {
@@ -3797,7 +3852,7 @@
   },
   {
    "id": "B-16",
-   "title": "Канал удалил все «·»",
+   "title": "The channel removed every “·”",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁⠨⠼⠁⠁⠊⠊⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
    "expected": {
@@ -3815,7 +3870,7 @@
   },
   {
    "id": "B-17",
-   "title": "Искажено начало блока: остаётся текстом",
+   "title": "Damaged start of the block: it stays in the text",
    "mode": "decode_only",
    "string": "T⡀⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
    "expected": {
@@ -3827,7 +3882,7 @@
   },
   {
    "id": "B-18",
-   "title": "Блоков больше предела (предел в векторе — 1)",
+   "title": "More blocks than the limit (1 in this vector)",
    "mode": "decode_only",
    "options": {
     "max_blocks": 1
@@ -3868,7 +3923,7 @@
   },
   {
    "id": "B-19",
-   "title": "U+2800 вместо «·»: не входит в алфавит, блок обрывается",
+   "title": "U+2800 instead of “·”: not in the alphabet, the block is cut",
    "mode": "decode_only",
    "string": "T⡁⡔⡍⡅⠁⠀⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
    "expected": {

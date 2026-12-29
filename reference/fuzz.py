@@ -18,7 +18,7 @@ POOL = [0xE000, 0xE001, 0xE002, 0xE010, 0xE011, 0xE012, 0xE013, 0xE05A, 0xE141, 
 strings = [v["string"] for v in V["vectors"] if len(v["string"]) < 700]
 strings += [s for s in strings if "\u2841" in s] * 3
 data = [b["data"] for v in V["vectors"] for b in v["expected"]["blocks"] if b.get("payload_format") == CBOR]
-text_only = [{"topic": "Тест", "labels": ["a", "b"], "on": True, "none": None}]   # no numbers: parsers differ in how they show 1.0
+text_only = [{"topic": "Café", "labels": ["a", "b"], "on": True, "none": None}]   # no numbers: parsers differ in how they show 1.0
 
 
 def damaged_string():
