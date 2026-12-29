@@ -1,0 +1,4133 @@
+{
+ "spec": "ATME-1.0",
+ "date": "2026-12-29",
+ "decoder_limit_bytes": 1048576,
+ "decoder_max_blocks": 64,
+ "note": "PUA и невидимые символы записаны как \\uXXXX. position, stray_service и anchor считаются в кодовых точках базового текста.",
+ "crc32": [
+  {
+   "ascii": "",
+   "crc32": "00000000"
+  },
+  {
+   "ascii": "123456789",
+   "crc32": "CBF43926"
+  }
+ ],
+ "packing": [
+  {
+   "alphabet": "A8",
+   "bytes_hex": "",
+   "code_points": []
+  },
+  {
+   "alphabet": "A8",
+   "bytes_hex": "41",
+   "code_points": [
+    "U+E141"
+   ]
+  },
+  {
+   "alphabet": "A8",
+   "bytes_hex": "abcd",
+   "code_points": [
+    "U+E1AB",
+    "U+E1CD"
+   ]
+  },
+  {
+   "alphabet": "A8",
+   "bytes_hex": "abcdef",
+   "code_points": [
+    "U+E1AB",
+    "U+E1CD",
+    "U+E1EF"
+   ]
+  },
+  {
+   "alphabet": "A8",
+   "bytes_hex": "000000",
+   "code_points": [
+    "U+E100",
+    "U+E100",
+    "U+E100"
+   ]
+  },
+  {
+   "alphabet": "A8",
+   "bytes_hex": "ffffff",
+   "code_points": [
+    "U+E1FF",
+    "U+E1FF",
+    "U+E1FF"
+   ]
+  },
+  {
+   "alphabet": "A8",
+   "values": [
+    0,
+    1,
+    127,
+    255
+   ],
+   "code_points": [
+    "U+E100",
+    "U+E101",
+    "U+E17F",
+    "U+E1FF"
+   ]
+  },
+  {
+   "alphabet": "A12",
+   "bytes_hex": "",
+   "code_points": []
+  },
+  {
+   "alphabet": "A12",
+   "bytes_hex": "41",
+   "code_points": [
+    "U+E610"
+   ]
+  },
+  {
+   "alphabet": "A12",
+   "bytes_hex": "abcd",
+   "code_points": [
+    "U+ECBC",
+    "U+EF00"
+   ]
+  },
+  {
+   "alphabet": "A12",
+   "bytes_hex": "abcdef",
+   "code_points": [
+    "U+ECBC",
+    "U+EFEF"
+   ]
+  },
+  {
+   "alphabet": "A12",
+   "bytes_hex": "000000",
+   "code_points": [
+    "U+E200",
+    "U+E200"
+   ]
+  },
+  {
+   "alphabet": "A12",
+   "bytes_hex": "ffffff",
+   "code_points": [
+    "U+F1FF",
+    "U+F1FF"
+   ]
+  },
+  {
+   "alphabet": "A12",
+   "values": [
+    0,
+    1,
+    2047,
+    4095
+   ],
+   "code_points": [
+    "U+E200",
+    "U+E201",
+    "U+E9FF",
+    "U+F1FF"
+   ]
+  },
+  {
+   "alphabet": "A15",
+   "bytes_hex": "",
+   "code_points": []
+  },
+  {
+   "alphabet": "A15",
+   "bytes_hex": "41",
+   "code_points": [
+    "U+F2080"
+   ]
+  },
+  {
+   "alphabet": "A15",
+   "bytes_hex": "abcd",
+   "code_points": [
+    "U+F55E6",
+    "U+F4000"
+   ]
+  },
+  {
+   "alphabet": "A15",
+   "bytes_hex": "abcdef",
+   "code_points": [
+    "U+F55E6",
+    "U+F7BC0"
+   ]
+  },
+  {
+   "alphabet": "A15",
+   "bytes_hex": "000000",
+   "code_points": [
+    "U+F0000",
+    "U+F0000"
+   ]
+  },
+  {
+   "alphabet": "A15",
+   "bytes_hex": "ffffff",
+   "code_points": [
+    "U+F7FFF",
+    "U+F7FC0"
+   ]
+  },
+  {
+   "alphabet": "A15",
+   "values": [
+    0,
+    1,
+    16383,
+    32767
+   ],
+   "code_points": [
+    "U+F0000",
+    "U+F0001",
+    "U+F3FFF",
+    "U+F7FFF"
+   ]
+  },
+  {
+   "alphabet": "B8",
+   "bytes_hex": "",
+   "code_points": []
+  },
+  {
+   "alphabet": "B8",
+   "bytes_hex": "41",
+   "code_points": [
+    "U+2841"
+   ]
+  },
+  {
+   "alphabet": "B8",
+   "bytes_hex": "abcdef",
+   "code_points": [
+    "U+28AB",
+    "U+28CD",
+    "U+28EF"
+   ]
+  },
+  {
+   "alphabet": "B8",
+   "bytes_hex": "000000",
+   "code_points": [
+    "U+00B7",
+    "U+00B7",
+    "U+00B7"
+   ]
+  },
+  {
+   "alphabet": "B8",
+   "bytes_hex": "ffffff",
+   "code_points": [
+    "U+28FF",
+    "U+28FF",
+    "U+28FF"
+   ]
+  }
+ ],
+ "vectors": [
+  {
+   "id": "P-01",
+   "title": "Пустой raw-payload",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": ""
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003cffff0000000000000000000000000000000000000000000000000f1e2d3c4b5a46789abcdef012345678000000007c59815e"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue27c\ue798\ue35e\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-02",
+   "title": "1 байт, дополнение 4 бита",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "ab"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003cffff0000000000000001000000010000000000000000000000000f1e2d3c4b5a46789abcdef012345678930695edb3aed4d0ab"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue201\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\ue506\ueb5e\uefb3\ueced\ue6d0\uecb0\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "ab",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-03",
+   "title": "2 байта, дополнение 8 бит",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "abcd"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003cffff0000000000000002000000020000000000000000000000000f1e2d3c4b5a46789abcdef012345678e9ffc9d042290c4babcd"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "abcd",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-04",
+   "title": "3 байта, без дополнения",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "abcdef"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003cffff0000000000000003000000030000000000000000000000000f1e2d3c4b5a46789abcdef012345678648d3d7963b7668aabcdef"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue500\ue200\ue203\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue986\ue68d\ue5d7\ueb63\ued76\ue88a\uecbc\uefef\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "abcdef",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-05",
+   "title": "Нулевые байты в конце payload сохраняются",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "01000000"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003cffff0000000000000004000000040000000000000000000000000f1e2d3c4b5a46789abcdef01234567899f8b879b79af54301000000"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue600\ue200\ue204\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\uebf8\ued87\uebb7\uebaf\ue743\ue210\ue200\ue200\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "01000000",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-06",
+   "title": "Все 256 значений байта",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003cffff0000000000000100000001000000000000000000000000000f1e2d3c4b5a46789abcdef01234567829058c735098f814000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue210\ue200\ue200\ue300\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ueb05\ueac7\ue550\ueb8f\uea14\ue200\ue302\ue230\ue605\ue260\ue908\ue290\uec0b\ue2c0\uef0e\ue2f1\ue211\ue321\ue514\ue351\ue817\ue381\ueb1a\ue3b1\uee1d\ue3e1\uf120\ue412\ue423\ue442\ue726\ue472\uea29\ue4a2\ued2c\ue4d2\uf02f\ue503\ue332\ue533\ue635\ue563\ue938\ue593\uec3b\ue5c3\uef3e\ue5f4\ue241\ue624\ue544\ue654\ue847\ue684\ueb4a\ue6b4\uee4d\ue6e4\uf150\ue715\ue453\ue745\ue756\ue775\uea59\ue7a5\ued5c\ue7d5\uf05f\ue806\ue362\ue836\ue665\ue866\ue968\ue896\uec6b\ue8c6\uef6e\ue8f7\ue271\ue927\ue574\ue957\ue877\ue987\ueb7a\ue9b7\uee7d\ue9e7\uf180\uea18\ue483\uea48\ue786\uea78\uea89\ueaa8\ued8c\uead8\uf08f\ueb09\ue392\ueb39\ue695\ueb69\ue998\ueb99\uec9b\uebc9\uef9e\uebfa\ue2a1\uec2a\ue5a4\uec5a\ue8a7\uec8a\uebaa\uecba\ueead\uecea\uf1b0\ued1b\ue4b3\ued4b\ue7b6\ued7b\ueab9\uedab\uedbc\ueddb\uf0bf\uee0c\ue3c2\uee3c\ue6c5\uee6c\ue9c8\uee9c\ueccb\ueecc\uefce\ueefd\ue2d1\uef2d\ue5d4\uef5d\ue8d7\uef8d\uebda\uefbd\ueedd\uefed\uf1e0\uf01e\ue4e3\uf04e\ue7e6\uf07e\ueae9\uf0ae\uedec\uf0de\uf0ef\uf10f\ue3f2\uf13f\ue6f5\uf16f\ue9f8\uf19f\uecfb\uf1cf\ueffe\uf1f0\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-07",
+   "title": "Событие, якорь «весь текст»",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "tz": "Europe/Bratislava",
+       "participants": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d71b449b6a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+   ],
+   "string": "Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-08",
+   "title": "Основной сценарий: bundle из события, приоритета и источника",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 10,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "items": [
+        {
+         "type": 9,
+         "data": {
+          "kind": "meeting",
+          "start": "2026-12-30T15:00:00+01:00",
+          "tz": "Europe/Bratislava",
+          "participants": [
+           {
+            "kind": "customer",
+            "ns": "crm",
+            "id": "C-1042"
+           }
+          ]
+         }
+        },
+        {
+         "type": 4,
+         "data": {
+          "priority": "normal"
+         }
+        },
+        {
+         "type": 6,
+         "data": {
+          "source": "user"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c000a01000000000000bc000000bc0000000000000000000000000f1e2d3c4b5a46789abcdef012345678657f6a7ae28d24baa1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506"
+   ],
+   "string": "Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue20a\ue210\ue200\ue200\ue200\ue20b\uee00\ue200\ue2bc\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue986\ue77f\ue8a7\uece2\uead2\ue6ba\uec16\ue769\ue946\ue76d\ue938\ue5a2\ue846\ue661\ue946\ue3a4\ue827\ue67a\ue914\ue775\ue926\uf170\ue852\uf142\ue926\ue374\ue897\ue56c\ue817\ue861\ue846\ued69\ue8e6\ue667\ue8d6\ue765\ue946\ueb6e\ue876\ue773\ue946\ue372\ue947\uea19\ue523\ue232\ue562\uef31\ue522\uef33\ue505\ue631\ue553\uec30\ue503\uec30\ue502\ued30\ue513\uec30\ue506\uee70\ue817\ue474\ue896\ue569\ue906\ue36e\ue947\ue581\uec36\ue469\ue846\ue843\ue4d3\ue330\ue543\ue462\ue8e7\ue563\ue837\ue46d\ue846\ued69\ue8e6\ue668\ue837\ue773\ue946\uf16d\ue857\ue464\ue947\ueb70\ue850\ueba2\ue846\ue661\ue946\ue3a1\ue887\ue272\ue896\uf172\ue897\ue679\ue866\uf06f\ue926\uef61\ue8c6\ue674\ue997\ue265\ue24a\ue464\ue846\ue374\ue81a\ue366\ue936\uf175\ue926\ue565\ue847\ue773\ue857\ue464\ue947\ueb70\ue850\ue800\ue001",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 10,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506",
+      "warnings": [],
+      "data": {
+       "items": [
+        {
+         "data": {
+          "tz": "Europe/Bratislava",
+          "kind": "meeting",
+          "start": "2026-12-30T15:00:00+01:00",
+          "participants": [
+           {
+            "id": "C-1042",
+            "ns": "crm",
+            "kind": "customer"
+           }
+          ]
+         },
+         "type": 9
+        },
+        {
+         "data": {
+          "priority": "normal"
+         },
+         "type": 4
+        },
+        {
+         "data": {
+          "source": "user"
+         },
+         "type": 6
+        }
+       ]
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-09",
+   "title": "Диапазон после эмодзи (вне BMP) и anchor_hash",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "👍 Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 35,
+      "metadata_type": 2,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 1,
+       "start": 19,
+       "length": 8
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "entities": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042",
+         "name": "ООО «Пример»"
+        }
+       ],
+       "anchor_hash": "ed7817335b753cd8"
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00020100010000000065000000650000001300000008000000000f1e2d3c4b5a46789abcdef0123456789c95b3cdea68b90ba268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb6b616e63686f725f686173687065643738313733333562373533636438"
+   ],
+   "string": "👍 Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue201\ue200\ue200\ue206\ue700\ue200\ue265\ue200\ue200\ue330\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\uee95\ued3c\uefea\ue88b\ueb0b\uec26\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue97d\ue29e\uef09\uf0d0\uebe2\ue2c2\uecbd\ue29f\uef18\ue2d0\ued8d\ue2bc\uef0b\ue7d1\uea0c\ue4bb\ue8b6\ue36e\ue836\uea6f\ue925\uf168\ue817\ue568\ue906\ue764\ue573\uea31\ue573\ue533\ue556\ue437\ue553\ue563\ue843\uea00\ue001",
+   "expected": {
+    "base_text": "👍 Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 2,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 1,
+       "start": 19,
+       "length": 8
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb6b616e63686f725f686173687065643738313733333562373533636438",
+      "warnings": [],
+      "data": {
+       "entities": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer",
+         "name": "ООО «Пример»"
+        }
+       ],
+       "anchor_hash": "ed7817335b753cd8"
+      },
+      "position": 35
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-10",
+   "title": "Два блока: внутри текста и в конце",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 25,
+      "metadata_type": 2,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 1,
+       "start": 17,
+       "length": 8
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "entities": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042",
+         "name": "ООО «Пример»"
+        }
+       ]
+      }
+     },
+     {
+      "position": 33,
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "tz": "Europe/Bratislava",
+       "participants": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00020100010000000048000000480000001100000008000000000f1e2d3c4b5a46789abcdef0123456787b6bef1c2008da65a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb",
+    "41544d4501000c00003c00090100000000000072000000720000000000000000000000010f1e2d3c4b5a46789abcdef012345678bde1746dee6eca28a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+   ],
+   "string": "Завтра встреча с клиентом\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue201\ue200\ue200\ue204\uea00\ue200\ue248\ue200\ue200\ue310\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue987\ued6b\uf0f1\uee20\ue28d\uec65\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue97d\ue29e\uef09\uf0d0\uebe2\ue2c2\uecbd\ue29f\uef18\ue2d0\ued8d\ue2bc\uef0b\ue7d1\uea0c\ue4bb\ue001 в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uefee\ue8ec\uec28\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 2,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 1,
+       "start": 17,
+       "length": 8
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb",
+      "warnings": [],
+      "data": {
+       "entities": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer",
+         "name": "ООО «Пример»"
+        }
+       ]
+      },
+      "position": 25
+     },
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-11",
+   "title": "Служебные символы и чужой PUA в базовом тексте",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "a\ue000b\ue001c\ue002d\ue010e\ue011f\ue012g\ue200\uf8ff",
+    "blocks": [
+     {
+      "position": 15,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "01"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003cffff0000000000000001000000010000000000000000000000000f1e2d3c4b5a46789abcdef012345678a505df1b3ae03d5201"
+   ],
+   "string": "a\ue002\ue000b\ue002\ue001c\ue002\ue002d\ue002\ue010e\ue002\ue011f\ue002\ue012g\ue200\uf8ff\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue201\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98a\ue705\ueff1\ued3a\uf003\uef52\ue210\ue001",
+   "expected": {
+    "base_text": "a\ue000b\ue001c\ue002d\ue010e\ue011f\ue012g\ue200\uf8ff",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "01",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 15
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-12",
+   "title": "Якорь «абзацы»: CRLF, пустая строка",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Первый\r\n\r\nВторой\nТретий",
+    "blocks": [
+     {
+      "position": 23,
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 2,
+       "start": 1,
+       "length": 2
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "topic": "Тест",
+       "anchor_hash": "f3b276e70a95cbb7"
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c0001010002000000002d0000002d0000000100000002000000000f1e2d3c4b5a46789abcdef012345678b87a4dbeede2df53a265746f70696368d0a2d0b5d181d1826b616e63686f725f686173687066336232373665373061393563626237"
+   ],
+   "string": "Первый\r\n\r\nВторой\nТретий\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue202\ue200\ue200\ue202\uef00\ue200\ue22d\ue200\ue200\ue210\ue200\ue200\ue400\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uea7a\ue6db\uf0ed\uf02d\uf153\uec26\ue774\ue8f7\ue269\ue836\uead0\uec2d\ue2b5\uef18\ue3d1\uea26\ued61\ue8e6\ue568\ue8f7\ue45f\ue886\ue373\ue887\ue266\ue536\ue432\ue573\ue865\ue573\ue261\ue593\ue763\ue826\ue437\ue001",
+   "expected": {
+    "base_text": "Первый\r\n\r\nВторой\nТретий",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 2,
+       "start": 1,
+       "length": 2
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a265746f70696368d0a2d0b5d181d1826b616e63686f725f686173687066336232373665373061393563626237",
+      "warnings": [],
+      "data": {
+       "topic": "Тест",
+       "anchor_hash": "f3b276e70a95cbb7"
+      },
+      "position": 23
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-13",
+   "title": "Якорь «внешний объект», флаги critical и sensitive",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 2,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 3,
+      "anchor": {
+       "type": 3,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "entities": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042",
+         "name": "ООО «Пример»"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c03003c00020100030000000048000000480000000000000000000000000f1e2d3c4b5a46789abcdef0123456787b6bef1c3a57651aa168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue500\ue5c0\ue202\ue210\ue203\ue200\ue200\ue204\uea00\ue200\ue248\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue987\ued6b\uf0f1\uee3a\ue776\ue71a\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue97d\ue29e\uef09\uf0d0\uebe2\ue2c2\uecbd\ue29f\uef18\ue2d0\ued8d\ue2bc\uef0b\ue7d1\uea0c\ue4bb\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 2,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 3,
+      "anchor": {
+       "type": 3,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb",
+      "warnings": [],
+      "data": {
+       "entities": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer",
+         "name": "ООО «Пример»"
+        }
+       ]
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-14",
+   "title": "JSON-payload",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 4,
+      "payload_format": 2,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "category": "sales",
+       "priority": "high",
+       "labels": [
+        "vip",
+        "renewal"
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00040200000000000041000000410000000000000000000000000f1e2d3c4b5a46789abcdef012345678c2c5c2789633090e7b2263617465676f7279223a2273616c6573222c226c6162656c73223a5b22766970222c2272656e6577616c225d2c227072696f72697479223a2268696768227d"
+   ],
+   "string": "Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue204\ue220\ue200\ue200\ue200\ue204\ue300\ue200\ue241\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98c\ue4c5\uee27\uea96\ue530\ueb0e\ue9b2\ue463\ue817\ue665\ue876\uf172\ue992\ue43a\ue427\ue561\ue8c6\ue773\ue422\uee22\ue8c6\ue362\ue856\uee73\ue423\uec5b\ue427\ue869\ue902\ue42c\ue427\ue465\ue8e6\ue777\ue816\uee22\ue7d2\uee22\ue907\ue469\ue8f7\ue469\ue947\ueb22\ue5a2\ue468\ue896\ue968\ue427\uef00\ue001",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 4,
+      "payload_format": 2,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "7b2263617465676f7279223a2273616c6573222c226c6162656c73223a5b22766970222c2272656e6577616c225d2c227072696f72697479223a2268696768227d",
+      "warnings": [],
+      "data": {
+       "category": "sales",
+       "labels": [
+        "vip",
+        "renewal"
+       ],
+       "priority": "high"
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-15",
+   "title": "Кадр P-07 в алфавите A8",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A8",
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "tz": "Europe/Bratislava",
+       "participants": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000800003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d0ce324b1a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+   ],
+   "string": "Завтра встреча с клиентом в 15:00\ue000\ue010\ue141\ue154\ue14d\ue145\ue101\ue100\ue108\ue100\ue100\ue13c\ue100\ue109\ue101\ue100\ue100\ue100\ue100\ue100\ue100\ue172\ue100\ue100\ue100\ue172\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue10f\ue11e\ue12d\ue13c\ue14b\ue15a\ue146\ue178\ue19a\ue1bc\ue1de\ue1f0\ue112\ue134\ue156\ue178\ue1bd\ue1e1\ue174\ue16d\ue10c\ue1e3\ue124\ue1b1\ue1a4\ue162\ue174\ue17a\ue171\ue145\ue175\ue172\ue16f\ue170\ue165\ue12f\ue142\ue172\ue161\ue174\ue169\ue173\ue16c\ue161\ue176\ue161\ue164\ue16b\ue169\ue16e\ue164\ue167\ue16d\ue165\ue165\ue174\ue169\ue16e\ue167\ue165\ue173\ue174\ue161\ue172\ue174\ue178\ue119\ue132\ue130\ue132\ue136\ue12d\ue131\ue132\ue12d\ue133\ue130\ue154\ue131\ue135\ue13a\ue130\ue130\ue13a\ue130\ue130\ue12b\ue130\ue131\ue13a\ue130\ue130\ue16c\ue170\ue161\ue172\ue174\ue169\ue163\ue169\ue170\ue161\ue16e\ue174\ue173\ue181\ue1a3\ue162\ue169\ue164\ue166\ue143\ue12d\ue131\ue130\ue134\ue132\ue162\ue16e\ue173\ue163\ue163\ue172\ue16d\ue164\ue16b\ue169\ue16e\ue164\ue168\ue163\ue175\ue173\ue174\ue16f\ue16d\ue165\ue172\ue001",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-16",
+   "title": "Кадр P-07 в алфавите A15",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A15",
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "tz": "Europe/Bratislava",
+       "participants": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000f00003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d269665e4a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+   ],
+   "string": "Завтра встреча с клиентом в 15:00\ue000\ue012\udb88\udcaa\udb84\udf51\udb88\udc20\udb80\udcf0\udb80\udc01\udb9c\udc00\udb84\ude02\udb80\udc00\udb80\udc00\udb80\udc00\udb83\ude40\udb80\udc00\udb80\udf90\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udcf1\udb9c\udd69\udb9c\udd2d\udb8d\udc8c\udb9e\udc9a\udb97\ude6f\udb8f\udc04\udb91\ude8a\udb99\udf8b\udb9b\udf0b\udb94\uddb4\udb93\udd2c\udb99\udde4\udb94\ude31\udb87\udd1e\udb93\ude28\udb95\udf57\udb84\udf7b\udb90\udd94\udb97\ude84\udb9c\ude61\udb8e\ude34\udb97\udcdb\udb83\udc2e\udb99\ude16\udb88\udf5b\udb89\uddb9\udb92\udcce\udb9b\udd65\udb8c\udeba\udb86\ude5b\udb93\udcec\udb95\udf37\udb88\udf0b\udb92\uddd1\udb9c\udc32\udb8c\ude30\udb86\udd1b\udb82\udf4c\udb89\ude45\udb94\udf33\udb80\udea1\udb91\udcd4\udb9d\udc60\udb8c\udc3a\udb86\udc18\udb82\udecc\udb81\ude27\udb88\udf03\udb80\udf63\udb90\udd85\udb99\udce8\udb9a\udd63\udb8d\udcb8\udb86\udc5b\udb93\ude8e\udb8e\udc1a\udb86\udf13\udb89\udd91\udb93\udc86\udb8b\udd31\udb86\udc1a\udb83\udc98\udb93\uddce\udb8d\ude36\udb86\udf93\udb8d\udd91\udb95\uded2\udb9b\ude64\udb8d\udc31\udb97\udd5c\udb9b\ude8d\udb9d\uded6\udb8a\udf90\ue001",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "D-01",
+   "title": "Сжатие zlib (только декодирование)",
+   "mode": "decode_only",
+   "frames_hex": [
+    "41544d4501000c00003c000301010000000001a2000000830000000000000000000000000f1e2d3c4b5a46789abcdef01234567848aa393169a8be6b78da55cf491201511444517de92936a26f56237ef04a8850268a95d8002b35c81c644ecfe8de6f14e95c3d3fbfcb239551dcaa284f8b78a7fb2b6a6a4b585d6d056ba8ad614db50daca5b685b5d576b08eda1e96a91d605db523ac07bba299237d439e0c0cb93234e4cbc890336343de4c0cb93335e44f6ec8a199218fe67fa6d9a2bc"
+   ],
+   "string": "x\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue203\ue210\ue300\ue200\ue200\ue21a\ue400\ue200\ue283\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue984\ueaaa\ue593\ue369\uec8b\uf06b\ue98d\uec55\ueef4\ueb12\ue215\ue314\ue645\ue37d\uf092\ueb36\uec26\uf156\ue437\uf0f0\ue6a8\uea50\ue468\uec95\uef80\ue22b\ue55c\uea1c\ue844\uf0cf\uf08d\uf06f\ue34e\ueb5c\ue5d3\uf1bf\ueeb2\ue595\ue71d\ueeaa\ue484\uf18b\ue98a\ue9fb\ue4b6\uec6a\ue6b5\uea5d\ue8d0\ue76b\uec8a\uef61\ue6db\ue70d\uecca\ue7b6\uea5b\ue7d5\ue96b\ue28e\uefa1\uf096\uec91\uef60\ue7db\ue723\uecc0\ue9bb\uec29\ueb23\ue9d4\ue59e\ue2c0\ueeb9\ue523\ue6e4\ueebc\uea90\ue536\ue543\uefe4\uee0c\ued93\ue535\uf044\uf16e\uee8a\ue399\ue418\uf1e6\ue9fa\ue8d9\uec2b\uee00\ue001",
+   "expected": {
+    "base_text": "x",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 3,
+      "payload_format": 1,
+      "compression": 1,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165666163747394a2646e616d65666974656d5f306576616c756500a2646e616d65666974656d5f316576616c756501a2646e616d65666974656d5f326576616c756502a2646e616d65666974656d5f336576616c756503a2646e616d65666974656d5f346576616c756504a2646e616d65666974656d5f356576616c756505a2646e616d65666974656d5f366576616c756506a2646e616d65666974656d5f376576616c756507a2646e616d65666974656d5f386576616c756508a2646e616d65666974656d5f396576616c756509a2646e616d65676974656d5f31306576616c75650aa2646e616d65676974656d5f31316576616c75650ba2646e616d65676974656d5f31326576616c75650ca2646e616d65676974656d5f31336576616c75650da2646e616d65676974656d5f31346576616c75650ea2646e616d65676974656d5f31356576616c75650fa2646e616d65676974656d5f31366576616c756510a2646e616d65676974656d5f31376576616c756511a2646e616d65676974656d5f31386576616c756512a2646e616d65676974656d5f31396576616c756513",
+      "warnings": [],
+      "data": {
+       "facts": [
+        {
+         "name": "item_0",
+         "value": 0
+        },
+        {
+         "name": "item_1",
+         "value": 1
+        },
+        {
+         "name": "item_2",
+         "value": 2
+        },
+        {
+         "name": "item_3",
+         "value": 3
+        },
+        {
+         "name": "item_4",
+         "value": 4
+        },
+        {
+         "name": "item_5",
+         "value": 5
+        },
+        {
+         "name": "item_6",
+         "value": 6
+        },
+        {
+         "name": "item_7",
+         "value": 7
+        },
+        {
+         "name": "item_8",
+         "value": 8
+        },
+        {
+         "name": "item_9",
+         "value": 9
+        },
+        {
+         "name": "item_10",
+         "value": 10
+        },
+        {
+         "name": "item_11",
+         "value": 11
+        },
+        {
+         "name": "item_12",
+         "value": 12
+        },
+        {
+         "name": "item_13",
+         "value": 13
+        },
+        {
+         "name": "item_14",
+         "value": 14
+        },
+        {
+         "name": "item_15",
+         "value": 15
+        },
+        {
+         "name": "item_16",
+         "value": 16
+        },
+        {
+         "name": "item_17",
+         "value": 17
+        },
+        {
+         "name": "item_18",
+         "value": 18
+        },
+        {
+         "name": "item_19",
+         "value": 19
+        }
+       ]
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "D-02",
+   "title": "Переносы строк и пробелы внутри блока",
+   "mode": "decode_only",
+   "string": "Завтра встреча с клиентом в 15:00\n\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\r\n\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678 \u200b\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001\n",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00\n\n",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 34
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-01",
+   "title": "Тип 0x0001 context",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "topic": "Продление договора",
+       "domain": "sales",
+       "role": "account_manager"
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c0001010000000000004e0000004e0000000000000000000000000f1e2d3c4b5a46789abcdef012345678be114eb80b81e289a364726f6c656f6163636f756e745f6d616e6167657265746f7069637823d09fd180d0bed0b4d0bbd0b5d0bdd0b8d0b520d0b4d0bed0b3d0bed0b2d0bed180d0b066646f6d61696e6573616c6573"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue204\uf000\ue200\ue24e\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uf011\ue6eb\uea0b\uea1e\ue489\uec36\ue672\ue8f6\uee65\ue8f6\ue363\ue836\uf175\ue8e7\ue65f\ue8d6\ue36e\ue816\ue965\ue926\ue774\ue8f7\ue269\ue837\uea23\uef09\uf1d1\uea0d\ue2be\uef0b\ue6d0\uedbd\ue2b5\uef0b\uefd0\ued8d\ue2b5\ue40d\ue2b4\uef0b\uf0d0\ued3d\ue2be\uef0b\ue4d0\ueded\ue380\uef0b\ue266\ue846\uf16d\ue816\ueb6e\ue857\ue561\ue8c6\ue773\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a364726f6c656f6163636f756e745f6d616e6167657265746f7069637823d09fd180d0bed0b4d0bbd0b5d0bdd0b8d0b520d0b4d0bed0b3d0bed0b2d0bed180d0b066646f6d61696e6573616c6573",
+      "warnings": [],
+      "data": {
+       "role": "account_manager",
+       "topic": "Продление договора",
+       "domain": "sales"
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-02",
+   "title": "Тип 0x0002 entity_reference",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 2,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "entities": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042",
+         "name": "ООО «Пример»"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00020100000000000048000000480000000000000000000000000f1e2d3c4b5a46789abcdef0123456787b6bef1c48f5991da168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue200\ue200\ue200\ue204\uea00\ue200\ue248\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue987\ued6b\uf0f1\uee48\uf159\ueb1d\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue97d\ue29e\uef09\uf0d0\uebe2\ue2c2\uecbd\ue29f\uef18\ue2d0\ued8d\ue2bc\uef0b\ue7d1\uea0c\ue4bb\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 2,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d6577d09ed09ed09e20c2abd09fd180d0b8d0bcd0b5d180c2bb",
+      "warnings": [],
+      "data": {
+       "entities": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer",
+         "name": "ООО «Пример»"
+        }
+       ]
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-03",
+   "title": "Тип 0x0003 structured_facts",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 3,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "facts": [
+        {
+         "name": "budget",
+         "value": "1250.00",
+         "currency": "EUR"
+        },
+        {
+         "name": "weight",
+         "value": 12,
+         "unit": "kg"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c0003010000000000004c0000004c0000000000000000000000000f1e2d3c4b5a46789abcdef01234567844b8f26b48704f3fa165666163747382a3646e616d65666275646765746576616c756567313235302e30306863757272656e637963455552a3646e616d656677656967687464756e6974626b676576616c75650c"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue203\ue210\ue200\ue200\ue200\ue204\uee00\ue200\ue24c\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue984\ue6b8\uf126\ued48\ue904\uf13f\uec16\ue766\ue816\ue574\ue938\ue4a3\ue846\uf061\ue8d6\ue766\ue827\ue764\ue876\ue774\ue857\ue861\ue8c7\ue765\ue873\ue332\ue553\ue22e\ue503\ue268\ue837\ue772\ue926\ue76e\ue837\ueb63\ue655\ue752\uec36\ue66e\ue816\uef65\ue867\ue965\ue896\ue968\ue946\ue675\ue8e6\ueb74\ue826\ued67\ue857\ue861\ue8c7\ue765\ue2c0\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 3,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165666163747382a3646e616d65666275646765746576616c756567313235302e30306863757272656e637963455552a3646e616d656677656967687464756e6974626b676576616c75650c",
+      "warnings": [],
+      "data": {
+       "facts": [
+        {
+         "name": "budget",
+         "value": "1250.00",
+         "currency": "EUR"
+        },
+        {
+         "name": "weight",
+         "unit": "kg",
+         "value": 12
+        }
+       ]
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-04",
+   "title": "Тип 0x0004 classification",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 4,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "category": "sales",
+       "priority": "high",
+       "labels": [
+        "vip",
+        "renewal"
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00040100000000000032000000320000000000000000000000000f1e2d3c4b5a46789abcdef012345678e01f279295e885eea3666c6162656c7382637669706772656e6577616c6863617465676f72796573616c6573687072696f726974796468696768"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue204\ue210\ue200\ue200\ue200\ue203\ue400\ue200\ue232\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\ue21f\ue479\ue495\uf088\ue7ee\uec36\ue86c\ue816\ue465\ue8c7\ue582\ue837\ue869\ue906\ue972\ue856\uf065\ue976\ue36c\ue886\ue561\ue946\ue767\ue8f7\ue479\ue857\ue561\ue8c6\ue773\ue887\ue272\ue896\uf172\ue897\ue679\ue846\uea69\ue876\uea00\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 4,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a3666c6162656c7382637669706772656e6577616c6863617465676f72796573616c6573687072696f726974796468696768",
+      "warnings": [],
+      "data": {
+       "labels": [
+        "vip",
+        "renewal"
+       ],
+       "category": "sales",
+       "priority": "high"
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-05",
+   "title": "Тип 0x0005 constraints",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 5,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "rules": [
+        {
+         "kind": "language",
+         "value": "ru"
+        },
+        {
+         "kind": "tone",
+         "value": "formal"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00050100000000000038000000380000000000000000000000000f1e2d3c4b5a46789abcdef012345678295d227d04d07b12a16572756c657382a2646b696e64686c616e67756167656576616c7565627275a2646b696e6464746f6e656576616c756566666f726d616c"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue205\ue210\ue200\ue200\ue200\ue203\uea00\ue200\ue238\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ueb5d\ue427\uef04\uef07\ued12\uec16\ue772\ue956\uee65\ue938\ue4a2\ue846\ued69\ue8e6\ue668\ue8c6\ue36e\ue877\ue761\ue876\ue765\ue966\ue36c\ue956\ue762\ue927\ue7a2\ue846\ued69\ue8e6\ue664\ue946\uf16e\ue856\ue776\ue816\uee75\ue856\ue866\ue8f7\ue46d\ue816\uee00\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 5,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a16572756c657382a2646b696e64686c616e67756167656576616c7565627275a2646b696e6464746f6e656576616c756566666f726d616c",
+      "warnings": [],
+      "data": {
+       "rules": [
+        {
+         "kind": "language",
+         "value": "ru"
+        },
+        {
+         "kind": "tone",
+         "value": "formal"
+        }
+       ]
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-06",
+   "title": "Тип 0x0006 provenance",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 6,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "source": "import",
+       "system": "crm",
+       "obtained_at": "2026-12-29T13:00:00+01:00"
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00060100000000000041000000410000000000000000000000000f1e2d3c4b5a46789abcdef012345678d0e178f2a2054a55a366736f7572636566696d706f72746673797374656d6363726d6b6f627461696e65645f61747819323032362d31322d32395431333a30303a30302b30313a3030"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue206\ue210\ue200\ue200\ue200\ue204\ue300\ue200\ue241\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98d\ue2e1\ue98f\ue4a2\ue254\uec55\uec36\ue873\ue8f7\ue772\ue836\ue766\ue896\uef70\ue8f7\ue474\ue867\ue579\ue937\ue665\ue8d6\ue563\ue926\uef6b\ue8f6\ue474\ue816\ueb6e\ue856\ue65f\ue817\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue523\ueb54\ue513\ue53a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue200\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 6,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a366736f7572636566696d706f72746673797374656d6363726d6b6f627461696e65645f61747819323032362d31322d32395431333a30303a30302b30313a3030",
+      "warnings": [],
+      "data": {
+       "source": "import",
+       "system": "crm",
+       "obtained_at": "2026-12-29T13:00:00+01:00"
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-07",
+   "title": "Тип 0x0007 relations",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 7,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "relations": [
+        {
+         "from": {
+          "span": [
+           17,
+           8
+          ]
+         },
+         "rel": "mentions",
+         "to": {
+          "kind": "customer",
+          "ns": "crm",
+          "id": "C-1042"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c0007010000000000004b0000004b0000000000000000000000000f1e2d3c4b5a46789abcdef01234567842b327a35f9ab42fa16972656c6174696f6e7381a362746fa362696466432d31303432626e736363726d646b696e6468637573746f6d65726372656c686d656e74696f6e736466726f6da1647370616e821108"
+   ],
+   "string": "Завтра встреча с клиентом в 15:00\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue207\ue210\ue200\ue200\ue200\ue204\ued00\ue200\ue24b\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue984\ue4b3\ue47a\ue55f\uebab\ue62f\uec16\ueb72\ue856\uee61\ue946\ueb6f\ue8e7\ue581\uec36\ue474\ue8fa\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue837\ue465\ue8c6\uea6d\ue856\uf074\ue896\uf16e\ue936\ue666\ue926\uf16d\uec16\ue673\ue906\ue36e\uea21\ue308\ue001",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 7,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a16972656c6174696f6e7381a362746fa362696466432d31303432626e736363726d646b696e6468637573746f6d65726372656c686d656e74696f6e736466726f6da1647370616e821108",
+      "warnings": [],
+      "data": {
+       "relations": [
+        {
+         "to": {
+          "id": "C-1042",
+          "ns": "crm",
+          "kind": "customer"
+         },
+         "rel": "mentions",
+         "from": {
+          "span": [
+           17,
+           8
+          ]
+         }
+        }
+       ]
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-08",
+   "title": "Тип 0x0008 task_context",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 8,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "goal": "Подготовить предложение",
+       "deadline": "2026-12-30",
+       "status": "open"
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00080100000000000055000000550000000000000000000000000f1e2d3c4b5a46789abcdef012345678713659e35425c460a364676f616c782dd09fd0bed0b4d0b3d0bed182d0bed0b2d0b8d182d18c20d0bfd180d0b5d0b4d0bbd0bed0b6d0b5d0bdd0b8d0b566737461747573646f70656e68646561646c696e656a323032362d31322d3330"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue208\ue210\ue200\ue200\ue200\ue205\ue700\ue200\ue255\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue987\ue336\ue79e\ue554\ue45c\ue660\uec36\ue667\ue8f6\ue36c\ue982\uefd0\uebfd\ue2be\uef0b\ue6d0\ued3d\ue2be\uef18\ue4d0\ueded\ue2b2\uef0b\uead1\uea2d\ue38c\ue40d\ue2bf\uef18\ue2d0\ued5d\ue2b4\uef0b\uedd0\ueded\ue2b6\uef0b\ue7d0\ueddd\ue2b8\uef0b\ue766\ue937\ue661\ue947\ue773\ue846\uf170\ue856\uf068\ue846\ue761\ue846\uee69\ue8e6\ue76a\ue523\ue232\ue562\uef31\ue522\uef33\ue500\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 8,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a364676f616c782dd09fd0bed0b4d0b3d0bed182d0bed0b2d0b8d182d18c20d0bfd180d0b5d0b4d0bbd0bed0b6d0b5d0bdd0b8d0b566737461747573646f70656e68646561646c696e656a323032362d31322d3330",
+      "warnings": [],
+      "data": {
+       "goal": "Подготовить предложение",
+       "status": "open",
+       "deadline": "2026-12-30"
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-09",
+   "title": "Тип 0x0009 event",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "tz": "Europe/Bratislava",
+       "participants": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d71b449b6a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "R-10",
+   "title": "Тип 0x000A bundle",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 10,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "items": [
+        {
+         "type": 9,
+         "data": {
+          "kind": "meeting",
+          "start": "2026-12-30T15:00:00+01:00",
+          "tz": "Europe/Bratislava",
+          "participants": [
+           {
+            "kind": "customer",
+            "ns": "crm",
+            "id": "C-1042"
+           }
+          ]
+         }
+        },
+        {
+         "type": 4,
+         "data": {
+          "priority": "normal"
+         }
+        },
+        {
+         "type": 6,
+         "data": {
+          "source": "user"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003c000a01000000000000bc000000bc0000000000000000000000000f1e2d3c4b5a46789abcdef012345678657f6a7ae28d24baa1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506"
+   ],
+   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue20a\ue210\ue200\ue200\ue200\ue20b\uee00\ue200\ue2bc\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue986\ue77f\ue8a7\uece2\uead2\ue6ba\uec16\ue769\ue946\ue76d\ue938\ue5a2\ue846\ue661\ue946\ue3a4\ue827\ue67a\ue914\ue775\ue926\uf170\ue852\uf142\ue926\ue374\ue897\ue56c\ue817\ue861\ue846\ued69\ue8e6\ue667\ue8d6\ue765\ue946\ueb6e\ue876\ue773\ue946\ue372\ue947\uea19\ue523\ue232\ue562\uef31\ue522\uef33\ue505\ue631\ue553\uec30\ue503\uec30\ue502\ued30\ue513\uec30\ue506\uee70\ue817\ue474\ue896\ue569\ue906\ue36e\ue947\ue581\uec36\ue469\ue846\ue843\ue4d3\ue330\ue543\ue462\ue8e7\ue563\ue837\ue46d\ue846\ued69\ue8e6\ue668\ue837\ue773\ue946\uf16d\ue857\ue464\ue947\ueb70\ue850\ueba2\ue846\ue661\ue946\ue3a1\ue887\ue272\ue896\uf172\ue897\ue679\ue866\uf06f\ue926\uef61\ue8c6\ue674\ue997\ue265\ue24a\ue464\ue846\ue374\ue81a\ue366\ue936\uf175\ue926\ue565\ue847\ue773\ue857\ue464\ue947\ueb70\ue850\ue800\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 10,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506",
+      "warnings": [],
+      "data": {
+       "items": [
+        {
+         "data": {
+          "tz": "Europe/Bratislava",
+          "kind": "meeting",
+          "start": "2026-12-30T15:00:00+01:00",
+          "participants": [
+           {
+            "id": "C-1042",
+            "ns": "crm",
+            "kind": "customer"
+           }
+          ]
+         },
+         "type": 9
+        },
+        {
+         "data": {
+          "priority": "normal"
+         },
+         "type": 4
+        },
+        {
+         "data": {
+          "source": "user"
+         },
+         "type": 6
+        }
+       ]
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "N-01",
+   "title": "Нет END",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "N-02",
+   "title": "Обрыв внутри заголовка",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "N-03",
+   "title": "Блок короче заголовка, END есть",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "N-04",
+   "title": "Не хватает символа payload",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "N-05",
+   "title": "Лишний символ перед END",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue200\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_length",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_length"
+  },
+  {
+   "id": "N-06",
+   "title": "Неверный magic",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue780\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2dc\ueaae\uead1\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_magic",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_magic"
+  },
+  {
+   "id": "N-07",
+   "title": "major_version = 2",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue400\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2f8\ue9c0\uea5c\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "unsupported_version",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "unsupported_version"
+  },
+  {
+   "id": "N-08",
+   "title": "header_length = 64",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue60f\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue226\ue8e2\uf15f\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_header",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_header"
+  },
+  {
+   "id": "N-09",
+   "title": "Неверный header_crc32",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2de\uecdb\uf0ef\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_header_crc",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_header_crc"
+  },
+  {
+   "id": "N-10",
+   "title": "Искажён символ заголовка (поле message_id)",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5b\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_header_crc",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_header_crc"
+  },
+  {
+   "id": "N-11",
+   "title": "alphabet_id не совпадает с селектором",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue280\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue23f\ue9e6\ue34c\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "alphabet_mismatch",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "alphabet_mismatch"
+  },
+  {
+   "id": "N-12",
+   "title": "reserved = 1",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue210\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2aa\ue5e9\ueeea\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "reserved_nonzero",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "reserved_nonzero"
+  },
+  {
+   "id": "N-13",
+   "title": "Установлен бит 2 поля flags",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue600\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue212\uefab\uecc4\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "reserved_nonzero",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "reserved_nonzero"
+  },
+  {
+   "id": "N-14",
+   "title": "payload_format = 3",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue230\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue23c\ue714\ue6ed\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "unsupported_format",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "unsupported_format"
+  },
+  {
+   "id": "N-15",
+   "title": "compression = 2",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue400\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2cc\ue2ee\ue3bd\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "unsupported_compression",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "unsupported_compression"
+  },
+  {
+   "id": "N-16",
+   "title": "payload_length = 0xFFFFFFFF",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue20f\uf1ff\uf1ff\uf100\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue28e\uecbe\ue87a\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "too_large",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "too_large"
+  },
+  {
+   "id": "N-17",
+   "title": "Без сжатия длины не равны",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue500\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2c2\uef91\ued54\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_length",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_length"
+  },
+  {
+   "id": "N-18",
+   "title": "Ненулевые биты дополнения",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef01\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_padding",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_padding"
+  },
+  {
+   "id": "N-19",
+   "title": "Неверный payload_crc32",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue3bc\ue4ab\uea51\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload_crc",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload_crc"
+  },
+  {
+   "id": "N-20",
+   "title": "Символ A8 внутри блока A12",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\ue141\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_symbol",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_symbol"
+  },
+  {
+   "id": "N-21",
+   "title": "Неизвестный селектор U+E013",
+   "mode": "decode_only",
+   "string": "T\ue000\ue013\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "unsupported_alphabet",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "unsupported_alphabet"
+  },
+  {
+   "id": "N-22",
+   "title": "START без селектора: обычный текст",
+   "mode": "decode_only",
+   "string": "T\ue000x",
+   "expected": {
+    "base_text": "T\ue000x",
+    "blocks": [],
+    "stray_service": [
+     1
+    ]
+   },
+   "checks": "stray_service"
+  },
+  {
+   "id": "N-23",
+   "title": "Распакованный размер больше payload_length",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue300\ue200\ue200\ue200\uec00\ue200\ue279\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98a\ue884\uee7c\ue87f\ue283\ue2da\ue989\ueeed\uee13\ue301\ue200\ue200\uee2a\ue24a\uf0b9\uf1ce\ue3a1\uf040\ue210\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue209\uef1a\uf09a\ue942\ue680\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_compression",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_compression"
+  },
+  {
+   "id": "N-24",
+   "title": "Оборванный CBOR",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\ueb00\ue200\ue209\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue981\ue5f3\ue5db\uecc2\ue7b8\ue37f\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload"
+  },
+  {
+   "id": "N-25",
+   "title": "Повтор ключа в CBOR",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue201\ue500\ue200\ue213\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue988\uf076\ue6fb\uee22\ue45a\ue71d\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b6\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload"
+  },
+  {
+   "id": "N-26",
+   "title": "Дробное число CBOR (float)",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue210\ue200\ue200\ue200\ue200\ue800\ue200\ue206\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uf19a\uf1e5\ue377\ue7a6\ued6d\uec16\ue361\uf193\uf000\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload"
+  },
+  {
+   "id": "N-27",
+   "title": "Незарегистрированный тип",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue323\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue41b\ue5da\uea70\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 291,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "unknown_type"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "unknown_type"
+  },
+  {
+   "id": "N-28",
+   "title": "Диапазон за пределами текста",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue201\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue700\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue474\ue5f7\uefbd\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 1,
+       "start": 0,
+       "length": 5
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "invalid_anchor"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "invalid_anchor"
+  },
+  {
+   "id": "N-29",
+   "title": "Диапазон: переполнение start + length",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue201\ue200\ue200\ue200\uec00\ue200\ue20a\uf1ff\uf1ff\uf1f0\ue200\ue200\ue400\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue45c\ueba2\ued47\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 1,
+       "start": 4294967295,
+       "length": 2
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "invalid_anchor"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "invalid_anchor"
+  },
+  {
+   "id": "N-30",
+   "title": "anchor_type = 0 с ненулевой длиной",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue42e\uedbb\ue5a8\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 1
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "invalid_anchor"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "invalid_anchor"
+  },
+  {
+   "id": "N-31",
+   "title": "Текст изменён после создания блока",
+   "mode": "decode_only",
+   "string": "Послезавтра\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue202\ue900\ue200\ue227\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue985\uef21\ue999\uea68\uef90\ueed8\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b6\ued61\ue8e6\ue568\ue8f7\ue45f\ue886\ue373\ue887\ue236\ue586\ue835\ue823\ue761\ue813\ue963\ue526\ue538\ue586\ue562\ue001",
+   "expected": {
+    "base_text": "Послезавтра",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a265746f706963626f6b6b616e63686f725f686173687036386635623561613763326338386362",
+      "warnings": [
+       "anchor_changed"
+      ],
+      "data": {
+       "topic": "ok",
+       "anchor_hash": "68f5b5aa7c2c88cb"
+      },
+      "position": 11
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "anchor_changed"
+  },
+  {
+   "id": "N-32",
+   "title": "Повреждённый блок не мешает следующему",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue414\uf0aa\ue238\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     },
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "sequence_gap"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "N-33",
+   "title": "Пропущен первый блок",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue414\uf0aa\ue238\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "sequence_gap"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "sequence_gap"
+  },
+  {
+   "id": "N-34",
+   "title": "Блоки двух разных сообщений (цитата)",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue48b\ue502\ue5a6\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\uec1b\ue4c3\uef4e\ue7f6\ue6a7\ued8c\uebd0\uf01f\ue4a3\ued4c\ue7d2\ue5c5\uf1ef\ue4aa\ue20b\ue535\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "mixed_message_id"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     },
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "mixed_message_id"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "mixed_message_id"
+  },
+  {
+   "id": "N-35",
+   "title": "Блоков больше предела (предел в векторе — 2)",
+   "mode": "decode_only",
+   "options": {
+    "max_blocks": 2
+   },
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue27c\ue798\ue35e\ue001\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue2e3\uea30\ue4c0\ue001\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue202\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue298\uebd8\ue223\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 1
+     },
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 1
+     },
+     {
+      "status": "error",
+      "error": "too_many_blocks",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "too_many_blocks"
+  },
+  {
+   "id": "N-36",
+   "title": "Лишний байт после сжатых данных zlib",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue300\ue200\ue200\ue200\uec00\ue200\ue213\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue44f\uf1fc\ue9c5\ue989\uee5b\ueb85\uec92\ue7f9\ue299\uebc9\ue69f\ue2d0\ue219\ue520\ue662\ue200\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_compression",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_compression"
+  },
+  {
+   "id": "N-37",
+   "title": "Целое CBOR −2^53, меньше допустимого",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uee00\ue200\ue20c\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\uec10\uf062\ue7c3\ue8fe\ue3aa\uec16\ue361\ue5b0\ue21f\uf1ff\uf1ff\uf1ff\uf1ff\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload"
+  },
+  {
+   "id": "N-38",
+   "title": "Неверный UTF-8 в JSON",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue220\ue200\ue200\ue200\ue200\uef00\ue200\ue20d\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98d\ue35d\ueac9\ue220\ue9dd\uee62\ue9b2\ue474\ue8f7\ue269\ue832\ue43a\ue42f\uf122\ue9d0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload"
+  },
+  {
+   "id": "N-39",
+   "title": "NaN в JSON",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue220\ue200\ue200\ue200\ue200\uef00\ue200\ue20d\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\uf068\ue957\uec44\ue2be\ue4e0\ue9b2\ue474\ue8f7\ue269\ue832\ue43a\ue6e6\ue34e\ue9d0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload"
+  },
+  {
+   "id": "B-01",
+   "title": "Событие P-07 символами Брайля",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "B8",
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "tz": "Europe/Bratislava",
+       "participants": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501002800003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d50ba400ba462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+   ],
+   "string": "Завтра встреча с клиентом в 15:00⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁······⡲···⡲············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⡐⢺⡀⠋⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲",
+   "expected": {
+    "base_text": "Завтра встреча с клиентом в 15:00",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "B-02",
+   "title": "Все 256 значений байта",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "B8",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501002800003cffff0000000000000100000001000000000000000000000000000f1e2d3c4b5a46789abcdef01234567829058c737196f1a9000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+   ],
+   "string": "⡁⡔⡍⡅⠁·⠨··⠼⣿⣿······⠁···⠁·············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠩⠅⢌⡳⡱⢖⣱⢩·⠁⠂⠃⠄⠅⠆⠇⠈⠉⠊⠋⠌⠍⠎⠏⠐⠑⠒⠓⠔⠕⠖⠗⠘⠙⠚⠛⠜⠝⠞⠟⠠⠡⠢⠣⠤⠥⠦⠧⠨⠩⠪⠫⠬⠭⠮⠯⠰⠱⠲⠳⠴⠵⠶⠷⠸⠹⠺⠻⠼⠽⠾⠿⡀⡁⡂⡃⡄⡅⡆⡇⡈⡉⡊⡋⡌⡍⡎⡏⡐⡑⡒⡓⡔⡕⡖⡗⡘⡙⡚⡛⡜⡝⡞⡟⡠⡡⡢⡣⡤⡥⡦⡧⡨⡩⡪⡫⡬⡭⡮⡯⡰⡱⡲⡳⡴⡵⡶⡷⡸⡹⡺⡻⡼⡽⡾⡿⢀⢁⢂⢃⢄⢅⢆⢇⢈⢉⢊⢋⢌⢍⢎⢏⢐⢑⢒⢓⢔⢕⢖⢗⢘⢙⢚⢛⢜⢝⢞⢟⢠⢡⢢⢣⢤⢥⢦⢧⢨⢩⢪⢫⢬⢭⢮⢯⢰⢱⢲⢳⢴⢵⢶⢷⢸⢹⢺⢻⢼⢽⢾⢿⣀⣁⣂⣃⣄⣅⣆⣇⣈⣉⣊⣋⣌⣍⣎⣏⣐⣑⣒⣓⣔⣕⣖⣗⣘⣙⣚⣛⣜⣝⣞⣟⣠⣡⣢⣣⣤⣥⣦⣧⣨⣩⣪⣫⣬⣭⣮⣯⣰⣱⣲⣳⣴⣵⣶⣷⣸⣹⣺⣻⣼⣽⣾⣿",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "B-03",
+   "title": "Блок внутри текста, сразу за ним — «·» и текст Брайля",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "B8",
+    "base_text": "До·⠃После",
+    "blocks": [
+     {
+      "position": 2,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "000100"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501002800003cffff0000000000000003000000030000000000000000000000000f1e2d3c4b5a46789abcdef012345678e65ae853aadbcabe000100"
+   ],
+   "string": "До⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠃···⠃············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣦⡚⣨⡓⢪⣛⣊⢾·⠁··⠃После",
+   "expected": {
+    "base_text": "До·⠃После",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "000100",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 2
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "B-04",
+   "title": "Буквы ATME внутри payload",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "B8",
+    "base_text": "Т",
+    "blocks": [
+     {
+      "position": 1,
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "data": {
+       "topic": "ATME и ATME"
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501002800003c00010100000000000014000000140000000000000000000000000f1e2d3c4b5a46789abcdef01234567844b0d53054b67eada165746f7069636c41544d4520d0b82041544d45"
+   ],
+   "string": "Т⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠔···⠔············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⡄⢰⣕⠰⡔⢶⡾⢭⢡⡥⡴⡯⡰⡩⡣⡬⡁⡔⡍⡅⠠⣐⢸⠠⡁⡔⡍⡅",
+   "expected": {
+    "base_text": "Т",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f7069636c41544d4520d0b82041544d45",
+      "warnings": [],
+      "data": {
+       "topic": "ATME и ATME"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "B-05",
+   "title": "Начало блока ⡁⡔⡍⡅ как обычный текст: экранирование",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "B8",
+    "base_text": "x⡁⡔⡍⡅\ue002⡁⡔⡍⡅y",
+    "blocks": [
+     {
+      "position": 11,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "01"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501002800003cffff0000000000000001000000010000000000000000000000000f1e2d3c4b5a46789abcdef012345678a505df1b1bee34ef01"
+   ],
+   "string": "x\ue002⡁⡔⡍⡅\ue002\ue002\ue002⡁⡔⡍⡅y⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠁···⠁············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢥⠅⣟⠛⠛⣮⠴⣯⠁",
+   "expected": {
+    "base_text": "x⡁⡔⡍⡅\ue002⡁⡔⡍⡅y",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "01",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 11
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "B-06",
+   "title": "То же экранирование при блоке A12",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "⡁⡔⡍⡅",
+    "blocks": [
+     {
+      "position": 4,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "01"
+     }
+    ]
+   },
+   "frames_hex": [
+    "41544d4501000c00003cffff0000000000000001000000010000000000000000000000000f1e2d3c4b5a46789abcdef012345678a505df1b3ae03d5201"
+   ],
+   "string": "\ue002⡁⡔⡍⡅\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue201\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98a\ue705\ueff1\ued3a\uf003\uef52\ue210\ue001",
+   "expected": {
+    "base_text": "⡁⡔⡍⡅",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "01",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 4
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "B-07",
+   "title": "Блоки A12 и B8 подряд",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue48b\ue502\ue5a6\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     },
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "ok"
+  },
+  {
+   "id": "B-08",
+   "title": "Переносы строк и пробелы внутри блока",
+   "mode": "decode_only",
+   "string": "T\n⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊\r\n···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴ ⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫\nZ",
+   "expected": {
+    "base_text": "T\n\nZ",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 2
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "ok"
+  },
+  {
+   "id": "B-09",
+   "title": "Обрыв внутри заголовка",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "B-10",
+   "title": "Обрыв внутри payload",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "B-11",
+   "title": "Искажён знак заголовка",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡊⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_header_crc",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_header_crc"
+  },
+  {
+   "id": "B-12",
+   "title": "Искажён знак payload",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡪Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload_crc",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload_crc"
+  },
+  {
+   "id": "B-13",
+   "title": "Обрыв заголовка, сразу следом целый блок",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊······⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_header_crc",
+      "position": 1
+     },
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "sequence_gap"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_header_crc"
+  },
+  {
+   "id": "B-14",
+   "title": "Потерян знак payload, сразу следом целый блок",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁······⡲···⡲············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⡐⢺⡀⠋⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload_crc",
+      "position": 1
+     },
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "sequence_gap"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload_crc"
+  },
+  {
+   "id": "B-15",
+   "title": "alphabet_id = 0x0C в блоке Брайля",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁·⠌··⠼⣿⣿·······⠂···⠂············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣩⣿⣉⣐⡂⠩⠌⡋⢫⣍Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "alphabet_mismatch",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "alphabet_mismatch"
+  },
+  {
+   "id": "B-16",
+   "title": "Канал удалил все «·»",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁⠨⠼⠁⠁⠊⠊⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "B-17",
+   "title": "Искажено начало блока: остаётся текстом",
+   "mode": "decode_only",
+   "string": "T⡀⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
+   "expected": {
+    "base_text": "T⡀⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
+    "blocks": [],
+    "stray_service": []
+   },
+   "checks": "text"
+  },
+  {
+   "id": "B-18",
+   "title": "Блоков больше предела (предел в векторе — 1)",
+   "mode": "decode_only",
+   "options": {
+    "max_blocks": 1
+   },
+   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠂···⠂···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣩⣿⣉⣐⣼⣽⢆⡨⢫⣍⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠂···⠂···········⠂⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣩⣿⣉⣐⢇⣣⠄⢋⢫⣍Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     },
+     {
+      "status": "error",
+      "error": "too_many_blocks",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "ok"
+  },
+  {
+   "id": "B-19",
+   "title": "U+2800 вместо «·»: не входит в алфавит, блок обрывается",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠁⠀⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
+   "expected": {
+    "base_text": "T⠀⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  }
+ ],
+ "length_matrix": {
+  "rule": "payload[i] = (i*31+7) mod 256; metadata_type 0xFFFF, raw, compression 0, anchor 0/0/0, sequence_no 0, message_id 0f1e2d3c4b5a46789abcdef012345678",
+  "rows": [
+   {
+    "payload_length": 0,
+    "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "A8": {
+     "code_points": 63,
+     "string_utf8_sha256": "cbb9517ae25c22f7a7d8305b7acead3e4e12700060cffadaf24918a6472d7c1b"
+    },
+    "A12": {
+     "code_points": 43,
+     "string_utf8_sha256": "b31eb60e42a1dde2be3d9f0d91d5d72670a4319f47f26556715c1de9d0147825"
+    },
+    "A15": {
+     "code_points": 35,
+     "string_utf8_sha256": "bc6ee214a57177a1b19b701d3a1fe4b08b0b964fac0ff7f4dca094adfd75c97b"
+    },
+    "B8": {
+     "code_points": 60,
+     "string_utf8_sha256": "4b29cda3874ac10fb93b5a6f5749f36448f56e26a4574035934d1f9d3873c0b7"
+    }
+   },
+   {
+    "payload_length": 1,
+    "payload_sha256": "ca358758f6d27e6cf45272937977a748fd88391db679ceda7dc7bf1f005ee879",
+    "A8": {
+     "code_points": 64,
+     "string_utf8_sha256": "26fd7fc4a745f11b642ad42308cf33ca74521ef819ae390173572aa81837fb9c"
+    },
+    "A12": {
+     "code_points": 44,
+     "string_utf8_sha256": "14ee9412aa2f7ba88c1acfe78ed1d7ce4912b4ed249d404387353b54d269d911"
+    },
+    "A15": {
+     "code_points": 36,
+     "string_utf8_sha256": "845f1d3e550bd797ecdef983288940447cda5cfff65f92d34862028d0decb957"
+    },
+    "B8": {
+     "code_points": 61,
+     "string_utf8_sha256": "bb1820b2a0c9c95a032af67ad34bba5ac48e55ac9c418626a1b3d150e9431e80"
+    }
+   },
+   {
+    "payload_length": 2,
+    "payload_sha256": "140d811b81973993df99b8b1742b383ab83f6f52bf7af850812e7bba02ff11da",
+    "A8": {
+     "code_points": 65,
+     "string_utf8_sha256": "e0ee2df3e05f594e59b3d635391c2db0b084661450136e22c83dffed379d57d2"
+    },
+    "A12": {
+     "code_points": 45,
+     "string_utf8_sha256": "70c32c9b58d9a5d4f8de78ce6f2b506b5c0edb068211f555e407f16e8287da4e"
+    },
+    "A15": {
+     "code_points": 37,
+     "string_utf8_sha256": "3842ad187c916ffe41bb0bb864b2e2bc993ddb939224dbfca87f6dd928e3ac56"
+    },
+    "B8": {
+     "code_points": 62,
+     "string_utf8_sha256": "0b21924b8bc3513e88f2ff09823bf391ac8838c7245e8dcb2d78adf67afceec0"
+    }
+   },
+   {
+    "payload_length": 3,
+    "payload_sha256": "647674a296197442f518bcca323ec605dd8d098b2d4f22ee1fdcdd2bb753a189",
+    "A8": {
+     "code_points": 66,
+     "string_utf8_sha256": "79ccec503a4802a5cc914ccd594bb4134cb0ee260a1091ffab872aec8c9dbd0f"
+    },
+    "A12": {
+     "code_points": 45,
+     "string_utf8_sha256": "5eab71718ff00bf23ca329e971441e6d74adf5867159666e3d2acadc761a6ed7"
+    },
+    "A15": {
+     "code_points": 37,
+     "string_utf8_sha256": "1dc8b8448cb155b7a335289978dfc626e235279a4f8e577d75e823bc0e95e355"
+    },
+    "B8": {
+     "code_points": 63,
+     "string_utf8_sha256": "193e34355354fe46da12cde8c3d10374746f7ceeb5bd681636437cc30f4db2b5"
+    }
+   },
+   {
+    "payload_length": 7,
+    "payload_sha256": "13ce3403bf0ec804d44556f2fce6a75e4117680fb8791e7bc631bb7ef0d13550",
+    "A8": {
+     "code_points": 70,
+     "string_utf8_sha256": "5236f29702a02ed972f08c168fc5f8383e19abd4351ab24b9c068174241b780a"
+    },
+    "A12": {
+     "code_points": 48,
+     "string_utf8_sha256": "1b0c07bb34a1e7f211001a0a1e494a52f7f68f65d693b7f523f996543b0076aa"
+    },
+    "A15": {
+     "code_points": 39,
+     "string_utf8_sha256": "ad960a960c78d141e8d4e1ac5bed766f265cfc9ac3f5d9bfed99074d7dd0ec5f"
+    },
+    "B8": {
+     "code_points": 67,
+     "string_utf8_sha256": "deb4efd565383570f03ca70209697c6831e26617e4ba874a09677d2d8a41f34e"
+    }
+   },
+   {
+    "payload_length": 8,
+    "payload_sha256": "4fb900ca3f5832fcc475b79bf07217bf0edfe9d39ea10f5cf624246ff68b47de",
+    "A8": {
+     "code_points": 71,
+     "string_utf8_sha256": "560c8c421bff6a75e19e9b371ddd295fd623b6a4debe44c5564545e44e026314"
+    },
+    "A12": {
+     "code_points": 49,
+     "string_utf8_sha256": "9a9be6d166172e79f09393ac1cd05ad555f298db65e0d7fc9d1b1d3451c4d8c1"
+    },
+    "A15": {
+     "code_points": 40,
+     "string_utf8_sha256": "b09f918bef6a87ed521b73ffff18ae39fa433982a98758c548c06d6740792a77"
+    },
+    "B8": {
+     "code_points": 68,
+     "string_utf8_sha256": "4e3f20bac4f74f77e2d68ba506c64b706973c85f09b38c225c29c26275f1217f"
+    }
+   },
+   {
+    "payload_length": 15,
+    "payload_sha256": "45d2755c5c700f214e3422972d36e5de4416645f498926ac719fae09605c09f4",
+    "A8": {
+     "code_points": 78,
+     "string_utf8_sha256": "65843339a30787b2d5c5e9992534d02e61c3b3ad66afac3c32bf6f41204af663"
+    },
+    "A12": {
+     "code_points": 53,
+     "string_utf8_sha256": "f23828b2f3398389c7f458b7c24eeea6cb95b56286fa2218dc4582a9bd79d29e"
+    },
+    "A15": {
+     "code_points": 43,
+     "string_utf8_sha256": "3b6ac316cfcb05230ca04ad9767ec50e821d02bb7879848a0e63fea93adcbefc"
+    },
+    "B8": {
+     "code_points": 75,
+     "string_utf8_sha256": "c47f21a5f62aac0a50f9ad23fb1552b168b7a9d729ea20f17112cd8f4b43d6a8"
+    }
+   },
+   {
+    "payload_length": 16,
+    "payload_sha256": "f087c7ff57988205ab8885ecbfca8a77c96e91b213bdaba91143fbcd62997713",
+    "A8": {
+     "code_points": 79,
+     "string_utf8_sha256": "4859606ccea76620e25e5fc60fd066138d420f52d3a3f2befe4d51aa6cc6a486"
+    },
+    "A12": {
+     "code_points": 54,
+     "string_utf8_sha256": "286a227b3fd00062d34e4d276b1299ecbbd72578593a641601f3f642449081a0"
+    },
+    "A15": {
+     "code_points": 44,
+     "string_utf8_sha256": "fdefc53d0953ce6deca6fafc75abcdc72504ad37241dad773df31a1d533c93d6"
+    },
+    "B8": {
+     "code_points": 76,
+     "string_utf8_sha256": "2135bcdeea0e9211407002f9cedbb2ef4c888197f48f7365c42a0244b3cf8b5a"
+    }
+   },
+   {
+    "payload_length": 255,
+    "payload_sha256": "c9241bc45a34a7e4028b10346f6edc6336c11c4e2484dff4e4cff74a003b6da1",
+    "A8": {
+     "code_points": 318,
+     "string_utf8_sha256": "a4bb1a8a8321f6a5bc898bcf7c06757db5e1bad6a4ec6c5608bc54386d2732c0"
+    },
+    "A12": {
+     "code_points": 213,
+     "string_utf8_sha256": "cd3fb9a88d187318002e496853854dcd4230c10461aec33184ab5ee78ec8bf6a"
+    },
+    "A15": {
+     "code_points": 171,
+     "string_utf8_sha256": "5a592620a6842bc78775da1b8eb3dd14d1237e49800c453298f22d60a982aedc"
+    },
+    "B8": {
+     "code_points": 315,
+     "string_utf8_sha256": "fa075f6e48ca3b1ae97c6595db7a48336477b29eb9e98a05d045e4b1c92e34f7"
+    }
+   },
+   {
+    "payload_length": 256,
+    "payload_sha256": "c8c6e02d597fa6c407a5fec30c981c7bbad08972240eea89841b8f37e2fbf32c",
+    "A8": {
+     "code_points": 319,
+     "string_utf8_sha256": "bf9eaf4932e08e0da550b950bfa6737c5ac448d23e693a953c63aba19c11b546"
+    },
+    "A12": {
+     "code_points": 214,
+     "string_utf8_sha256": "bdb60810eb147c4f524ec28972308ceae073c490d9167d50cc6260e448e3350f"
+    },
+    "A15": {
+     "code_points": 172,
+     "string_utf8_sha256": "6eff74ac7314a8dfca027093bcf8567763b4b48d1696635eaca2164cf845b9e1"
+    },
+    "B8": {
+     "code_points": 316,
+     "string_utf8_sha256": "f3692c42be9591094a84471ae99014c4f02fca9da4b4a4ad83d1fcce8c4746c8"
+    }
+   },
+   {
+    "payload_length": 1024,
+    "payload_sha256": "8d7e566766f6bd1bb4cac87cadfde681197f9243f4d2692a0fd12674092212a7",
+    "A8": {
+     "code_points": 1087,
+     "string_utf8_sha256": "e7723f5349f9e04dd54f081474df08499d30b089d435476104b78d610ca6d99b"
+    },
+    "A12": {
+     "code_points": 726,
+     "string_utf8_sha256": "c2802cbd014c4cf58ea5cfb0349c6ef534cb84c3cf8c66b8f1b04b27cd458687"
+    },
+    "A15": {
+     "code_points": 582,
+     "string_utf8_sha256": "7366944df4f356cc2abb5e8845dc47d46b37c183179e98197eca72c06abed6aa"
+    },
+    "B8": {
+     "code_points": 1084,
+     "string_utf8_sha256": "3ee53a1c2c475e03c9e9ca1afe86e724a771ef7210b9f7bb7c7f6e5716ad1f9d"
+    }
+   },
+   {
+    "payload_length": 1048576,
+    "payload_sha256": "06b7bbfb7824aa03382051691630eb26de85102d1b08a81e907ec0744cd8a286",
+    "A8": {
+     "code_points": 1048639,
+     "string_utf8_sha256": "3411e41f0c6ac792f60ffc7a6569be0bd53c3a5da92d14b5ec4fdc58ff9171a0"
+    },
+    "A12": {
+     "code_points": 699094,
+     "string_utf8_sha256": "7b5505969ae718c8eadbe68ecc1399f7b38022555fad865c3cb6d910080e3a2b"
+    },
+    "A15": {
+     "code_points": 559276,
+     "string_utf8_sha256": "ca77b7e9427469240f2509910e6303a521d3257213abfe968e7c95c5fd6de35c"
+    },
+    "B8": {
+     "code_points": 1048636,
+     "string_utf8_sha256": "5298311a6aa02fb12271fc9ddce67b667082883cd529e38f85f0a0bb0e9f0ceb"
+    }
+   }
+  ]
+ }
+}

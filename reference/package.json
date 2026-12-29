@@ -1,0 +1,11 @@
+{
+  "name": "atme-reference",
+  "private": true,
+  "description": "Independent check of the ATME-1.0 test vectors and registry",
+  "scripts": {
+    "test": "node verify.js"
+  },
+  "dependencies": {
+    "ajv": "^8.21.0"
+  }
+}
