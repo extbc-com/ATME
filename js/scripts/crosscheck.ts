@@ -9,7 +9,7 @@ const file = process.argv[2] ?? new URL('../../reference/out/fuzz.json', import.
 const { vectors } = JSON.parse(readFileSync(file, 'utf8'));
 const hex = (b: Uint8Array) => Buffer.from(b).toString('hex');
 
-const LATER = ['too_large', 'bad_length', 'truncated', 'bad_padding', 'bad_compression', 'bad_payload_crc', 'bad_payload'];
+const LATER = ['too_large', 'bad_compression', 'bad_payload'];
 const count: Record<string, number> = { same: 0, encoded: 0 };
 const failed: string[] = [];
 
@@ -25,14 +25,14 @@ function reason(ours: Block, theirs: any, selector: number): string | undefined 
 for (const v of vectors) {
   if (v.mode === 'encode_decode') {
     const [b] = v.input.blocks;
-    const got = encode(v.input.base_text, [{ metadataType: b.metadata_type, payload: Buffer.from(b.payload_hex, 'hex') }], { messageId: b.message_id, compress: true });
+    const got = encode(v.input.base_text, [{ metadataType: b.metadata_type, payload: Buffer.from(b.payload_hex, 'hex') }], { compress: true });
     if (got !== v.string) failed.push(`${v.id} encode`); else count.encoded++;
   }
   const ours = decode(v.string), theirs = v.expected;
   let ok = ours.baseText === theirs.base_text && isDeepStrictEqual(ours.strayService, theirs.stray_service) && ours.blocks.length === theirs.blocks.length;
   const reasons = new Set<string>();
-  const same = (b: Block, t: any, withWarnings: boolean) => b.position === t.position && b.status === t.status && (b.status === 'error' ? b.error === t.error
-    : b.metadataType === t.metadata_type && b.payloadFormat === t.payload_format && b.compression === t.compression && b.flags === t.flags
+  const same = (b: Block, t: any, withWarnings: boolean) => b.position === t.position && b.status === t.status && b.flags === t.flags && (b.status === 'error' ? b.error === t.error
+    : b.metadataType === t.metadata_type && b.payloadFormat === t.payload_format && b.compression === t.compression
       && isDeepStrictEqual(b.anchor, t.anchor) && b.sequenceNo === t.sequence_no && b.messageId === t.message_id && hex(b.payload) === t.payload_hex
       && isDeepStrictEqual(b.data, t.data) && (!withWarnings || isDeepStrictEqual(b.warnings, t.warnings)));
   if (ok) {

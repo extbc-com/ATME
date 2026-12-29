@@ -57,9 +57,9 @@ The library has no dependencies and works in Node.js and in browsers. All functi
 
 ## How it works
 
-- **Block.** A 60-byte header and the data in CBOR, written as a row of special characters. Two CRC-32 sums find accidental damage. A damaged block gives an error code, and the rest of the message can still be read.
+- **Block.** A short header, the data in CBOR and a CRC-32 checksum, written as a row of special characters. For a block about the whole text, everything except the data takes about 8 A12 symbols. A damaged block gives an error code, and the rest of the message can still be read.
 - **Types.** The registry has 10 types of metadata, such as `event`, `entity_reference`, `classification` and `provenance`. Each has a JSON Schema and an example.
-- **Compression.** Optional. A shared table of 4,096 English fragments lets one A12 symbol stand for a whole piece of text, such as ` meeting`. A block with 250 characters of English text becomes 40–46% shorter.
+- **Compression.** Optional. A shared table of 4,096 English fragments lets one A12 symbol stand for a whole piece of text, such as ` meeting`. A block with 250 characters of English text becomes about half as long.
 - **Anchor.** A block can apply to the whole text, a fragment, certain paragraphs or an external object. A hash shows whether the fragment has changed since the block was created.
 
 There are four ways to write the bytes as characters:

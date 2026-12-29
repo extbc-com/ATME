@@ -5,8 +5,9 @@ import { encodeCbor } from '../../js/src/cbor.ts';
 const read = f => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
 const c = read('corpus/texts.json'), R = read('../../docs/atme1-registry.json');
 const L1 = b => Buffer.from(b).toString('latin1'), t0 = Date.now();
-// ---- fixed entries: names and values from the schemas, digit pairs, hex pairs (anchor_hash, UUID), dates, time zones, links
-const words = new Set(); const walk = o => { if (!o || typeof o !== 'object') return; if (o.properties) Object.keys(o.properties).forEach(k => words.add(k)); if (Array.isArray(o.enum)) o.enum.forEach(e => typeof e === 'string' && words.add(e)); Object.values(o).forEach(walk); };
+// ---- fixed entries: names and values from the schemas, digit pairs, hex pairs (UUID), dates, time zones, links
+const words = new Set(['anchor_hash']);   // it was a field of the registry when the table was made
+const walk = o => { if (!o || typeof o !== 'object') return; if (o.properties) Object.keys(o.properties).forEach(k => words.add(k)); if (Array.isArray(o.enum)) o.enum.forEach(e => typeof e === 'string' && words.add(e)); Object.values(o).forEach(walk); };
 R.types.forEach(t => walk(t.schema));
 const two = n => String(n).padStart(2, '0'), seq = (a, b, f) => Array.from({ length: b - a + 1 }, (_, i) => f(a + i));
 const fixed = new Set([...[...words].map(w => L1(encodeCbor(w))), ...seq(0, 99, two), ...seq(0, 255, n => n.toString(16).padStart(2, '0')), ...seq(2025, 2035, y => y + '-'), ...seq(1, 12, m => two(m) + '-'), ...seq(1, 31, d => two(d) + 'T'),

@@ -1,13 +1,12 @@
-import { HEADER_LENGTH, MAX_PAYLOAD_LENGTH, checkHeader, readHeader, readPayload, type Header } from './frame.ts';
+import { MAX_PAYLOAD_LENGTH, checkCrc, readFlags, readHeader, readPayload, type Header } from './frame.ts';
 import { isBaseType, validateMetadata } from './registry.ts';
 import {
-  A12_FIRST, A12_LAST, ALPHABET_A12, ALPHABET_B8, B8_MAGIC, END, ESC, SELECTOR_A12, START,
-  brailleByte, isBraille, isData, isInserted, isSelector, isService,
+  A12_FIRST, A12_LAST, B8_MAGIC, END, ESC, SELECTOR_A12, START,
+  brailleByte, isBraille, isData, isInserted, isSelector, isService, unpackA12,
 } from './symbols.ts';
 import { anchorHash, anchorText } from './text.ts';
-import { ANCHOR, AtmeError, FLAG_CRITICAL, FORMAT, type Block, type BlockErrorCode, type DecodeOptions, type DecodeResult, type DecodedBlock, type JsonValue } from './types.ts';
+import { AtmeError, FLAG_CRITICAL, FORMAT, type Block, type BlockErrorCode, type DecodeOptions, type DecodeResult, type DecodedBlock, type JsonValue } from './types.ts';
 
-const HEADER_SYMBOLS = HEADER_LENGTH * 8 / 12;
 const DEFAULT_MAX_PAYLOAD_LENGTH = 1 << 20;
 const DEFAULT_MAX_BLOCKS = 64;
 
@@ -21,6 +20,7 @@ export function decode(input: string, options: DecodeOptions = {}): DecodeResult
   const maxPayloadLength = Math.min(options.maxPayloadLength ?? DEFAULT_MAX_PAYLOAD_LENGTH, MAX_PAYLOAD_LENGTH);
   const maxBlocks = options.maxBlocks ?? DEFAULT_MAX_BLOCKS;
   const blocks: Block[] = [], strayService: number[] = [];
+  const hashes = new Map<Block, string>();                        // anchor_hash of the blocks that have it
   let baseText = '', position = 0;      // position: code points in baseText
   let i = 0, copied = 0;                // UTF-16 offsets in input
 
@@ -42,7 +42,9 @@ export function decode(input: string, options: DecodeOptions = {}): DecodeResult
     if (isA12Style || input.startsWith(B8_MAGIC, i)) {
       const limitReached = blocks.length >= maxBlocks;
       const { content, end } = isA12Style ? readPuaBlock(input, i, maxPayloadLength, limitReached) : readBrailleBlock(input, i, maxPayloadLength, limitReached);
-      blocks.push(toBlock(content, position, { start: i, end }));
+      const block = toBlock(content, position, { start: i, end });
+      blocks.push(block);
+      if ('header' in content && content.header.anchorHash !== null) hashes.set(block, content.header.anchorHash);
       baseText += input.slice(copied, i);
       copied = i = end;
       continue;
@@ -54,7 +56,7 @@ export function decode(input: string, options: DecodeOptions = {}): DecodeResult
   }
   baseText += input.slice(copied);
 
-  addWarnings(baseText, blocks, new Set(options.knownTypes));
+  addWarnings(baseText, blocks, hashes, new Set(options.knownTypes));
   return { baseText, blocks, strayService };
 }
 
@@ -70,13 +72,13 @@ function toBlock(content: Content, position: number, source: { start: number; en
   };
 }
 
-/** Runs the checks of one block and turns the first failure into its error code. */
-function attempt(read: (seen: (h: Header) => void) => Content): Content {
-  let flags: number | undefined;
+/** Runs the checks of one block and turns the first failure into its error code. bytes: what can be read of the block. */
+function attempt(bytes: Uint8Array, read: () => Content): Content {
   try {
-    return read(h => { flags = h.flags; });
+    return read();
   } catch (e) {
     if (!(e instanceof AtmeError)) throw e;
+    const flags = readFlags(bytes);
     return { error: e.code as BlockErrorCode, ...(flags === undefined ? {} : { flags }) };
   }
 }
@@ -85,11 +87,13 @@ function attempt(read: (seen: (h: Header) => void) => Content): Content {
 function readPuaBlock(input: string, start: number, maxPayloadLength: number, limitReached: boolean): Found {
   const first = start + 2;
   let i = first, end = first, count = 0, allA12 = true, closed = false;
+  const values: number[] = [];                          // A12 symbols up to the first foreign one
   for (; i < input.length; ) {
     const c = input.codePointAt(i)!;
     if (isData(c)) {
       count++;
       allA12 &&= c >= A12_FIRST && c <= A12_LAST;
+      if (allA12) values.push(c - A12_FIRST);
       end = i += c > 0xFFFF ? 2 : 1;
     } else if (isInserted(c)) i++;
     else {
@@ -98,120 +102,78 @@ function readPuaBlock(input: string, start: number, maxPayloadLength: number, li
     }
   }
   if (closed) end = i + 1;
+  if (limitReached) return { content: { error: 'too_many_blocks' }, end };
+  if (input.charCodeAt(start + 1) !== SELECTOR_A12) return { content: { error: 'unsupported_alphabet' }, end };
 
-  const content = attempt(headerSeen => {
-    if (limitReached) throw new AtmeError('too_many_blocks');
-    if (input.charCodeAt(start + 1) !== SELECTOR_A12) throw new AtmeError('unsupported_alphabet');
+  const bytes = unpackA12(values), whole = bytes.subarray(0, Math.floor(values.length * 1.5));
+  const content = attempt(whole, () => {
     if (!closed) throw new AtmeError('truncated');
     if (!allA12) throw new AtmeError('bad_symbol');
-    if (count < HEADER_SYMBOLS) throw new AtmeError('truncated');
-
-    const reader = new A12Reader(input, first);
-    const header = readHeader(reader.read(HEADER_LENGTH));
-    headerSeen(header);
-    checkHeader(header, ALPHABET_A12, maxPayloadLength);
-    const needed = HEADER_SYMBOLS + Math.ceil(header.encodedPayloadLength * 8 / 12);
+    const header = readHeader(whole), needed = Math.ceil(header.end * 8 / 12);
     if (count < needed) throw new AtmeError('truncated');
     if (count > needed) throw new AtmeError('bad_length');
-    const encoded = reader.read(header.encodedPayloadLength);
-    if (reader.padding !== 0) throw new AtmeError('bad_padding');
-    return { header, ...readPayload(header, encoded) };
+    if (bytes.subarray(header.end).some(b => b !== 0)) throw new AtmeError('bad_padding');
+    checkCrc(whole, header);
+    return { header, ...readPayload(whole, header, maxPayloadLength) };
   });
   return { content, end };
 }
 
-/** Reads bytes from A12 symbols; the caller has checked that there are enough of them. */
-class A12Reader {
-  /** Bits of the last symbol that are not part of a whole byte. */
-  padding = 0;
-  private bits = 0;
-  private readonly input: string;
-  private at: number;
-
-  constructor(input: string, at: number) {
-    this.input = input;
-    this.at = at;
-  }
-
-  read(length: number): Uint8Array {
-    const out = new Uint8Array(length);
-    for (let i = 0; i < length; i++) {
-      if (this.bits < 8) {
-        while (isInserted(this.input.charCodeAt(this.at))) this.at++;
-        this.padding = this.padding << 12 | this.input.charCodeAt(this.at++) - A12_FIRST;
-        this.bits += 12;
-      }
-      this.bits -= 8;
-      out[i] = this.padding >> this.bits;
-      this.padding &= (1 << this.bits) - 1;
-    }
-    return out;
-  }
-}
-
 /** Braille signs without service symbols: the length comes from the header (5.6). */
 function readBrailleBlock(input: string, start: number, maxPayloadLength: number, limitReached: boolean): Found {
-  const signs: number[] = [], ends: number[] = [];     // bytes and the offset after each sign
-  for (let i = start; i < input.length; i++) {
+  const first = start + B8_MAGIC.length, values: number[] = [], ends: number[] = [];     // bytes and the offset after each sign
+  for (let i = first; i < input.length; i++) {
     const c = input.charCodeAt(i);
     if (isBraille(c)) {
-      signs.push(brailleByte(c));
+      values.push(brailleByte(c));
       ends.push(i + 1);
     } else if (!isInserted(c)) break;
   }
-  if (limitReached) return { content: { error: 'too_many_blocks' }, end: ends[ends.length - 1] };
+  const endAfter = (signs: number) => signs === 0 ? first : ends[signs - 1];
+  if (limitReached) return { content: { error: 'too_many_blocks' }, end: endAfter(values.length) };
 
-  let used = signs.length;
-  const content = attempt(headerSeen => {
-    if (signs.length < HEADER_LENGTH) throw new AtmeError('truncated');
-    const header = readHeader(Uint8Array.from(signs.slice(0, HEADER_LENGTH)));
-    headerSeen(header);
-    const needed = HEADER_LENGTH + header.encodedPayloadLength;
-    used = Math.min(used, needed);
-    checkHeader(header, ALPHABET_B8, maxPayloadLength);
-    if (signs.length < needed) throw new AtmeError('truncated');
-    return { header, ...readPayload(header, Uint8Array.from(signs.slice(HEADER_LENGTH, needed))) };
+  const bytes = Uint8Array.from(values);
+  let used: number | undefined;                         // known only if the checksum matches
+  const content = attempt(bytes, () => {
+    const header = readHeader(bytes);
+    if (bytes.length < header.end) throw new AtmeError('truncated');
+    checkCrc(bytes, header);
+    used = header.end;
+    return { header, ...readPayload(bytes, header, maxPayloadLength) };
   });
-  if ('error' in content) {                             // a damaged block must not swallow the next one
-    const next = findMagic(signs, used);
-    if (next > 0) used = next;
-  }
-  return { content, end: ends[used - 1] };
+  return { content, end: endAfter(used ?? nextBlock(values)) };
 }
 
-function findMagic(signs: number[], before: number): number {
-  for (let i = 1; i < before; i++) {
-    if (signs[i] === 0x41 && signs[i + 1] === 0x54 && signs[i + 2] === 0x4D && signs[i + 3] === 0x45) return i;
-  }
-  return -1;
+/** A damaged block takes the whole row of signs, but it must not swallow the next block. */
+function nextBlock(values: number[]): number {
+  const at = values.findIndex((x, i) => x === 0x41 && values[i + 1] === 0x54 && values[i + 2] === 0x4D && values[i + 3] === 0x45);
+  return at < 0 ? values.length : at;
 }
 
 /** Checks that need the whole string (7.4). Failed blocks take no part in them. */
-function addWarnings(baseText: string, blocks: Block[], knownTypes: Set<number>): void {
+function addWarnings(baseText: string, blocks: Block[], hashes: Map<Block, string>, knownTypes: Set<number>): void {
   const good = blocks.filter((b): b is DecodedBlock => b.status === 'ok');
-  const mixed = new Set(good.map(b => b.messageId)).size > 1;
+  const mixed = new Set(good.map(b => b.messageId ?? b)).size > 1;          // a block without message_id is a message of its own
   const counts = new Map<string, number>();
   for (const b of good) {
     if (!isBaseType(b.metadataType) && !knownTypes.has(b.metadataType)) b.warnings.push('unknown_type');
 
-    const fragment = anchorText(baseText, b.anchor), hash = writtenHash(b.data);
+    const fragment = anchorText(baseText, b.anchor), hash = hashes.get(b);
     if (fragment === null) b.warnings.push('invalid_anchor');
-    else if (b.anchor.type !== ANCHOR.external && hash !== undefined && hash !== anchorHash(fragment)) b.warnings.push('anchor_changed');
+    else if (hash !== undefined && hash !== anchorHash(fragment)) b.warnings.push('anchor_changed');
 
-    const expected = counts.get(b.messageId) ?? 0;
-    counts.set(b.messageId, expected + 1);
-    if (b.sequenceNo !== expected) b.warnings.push('sequence_gap');
+    if (b.messageId !== null) {
+      const expected = counts.get(b.messageId) ?? 0;
+      counts.set(b.messageId, expected + 1);
+      if (b.sequenceNo !== expected) b.warnings.push('sequence_gap');
+    }
     if (mixed) b.warnings.push('mixed_message_id');
   }
 }
 
-function writtenHash(data: JsonValue | undefined): JsonValue | undefined {
-  return typeof data === 'object' && data !== null && !Array.isArray(data) && Object.hasOwn(data, 'anchor_hash') ? data.anchor_hash : undefined;
-}
-
 /**
  * Critical blocks that could not be used. If there are any, tell the user and do not process the message automatically (4.2).
- * A block with a damaged header is not here: its flags cannot be read.
+ * A damaged block is here if its flags can be read. They are not protected by the checksum, so an ordinary block may rarely look critical.
  */
 export function unusableCriticalBlocks(result: DecodeResult): Block[] {
   return result.blocks.filter(b => (b.flags ?? 0) & FLAG_CRITICAL && !isUsable(b));

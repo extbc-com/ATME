@@ -66,12 +66,21 @@ test('a "__proto__" key is ordinary data and does not change the prototype', () 
 });
 
 test('source gives the place of every block in the original string', () => {
-  const x = a12(TOPIC_OK), y = b8(TOPIC_OK, { sequenceNo: 1 });
-  const s = `👍${x}middle ${y}\nend${x.slice(0, 20)} tail`;
+  const x = a12(TOPIC_OK), y = b8(TOPIC_OK), cut = x.slice(0, 6);
+  const s = `👍${x}middle ${y}\nend${cut} tail`;
   const r = decode(s);
-  assert.deepEqual(r.blocks.map(b => s.slice(b.source.start, b.source.end)), [x, y, x.slice(0, 20)]);
+  assert.deepEqual(r.blocks.map(b => s.slice(b.source.start, b.source.end)), [x, y, cut]);
   assert.equal(r.baseText, '👍middle \nend tail');
   assert.deepEqual(r.blocks.map(b => b.position), [1, 8, 12]);
+});
+
+test('a block without message_id is a message of its own', () => {
+  const alone = a12(TOPIC_OK), first = a12(TOPIC_OK, { sequenceNo: 0 }), second = b8(TOPIC_OK, { sequenceNo: 1 });
+  assert.deepEqual(outcomes(alone), ['ok']);
+  assert.deepEqual(outcomes(first + second), ['ok', 'ok']);
+  assert.deepEqual(outcomes(alone + alone), ['mixed_message_id', 'mixed_message_id']);
+  assert.deepEqual(outcomes(first + alone + second), Array(3).fill('mixed_message_id'));
+  assert.deepEqual(decode(first + alone).blocks.map(b => b.status === 'ok' && b.messageId), ['0f1e2d3c', null]);
 });
 
 test('payload limit: configurable, applies to both alphabets', () => {
@@ -102,6 +111,19 @@ test('critical blocks that cannot be used are reported (4.2)', () => {
   assert.equal(count(b8(bytes('ff'), critical)), 1, 'bad payload, B8');
   assert.equal(count(a12(bytes('a0'), critical)), 1, 'schema violation');
   assert.equal(count(a12(bytes('ff'))), 0, 'not critical');
+});
+
+test('a damaged critical block is reported if its first two bytes can be read (4.2)', () => {
+  const count = (s: string) => unusableCriticalBlocks(decode(s)).length;
+  for (const make of [a12, b8]) {
+    const s = make(TOPIC_OK, { flags: FLAG_CRITICAL }), lost = s.slice(0, 9) + s.slice(10);
+    assert.deepEqual(outcomes(lost).length, 1);
+    assert.equal(count(lost), 1, 'a symbol is lost');
+    assert.equal(count(s.slice(0, 7)), 1, 'cut by a channel');
+    assert.equal(count(s.slice(0, 3)), 0, 'nothing to read');
+    const plain = make(TOPIC_OK);
+    assert.equal(count(plain.slice(0, 9) + plain.slice(10)), 0, 'not critical');
+  }
 });
 
 test('ESC before an ordinary character, END and a selector outside a block stay in the text', () => {

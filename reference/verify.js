@@ -10,7 +10,7 @@ const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 
 const TAB = new Uint32Array(256).map((_, i) => { for (let k = 0; k < 8; k++) i = i & 1 ? (i >>> 1) ^ 0xEDB88320 : i >>> 1; return i >>> 0; });
 const crc32 = b => { let c = 0xFFFFFFFF; for (const x of b) c = TAB[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
-const A = { A8: [8, 0xE100, 0xE010, 8], A12: [12, 0xE200, 0xE011, 12], A15: [15, 0xF0000, 0xE012, 15], B8: [8, 0x2800, null, 0x28] };
+const A = { A8: [8, 0xE100, 0xE010], A12: [12, 0xE200, 0xE011], A15: [15, 0xF0000, 0xE012], B8: [8, 0x2800, null] };
 const MAGIC = '\u2841\u2854\u284D\u2845', isB = x => x === 0xB7 || x > 0x2800 && x <= 0x28FF, toByte = x => x === 0xB7 ? 0 : x & 255;
 const SVC = new Set([0xE000, 0xE001, 0xE002, 0xE010, 0xE011, 0xE012]);
 const IGN = new Set([9, 10, 13, 32, 0xA0, 0x200B, 0x2060, 0xFEFF]);
@@ -64,87 +64,89 @@ function tablePack(p) {
   for (let i = 0, w; i < n; i += w) { for (w = Math.min(32, n - i); !(dist[i + w] === dist[i] - 1 && wordNo.has(s.slice(i, i + w))); w--); hex += wordNo.get(s.slice(i, i + w)).toString(16).padStart(3, '0'); }
   return Buffer.from(hex.length % 2 ? hex + '0' : hex, 'hex');
 }
-function tableUnpack(b, length) {
+function tableUnpack(b, limit) {
   let hex = b.toString('hex'), s = '';
-  while (s.length < length) { if (hex.length < 3) throw 'bad_compression'; s += words[parseInt(hex.slice(0, 3), 16)]; hex = hex.slice(3); }
-  if (s.length !== length || hex !== '' && hex !== '0') throw 'bad_compression';   // too long, extra bytes, bits after the last number
+  for (; hex.length >= 3; hex = hex.slice(3)) if ((s += words[parseInt(hex.slice(0, 3), 16)]).length > limit) throw 'too_large';
+  if (hex !== '' && hex !== '0') throw 'bad_compression';   // extra byte, or bits after the last number
   return Buffer.from(s, 'latin1');
 }
-function encodeBlock(b, name) {
+// Header fields as one string of bits. A number is split into groups of 7 bits, the lowest group first.
+const bits = (v, n) => v.toString(2).padStart(n, '0'), hexBits = h => [...h].map(d => bits(parseInt(d, 16), 4)).join('');
+const numBits = v => { const g = v.toString(2).padStart(Math.ceil(v.toString(2).length / 7) * 7, '0').match(/.{7}/g).reverse(); return g.map((x, i) => (i < g.length - 1 ? '1' : '0') + x).join(''); };
+function encodeBlock(b, name, text) {
   const p = b.payload_hex !== undefined ? Buffer.from(b.payload_hex, 'hex') : b.payload_format === 1 ? cbor(b.data) : Buffer.from(canonJson(b.data));
-  const h = Buffer.alloc(60); h.write('ATME', 0, 'ascii'); h[4] = 1; h[6] = A[name][3]; h[7] = b.flags;
-  h.writeUInt16BE(60, 8); h.writeUInt16BE(b.metadata_type, 10); h[12] = b.payload_format; h[13] = b.compression ?? 0; h[14] = b.anchor.type;
-  assert([0, 3].includes(h[13])); const z = h[13] ? tablePack(p) : p;
-  [p.length, z.length, b.anchor.start, b.anchor.length, b.sequence_no].forEach((x, i) => h.writeUInt32BE(x, 16 + 4 * i));
-  Buffer.from(b.message_id, 'hex').copy(h, 36); h.writeUInt32BE(crc32(p), 52); h.writeUInt32BE(crc32(h.subarray(0, 56)), 56);
-  const f = Buffer.concat([h, z]);
-  if (name === 'B8') return [str(toSymbols(f, name)), f];
+  const comp = b.compression ?? 0, t = b.metadata_type, a = b.anchor; assert([0, 3].includes(comp)); const z = comp ? tablePack(p) : p;
+  let h = bits(b.flags, 2) + bits(a.type, 2) + bits(b.payload_format, 2) + bits(comp, 2) + (b.message_id ? '1' : '0') + '0' + (t < 63 ? bits(t, 6) : '111111' + bits(t, 16));
+  if (a.type === 1 || a.type === 2) h += numBits(a.start) + numBits(a.length) + hexBits(sha(fragment(text, a)).slice(0, 8));
+  if (b.message_id) h += numBits(b.sequence_no) + hexBits(b.message_id);
+  h += numBits(z.length);
+  const body = Buffer.concat([Buffer.from(h.match(/.{8}/g).map(x => parseInt(x, 2))), z]), f = Buffer.concat([body, Buffer.from(bits(crc32(body), 32).match(/.{8}/g).map(x => parseInt(x, 2)))]);
+  if (name === 'B8') return [MAGIC + str(toSymbols(f, name)), f];
   return [str([0xE000, A[name][2]]) + str(toSymbols(f, name)) + str([0xE001]), f];
 }
 function encode(inp) {
   const t = [...inp.base_text], esc = a => a.map(c => SVC.has(c.codePointAt(0)) ? '\uE002' + c : c).join('').split(MAGIC).join('\uE002' + MAGIC);
   let s = '', last = 0; const frames = [];
-  for (const b of inp.blocks) { const [bs, f] = encodeBlock(b, inp.alphabet); s += esc(t.slice(last, b.position)) + bs; last = b.position; frames.push(f.toString('hex')); }
+  for (const b of inp.blocks) { const [bs, f] = encodeBlock(b, inp.alphabet, inp.base_text); s += esc(t.slice(last, b.position)) + bs; last = b.position; frames.push(f.toString('hex')); }
   return [s + esc(t.slice(last)), frames];
 }
+const failed = (error, head) => ({ status: 'error', error, ...(head?.length >= 2 && !(head[1] & 64) ? { flags: head[0] >> 6 } : {}) });
 function parse(sel, sym, closed, limit) {
-  const name = Object.keys(A).find(k => A[k][2] === sel); if (!name) throw 'unsupported_alphabet';
-  if (!closed) throw 'truncated';
-  const [n, base, , id] = A[name], hs = 480 / n;
-  if (sym.some(c => c < base || c >= base + 2 ** n)) throw 'bad_symbol';
-  if (sym.length < hs) throw 'truncated';
-  const bytes = Buffer.alloc(Math.ceil(sym.length * n / 8));
-  let i = 0; for (const c of sym) for (let k = n - 1; k >= 0; k--, i++) if ((c - base) >> k & 1) bytes[i >> 3] |= 128 >> (i & 7);
-  return frame(bytes, id, limit, el => {
-    const need = hs + Math.ceil(el * 8 / n);
+  const name = Object.keys(A).find(k => A[k][2] === sel); if (!name) return failed('unsupported_alphabet');
+  const [n, base] = A[name], ours = c => c >= base && c < base + 2 ** n;
+  const toBytes = list => { const out = Buffer.alloc(Math.ceil(list.length * n / 8)); let i = 0; for (const c of list) for (let k = n - 1; k >= 0; k--, i++) if ((c - base) >> k & 1) out[i >> 3] |= 128 >> (i & 7); return out; };
+  const start = sym.slice(0, Math.ceil(16 / n)), head = start.length * n >= 16 && start.every(ours) ? toBytes(start) : undefined;
+  try {
+    if (!closed) throw 'truncated';
+    if (!sym.every(ours)) throw 'bad_symbol';
+    const bytes = toBytes(sym), h = header(bytes.subarray(0, Math.floor(sym.length * n / 8))), need = Math.ceil(h.end * 8 / n);
     if (sym.length < need) throw 'truncated'; if (sym.length > need) throw 'bad_length';
-    for (let b = (60 + el) * 8; b < sym.length * n; b++) if (bitAt(bytes, b)) throw 'bad_padding';
-  });
+    for (let b = h.end * 8; b < sym.length * n; b++) if (bitAt(bytes, b)) throw 'bad_padding';
+    if (!intact(bytes, h)) throw 'bad_crc';
+    return content(bytes, h, limit);
+  } catch (e) { if (typeof e !== 'string') throw e; return failed(e, head); }
 }
-function frame(bytes, id, limit, fit) {
-  const h = bytes.subarray(0, 60), u = o => h.readUInt32BE(o);
-  if (h.toString('latin1', 0, 4) !== 'ATME') throw 'bad_magic';
-  if (h[4] !== 1) throw 'unsupported_version';
-  if (h.readUInt16BE(8) !== 60) throw 'bad_header';
-  if (crc32(h.subarray(0, 56)) !== u(56)) throw 'bad_header_crc';
-  if (h[6] !== id) throw 'alphabet_mismatch';
-  if (h[15] || h[7] > 3) throw 'reserved_nonzero';
-  if (h[12] > 2) throw 'unsupported_format';
-  if (![0, 1, 3].includes(h[13])) throw 'unsupported_compression';
-  const pl = u(16), el = u(20);
-  if (pl > limit || el > limit) throw 'too_large';
-  if (!h[13] && pl !== el) throw 'bad_length';
-  fit(el);
-  let p = Buffer.from(bytes.subarray(60, 60 + el));
-  if (h[13] === 3) p = tableUnpack(p, pl);
-  if (h[13] === 1) {
-    let z; try { z = zlib.inflateSync(p, { maxOutputLength: Math.max(pl, 1), info: true }); } catch { throw 'bad_compression'; }
-    if (z.buffer.length !== pl || z.engine.bytesWritten !== el) throw 'bad_compression';   // size, bytes after the zlib stream
+const intact = (bytes, h) => crc32(bytes.subarray(0, h.end - 4)) === bytes.readUInt32BE(h.end - 4);
+function header(b) {
+  let p = 0;
+  const byte = () => { if (p === b.length) throw 'truncated'; return b[p++]; }, hex = k => { let s = ''; while (k--) s += byte().toString(16).padStart(2, '0'); return s; };
+  const num = () => { const g = []; do { if (g.length === 4) throw 'bad_header'; g.push(byte()); } while (g.at(-1) >= 128); if (g.length > 1 && !g.at(-1)) throw 'bad_header'; return g.reduceRight((v, x) => v * 128 + x % 128, 0); };
+  const x = byte(), y = byte(); if (y & 64) throw 'unsupported_version';
+  const h = { flags: x >> 6, type: y % 64, format: x >> 2 & 3, compression: x & 3, anchor: { type: x >> 4 & 3, start: 0, length: 0 }, no: 0, id: null };
+  if (h.type === 63 && (h.type = parseInt(hex(2), 16)) < 63) throw 'bad_header';
+  if (h.anchor.type % 3) { h.anchor.start = num(); h.anchor.length = num(); h.hash = hex(4); }
+  if (y & 128) { h.no = num(); h.id = hex(4); }
+  const length = num(); return { ...h, at: p, end: p + length + 4 };
+}
+function content(bytes, h, limit) {
+  let p = Buffer.from(bytes.subarray(h.at, h.end - 4));
+  if (h.format > 2) throw 'unsupported_format';
+  if (h.compression === 2) throw 'unsupported_compression';
+  if (p.length > limit) throw 'too_large';
+  if (h.compression === 3) p = tableUnpack(p, limit);
+  if (h.compression === 1) {
+    let z; try { z = zlib.inflateSync(p, { maxOutputLength: limit, info: true }); } catch (e) { throw e.code === 'ERR_BUFFER_TOO_LARGE' ? 'too_large' : 'bad_compression'; }
+    if (z.engine.bytesWritten !== p.length) throw 'bad_compression';   // bytes after the zlib stream
     p = z.buffer;
   }
-  if (crc32(p) !== u(52)) throw 'bad_payload_crc';
-  const r = { status: 'ok', metadata_type: h.readUInt16BE(10), payload_format: h[12], compression: h[13], flags: h[7],
-    anchor: { type: h[14], start: u(24), length: u(28) }, sequence_no: u(32), message_id: h.toString('hex', 36, 52), payload_hex: p.toString('hex'), warnings: [] };
-  if (h[12] === 1) r.data = uncbor(p);
-  if (h[12] === 2) try { r.data = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(p)); } catch { throw 'bad_payload'; }
-  return r;
+  const r = { status: 'ok', metadata_type: h.type, payload_format: h.format, compression: h.compression, flags: h.flags, anchor: h.anchor, sequence_no: h.no, message_id: h.id, payload_hex: p.toString('hex'), warnings: [] };
+  if (h.format === 1) r.data = uncbor(p);
+  if (h.format === 2) try { r.data = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(p)); } catch { throw 'bad_payload'; }
+  hashes.set(r, h.hash); return r;
 }
-// Braille block: s starts at the magic; returns [result, UTF-16 length of the block]
+const hashes = new WeakMap();   // anchor_hash of the blocks that were read
+// Braille block: s starts at the four signs ATME; returns [result, UTF-16 length of the block]
 function braille(s, limit, over) {
   const run = /^[\u00B7\u2801-\u28FF\t\n\r \u00A0\u200B\u2060\uFEFF]*/.exec(s)[0], pos = [];
   for (let i = 0; i < run.length; i++) if (isB(run.charCodeAt(i))) pos.push(i);
-  const bytes = Buffer.from(pos.map(i => toByte(run.charCodeAt(i)))), endAt = k => pos[k - 1] + 1;
-  if (over) return [{ status: 'error', error: 'too_many_blocks' }, endAt(pos.length)];
-  const headerOk = bytes.length >= 60 && bytes[4] === 1 && bytes.readUInt16BE(8) === 60 && crc32(bytes.subarray(0, 56)) === bytes.readUInt32BE(56);
-  let len = headerOk ? Math.min(bytes.length, 60 + bytes.readUInt32BE(20)) : bytes.length;
+  const bytes = Buffer.from(pos.slice(4).map(i => toByte(run.charCodeAt(i)))), endAt = k => pos[k + 3] + 1;
+  if (over) return [failed('too_many_blocks'), endAt(bytes.length)];
+  const next = bytes.indexOf('ATME', 0, 'latin1'); let len = next < 0 ? bytes.length : next;
   try {
-    if (bytes.length < 60) throw 'truncated';
-    return [frame(bytes, 0x28, limit, el => { if (bytes.length < 60 + el) throw 'truncated'; }), endAt(len)];
-  } catch (e) {
-    if (typeof e !== 'string') throw e;
-    const next = bytes.indexOf('ATME', 1, 'latin1'); if (next > 0) len = Math.min(len, next);
-    return [{ status: 'error', error: e }, endAt(len)];
-  }
+    const h = header(bytes); if (h.end > bytes.length) throw 'truncated';
+    if (!intact(bytes, h)) throw 'bad_crc';
+    len = h.end; return [content(bytes, h, limit), endAt(len)];
+  } catch (e) { if (typeof e !== 'string') throw e; return [failed(e, bytes), endAt(len)]; }
 }
 function fragment(text, { type, start, length }) {
   if (type === 0) return start || length ? null : text;
@@ -167,20 +169,19 @@ function decode(s, limit, maxBlocks) {
       let j = i + 2, end = j; const ss = [];
       for (; j < c.length && (sym(c[j]) || IGN.has(c[j])); j++) if (sym(c[j])) { ss.push(c[j]); end = j + 1; }
       const closed = c[j] === 0xE001; if (closed) end = j + 1;
-      let r; try { if (blocks.length === maxBlocks) throw 'too_many_blocks'; r = parse(c[i + 1], ss, closed, limit); } catch (e) { if (typeof e !== 'string') throw e; r = { status: 'error', error: e }; }
+      const r = blocks.length === maxBlocks ? failed('too_many_blocks') : parse(c[i + 1], ss, closed, limit);
       r.position = base.length; blocks.push(r); i = end; continue;
     }
     if (SVC.has(c[i])) stray.push(base.length);
     base.push(c[i++]);
   }
-  const text = str(base), good = blocks.filter(b => b.status === 'ok'), cnt = {}, mixed = new Set(good.map(b => b.message_id)).size > 1;
+  const text = str(base), good = blocks.filter(b => b.status === 'ok'), cnt = {}, alone = good.filter(b => b.message_id === null).length, mixed = alone + new Set(good.map(b => b.message_id).filter(Boolean)).size > 1;
   for (const b of good) {
     const w = b.warnings, f = fragment(text, b.anchor);
     if (!R.types.some(t => t.value === b.metadata_type)) w.push('unknown_type');
     if (f === null) w.push('invalid_anchor');
-    else if (b.anchor.type !== 3 && b.data?.anchor_hash !== undefined && b.data.anchor_hash !== sha(f).slice(0, 16)) w.push('anchor_changed');
-    const k = cnt[b.message_id] ?? 0; cnt[b.message_id] = k + 1;
-    if (b.sequence_no !== k) w.push('sequence_gap');
+    else if (hashes.get(b) !== undefined && hashes.get(b) !== sha(f).slice(0, 8)) w.push('anchor_changed');
+    if (b.message_id !== null) { const k = cnt[b.message_id] ?? 0; cnt[b.message_id] = k + 1; if (b.sequence_no !== k) w.push('sequence_gap'); }
     if (mixed) w.push('mixed_message_id');
   }
   return { base_text: text, blocks, stray_service: stray };
@@ -189,14 +190,14 @@ function decode(s, limit, maxBlocks) {
 const res = { decode: 0, encode: 0, packing: 0, matrix: 0, schema_ok: 0, schema_reject: 0, fail: [] };
 const check = (k, id, f) => { try { f(); res[k]++; } catch (e) { res.fail.push(`${k} ${id}: ${String(e.message).slice(0, 200)}`); } };
 for (const v of V.vectors) {
-  check('decode', v.id, () => assert.deepStrictEqual(decode(v.string, V.decoder_limit_bytes, v.options?.max_blocks ?? V.decoder_max_blocks), v.expected));
+  check('decode', v.id, () => assert.deepStrictEqual(decode(v.string, v.options?.limit_bytes ?? V.decoder_limit_bytes, v.options?.max_blocks ?? V.decoder_max_blocks), v.expected));
   if (v.mode === 'encode_decode') check('encode', v.id, () => { const [s, f] = encode(v.input); assert.deepStrictEqual(f, v.frames_hex); assert.strictEqual(s, v.string); });
 }
 for (const p of V.packing) check('packing', p.bytes_hex, () => assert.deepStrictEqual(p.values ? p.values.map(x => 'U+' + (A[p.alphabet][1] + x).toString(16).toUpperCase()) : toSymbols(Buffer.from(p.bytes_hex, 'hex'), p.alphabet).map(x => 'U+' + x.toString(16).toUpperCase().padStart(4, '0')), p.code_points));
 for (const c of V.crc32) assert.strictEqual(crc32(Buffer.from(c.ascii)).toString(16).toUpperCase().padStart(8, '0'), c.crc32);
 for (const m of V.length_matrix.rows) for (const a of ['A8', 'A12', 'A15', 'B8']) check('matrix', m.payload_length + a, () => {
   const p = Buffer.from(Array.from({ length: m.payload_length }, (_, i) => (i * 31 + 7) & 255));
-  const [s] = encodeBlock({ payload_hex: p.toString('hex'), metadata_type: 0xFFFF, payload_format: 0, flags: 0, sequence_no: 0, anchor: { type: 0, start: 0, length: 0 }, message_id: '0f1e2d3c4b5a46789abcdef012345678' }, a);
+  const [s] = encodeBlock({ payload_hex: p.toString('hex'), metadata_type: 0xFFFF, payload_format: 0, flags: 0, sequence_no: 0, anchor: { type: 0, start: 0, length: 0 }, message_id: null }, a);
   assert.strictEqual(sha(Buffer.from(s, 'utf8')), m[a].string_utf8_sha256); assert.strictEqual([...s].length, m[a].code_points);
 });
 const ajv = new Ajv({ strict: false }), val = {};

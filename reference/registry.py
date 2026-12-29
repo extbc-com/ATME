@@ -21,9 +21,7 @@ DEFS = {
         "span": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}}},
     "Node": {"anyOf": [{"$ref": "#/$defs/Ref"}, {"$ref": "#/$defs/Span"}]},
 }
-COMMON = {"v": {"type": "integer", "minimum": 1}, "lang": T,
-          "anchor_hash": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
-          "ext": {"type": "object"}}
+COMMON = {"v": {"type": "integer", "minimum": 1}, "lang": T, "ext": {"type": "object"}}
 
 def schema(name, props, required=(), any_of=None):
     s = {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": f"org.atme.{name}/1", "type": "object",

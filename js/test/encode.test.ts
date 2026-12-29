@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
-import { ANCHOR, AtmeError, anchorText, codePointIndex, decode, encode, type BlockInput, type DecodedBlock } from '../src/index.ts';
-import { MAGIC, random } from './util.ts';
+import { ANCHOR, AtmeError, anchorText, codePointIndex, decode, encode, type DecodedBlock } from '../src/index.ts';
+import { MAGIC, a12, random } from './util.ts';
 
 const context = { metadataType: 1, data: { topic: 'ok' } };
 const good = (s: string) => decode(s).blocks.map(b => { assert.ok(b.status === 'ok', 'error' in b ? b.error : ''); return b as DecodedBlock; });
@@ -17,10 +17,17 @@ test('by default the block goes to the end and applies to the whole text', () =>
   assert.deepEqual([b.position, b.anchor, b.flags, b.sequenceNo, b.warnings], [6, { type: 0, start: 0, length: 0 }, 0, 0, []]);
 });
 
-test('without message_id every call makes a new UUIDv4', () => {
-  const ids = [1, 2].map(() => good(encode('', [context]))[0].messageId);
-  for (const id of ids) assert.match(id, /^[0-9a-f]{12}4[0-9a-f]{3}[89ab][0-9a-f]{15}$/);
-  assert.notEqual(ids[0], ids[1]);
+test('a single block has no message_id, so the same input gives the same string', () => {
+  assert.equal(good(encode('', [context]))[0].messageId, null);
+  assert.equal(encode('abc', [context]), encode('abc', [context]));
+  assert.equal(encode('', [context]), encode('', [context], { messageId: '01020304' }));
+});
+
+test('several blocks get a new random message_id or the given one', () => {
+  const id = (o = {}) => good(encode('', [context, context], o))[0].messageId!;
+  assert.match(id(), /^[0-9a-f]{8}$/);
+  assert.notEqual(id(), id());
+  assert.equal(id({ messageId: 'A1B2C3D4' }), 'a1b2c3d4');
 });
 
 test('several blocks: numbered by their place in the string, one message_id', () => {
@@ -32,14 +39,12 @@ test('several blocks: numbered by their place in the string, one message_id', ()
 });
 
 test('anchor_hash is written for a range and for paragraphs, and only for them', () => {
-  const text = '👍 Grüße!\r\n\r\n東京';
-  const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 16);
-  const written = (anchor: BlockInput['anchor'], o = {}) => (good(encode(text, [{ ...context, anchor }], o))[0].data as any).anchor_hash;
-  assert.equal(written({ type: ANCHOR.range, start: 2, length: 6 }), hash('Grüße!'));
-  assert.equal(written({ type: ANCHOR.paragraphs, start: 0, length: 2 }), hash('👍 Grüße!\n東京'));
-  assert.equal(written({ type: ANCHOR.range, start: 2, length: 6 }, { anchorHash: false }), undefined);
-  assert.equal(written({ type: ANCHOR.text, start: 0, length: 0 }), undefined);
-  assert.equal(written({ type: ANCHOR.external, start: 0, length: 0 }), undefined);
+  const text = '👍 Grüße!\r\n\r\n東京', payload = Buffer.from('a165746f706963626f6b', 'hex');
+  const hash = (s: string) => createHash('sha256').update(s).digest('hex').slice(0, 8);
+  const cases: [number, number, number, string?][] = [[ANCHOR.range, 2, 6, hash('Grüße!')], [ANCHOR.paragraphs, 0, 2, hash('👍 Grüße!\n東京')], [ANCHOR.text, 0, 0], [ANCHOR.external, 0, 0]];
+  for (const [type, start, length, expected] of cases) {
+    assert.equal(encode(text, [{ ...context, anchor: { type, start, length } }]), text + a12(payload, { anchor: [type, start, length], hash: expected }));
+  }
 });
 
 test('the data object of the caller is not changed', () => {
@@ -49,8 +54,7 @@ test('the data object of the caller is not changed', () => {
 });
 
 test('key order in data does not change the string', () => {
-  const o = { messageId: '0'.repeat(32) };
-  assert.equal(encode('', [{ metadataType: 1, data: { topic: 'a', role: 'b' } }], o), encode('', [{ metadataType: 1, data: { role: 'b', topic: 'a' } }], o));
+  assert.equal(encode('', [{ metadataType: 1, data: { topic: 'a', role: 'b' } }]), encode('', [{ metadataType: 1, data: { role: 'b', topic: 'a' } }]));
 });
 
 test('data that does not match the schema of its type is rejected', () => {
@@ -84,7 +88,9 @@ test('wrong arguments are rejected', () => {
   throwsCode('invalid_text', () => encode('a\uD83Db', [context]));
   throwsCode('invalid_argument', () => encode('ab', [{ ...context, position: 3 }]), 'position after the end');
   throwsCode('invalid_argument', () => encode('', [{ ...context, flags: 4 }]), 'reserved flag');
-  throwsCode('invalid_argument', () => encode('', [context], { messageId: 'abc' }), 'message id');
+  for (const messageId of ['abc', '0f1e2d3c-4b5a-4678-9abc-def012345678', '0f1e2d3g']) {
+    throwsCode('invalid_argument', () => encode('', [context, context], { messageId }), messageId);
+  }
   throwsCode('invalid_argument', () => encode('', [{ metadataType: 1 }]), 'no data and no payload');
   throwsCode('invalid_argument', () => encode('', [{ ...context, payload: new Uint8Array() }]), 'both data and payload');
 });
@@ -98,6 +104,13 @@ test('metadata_type ranges (8.2, 8.4, 8.5)', () => {
   throwsCode('invalid_argument', () => encode('', [{ metadataType: 0x8000, data: { a: 1 } }]), 'private type without schema');
   assert.equal(good(encode('', [{ metadataType: 0x8000, data }])).length, 1);
   assert.equal(good(encode('', [{ metadataType: 0x8000, payload: new Uint8Array(1) }])).length, 1);
+});
+
+test('types up to 62 take one byte, the others three', () => {
+  const size = (metadataType: number) => encode('', [{ metadataType, payload: new Uint8Array(3) }]).length;
+  assert.equal(encode('', [{ metadataType: 0xFF00, payload: new Uint8Array() }]), a12(new Uint8Array(), { type: 0xFF00, format: 0 }));
+  assert.equal(size(0x0100), 3 + Math.ceil((2 + 2 + 1 + 3 + 4) * 8 / 12));
+  assert.equal(encode('', [context]).length, 3 + Math.ceil((2 + 1 + 10 + 4) * 8 / 12));
 });
 
 test('payload over 16 MiB is rejected', () => {

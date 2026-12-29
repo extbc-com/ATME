@@ -47,10 +47,15 @@ test('any bytes are restored', () => {
     const text = Array.from({ length: r.int(20) }, () => r.next() < .2 ? String.fromCharCode(r.int(256)) : r.pick(fragments)).join('');
     const bytes = Uint8Array.from(text, c => c.charCodeAt(0)), packed = compress(bytes);
     assert.deepEqual(decompress(packed, bytes.length), bytes);
+    if (bytes.length) assert.throws(() => decompress(packed, bytes.length - 1), { code: 'too_large' });
   }
 });
 
-test('a short list cannot announce a huge payload', () => {
-  const s = a12(new Uint8Array(1 << 20), { type: 0xFFFF, format: 0, compression: 3, encoded: Uint8Array.of(0x10, 0x01, 0x00) });
-  assert.deepEqual(decode(s).blocks.map(b => b.status === 'error' && b.error), ['bad_compression']);
+test('the limit applies to the decompressed data', () => {
+  const longest = fragments.reduce((a, b) => b.length > a.length ? b : a), number = 256 + fragments.indexOf(longest);
+  const pair = [number >> 4, (number & 15) << 4 | number >> 8, number & 255], encoded = Uint8Array.from({ length: 90_000 }, (_, i) => pair[i % 3]);
+  const s = a12(new Uint8Array(), { type: 0xFFFF, format: 0, compression: 3, encoded });
+  assert.ok(encoded.length < 1 << 20 && encoded.length / 1.5 * longest.length > 1 << 20);
+  assert.deepEqual(decode(s).blocks.map(b => b.status === 'error' && b.error), ['too_large']);
+  assert.deepEqual(decode(s, { maxPayloadLength: 2 << 20 }).blocks.map(b => b.status), ['ok']);
 });

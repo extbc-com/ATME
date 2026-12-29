@@ -12,7 +12,6 @@ here = Path(__file__).resolve().parent
 count, seed = (int(a) for a in (sys.argv[1:] + ["6000", "1229"][len(sys.argv) - 1:]))
 r = random.Random(seed)
 V = json.loads((here.parent / "docs" / "atme1-test-vectors.json").read_text(encoding="utf-8"))
-MID = bytes.fromhex("0f1e2d3c4b5a46789abcdef012345678")
 POOL = [0xE000, 0xE001, 0xE002, 0xE010, 0xE011, 0xE012, 0xE013, 0xE05A, 0xE141, 0xE200, 0xF1FF, 0xF200, 0xF0000, 0xF7FFF, 0xF8000,
         0x20, 0x0A, 0x200B, 0x41, 0x42F, 0x1F44D, 0x2841, 0x2854, 0x2800, 0x28FF, 0xB7, 0xB7]
 strings = [v["string"] for v in V["vectors"] if len(v["string"]) < 700]
@@ -22,7 +21,7 @@ text_only = [{"topic": "Café", "labels": ["a", "b"], "on": True, "none": None}]
 
 
 def damaged_string():
-    """Symbols changed, added or lost. Mostly stopped by the CRC."""
+    """Symbols changed, added or lost. Mostly stopped by the checksum."""
     c = [ord(x) for x in r.choice(strings)]
     if r.random() < .2: c += [ord(x) for x in r.choice(strings)]
     for _ in range(r.randint(1, 3)):
@@ -46,13 +45,23 @@ def damage(b):
 
 
 def damaged_payload():
-    """A payload that is wrong but has a correct CRC: tests CBOR, JSON, zlib and the fragment table themselves."""
+    """A payload that is wrong but has a correct checksum: tests CBOR, JSON, zlib and the fragment table themselves."""
     k = r.random(); n = r.choice((8, 12, 15, B8))
-    if k < .5: return "T" + block(damage(cbor_enc(r.choice(data))), 1, mid=MID, n=n, fmt=CBOR)[0]
-    if k < .75: return "T" + block(damage(json_enc(r.choice(text_only))), 1, mid=MID, n=n, fmt=JSON)[0]
+    if k < .5: return "T" + block(damage(cbor_enc(r.choice(data))), 1, n=n, fmt=CBOR)[0]
+    if k < .75: return "T" + block(damage(json_enc(r.choice(text_only))), 1, n=n, fmt=JSON)[0]
     p = cbor_enc(r.choice(data))
-    if k < .875: return "T" + block(p, 1, mid=MID, n=n, fmt=CBOR, comp=ZLIB, encoded=damage(zlib.compress(p)))[0]
-    return "T" + block(p, 1, mid=MID, n=n, fmt=CBOR, comp=TABLE, encoded=damage(table_enc(p)))[0]
+    if k < .875: return "T" + block(p, 1, n=n, fmt=CBOR, comp=ZLIB, encoded=damage(zlib.compress(p)))[0]
+    return "T" + block(p, 1, n=n, fmt=CBOR, comp=TABLE, encoded=damage(table_enc(p)))[0]
+
+
+def damaged_header():
+    """A wrong or unusual header with a correct checksum: tests the reading of the fields themselves."""
+    h = header(r.choice((1, 9, 62, 63, 0x8001)), r.choice((2, 127, 128)), fmt=RAW, comp=r.choice((0, 0, 0, 2, 3)), flags=r.randrange(4),
+               anchor=(r.randrange(4), r.choice((0, 3, 127, 128, 20000)), r.choice((0, 1, 200))), check=r.randbytes(4), seq=r.choice((0, 1, 130)), mid=r.choice((None, r.randbytes(4))))
+    size = h[-1] if h[-1] < 128 and h[-2:] != b"\x80\x01" else 128
+    if r.random() < .8: h = damage(h)
+    if r.random() < .2: h = h[:r.randint(0, len(h))]
+    return "Text " + symbols(seal(h + r.randbytes(size)), r.choice((8, 12, 15, B8))) + "end"
 
 
 def table_block(i):
@@ -60,16 +69,16 @@ def table_block(i):
     p = b""
     while len(table_enc(p)) >= len(p):   # an encoder compresses only if the result is shorter
         p = b"".join(r.choice(fragments()[0]) if r.random() < .9 else r.randbytes(2) for _ in range(r.randint(3, 40)))
-    s, f = block(p, 0xFFFF, mid=MID, comp=TABLE)
+    s, f = block(p, 0xFFFF, comp=TABLE)
     b = dict(position=0, metadata_type=0xFFFF, payload_format=RAW, compression=TABLE, flags=0, anchor=dict(type=0, start=0, length=0),
-             sequence_no=0, message_id=MID.hex(), payload_hex=p.hex())
+             sequence_no=0, message_id=None, payload_hex=p.hex())
     return dict(id=f"F{i}", title="", mode="encode_decode", input=dict(alphabet="A12", base_text="", blocks=[b]), frames_hex=[f.hex()], string=s, expected=decode(s))
 
 
 out = []
 for i in range(count):
     if i % 10 == 9: out.append(table_block(i)); continue
-    s = damaged_payload() if i % 3 == 2 else damaged_string()
+    s = damaged_payload() if i % 3 == 2 else damaged_header() if i % 6 == 1 else damaged_string()
     out.append(dict(id=f"F{i}", title="", mode="decode_only", string=s, expected=decode(s)))
 V["vectors"] = out
 (here / "out").mkdir(exist_ok=True)

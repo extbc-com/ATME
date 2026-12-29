@@ -38,10 +38,6 @@ export const metadataTypes: readonly MetadataType[] = [
      "type": "string",
      "minLength": 1
     },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
-    },
     "ext": {
      "type": "object"
     }
@@ -157,10 +153,6 @@ export const metadataTypes: readonly MetadataType[] = [
     "lang": {
      "type": "string",
      "minLength": 1
-    },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
     },
     "ext": {
      "type": "object"
@@ -304,10 +296,6 @@ export const metadataTypes: readonly MetadataType[] = [
      "type": "string",
      "minLength": 1
     },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
-    },
     "ext": {
      "type": "object"
     }
@@ -435,10 +423,6 @@ export const metadataTypes: readonly MetadataType[] = [
     "lang": {
      "type": "string",
      "minLength": 1
-    },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
     },
     "ext": {
      "type": "object"
@@ -581,10 +565,6 @@ export const metadataTypes: readonly MetadataType[] = [
      "type": "string",
      "minLength": 1
     },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
-    },
     "ext": {
      "type": "object"
     }
@@ -706,10 +686,6 @@ export const metadataTypes: readonly MetadataType[] = [
      "type": "string",
      "minLength": 1
     },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
-    },
     "ext": {
      "type": "object"
     }
@@ -823,10 +799,6 @@ export const metadataTypes: readonly MetadataType[] = [
     "lang": {
      "type": "string",
      "minLength": 1
-    },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
     },
     "ext": {
      "type": "object"
@@ -966,10 +938,6 @@ export const metadataTypes: readonly MetadataType[] = [
     "lang": {
      "type": "string",
      "minLength": 1
-    },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
     },
     "ext": {
      "type": "object"
@@ -1123,10 +1091,6 @@ export const metadataTypes: readonly MetadataType[] = [
      "type": "string",
      "minLength": 1
     },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
-    },
     "ext": {
      "type": "object"
     }
@@ -1248,10 +1212,6 @@ export const metadataTypes: readonly MetadataType[] = [
     "lang": {
      "type": "string",
      "minLength": 1
-    },
-    "anchor_hash": {
-     "type": "string",
-     "pattern": "^[0-9a-f]{16}$"
     },
     "ext": {
      "type": "object"

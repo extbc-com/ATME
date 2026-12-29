@@ -2,11 +2,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { decode } from '../src/index.ts';
-import { a12, b8, random, vectorsFile } from './util.ts';
+import { compress } from '../src/fragments.ts';
+import { a12, a12Symbols, b8, b8Symbols, header, random, seal, vectorsFile } from './util.ts';
 
-const ERRORS = new Set(['too_many_blocks', 'unsupported_alphabet', 'truncated', 'bad_symbol', 'bad_magic', 'unsupported_version', 'bad_header',
-  'bad_header_crc', 'alphabet_mismatch', 'reserved_nonzero', 'unsupported_format', 'unsupported_compression', 'too_large', 'bad_length',
-  'bad_padding', 'bad_compression', 'bad_payload_crc', 'bad_payload']);
+const ERRORS = new Set(['too_many_blocks', 'unsupported_alphabet', 'truncated', 'bad_symbol', 'unsupported_version', 'bad_header', 'bad_length',
+  'bad_padding', 'bad_crc', 'unsupported_format', 'unsupported_compression', 'too_large', 'bad_compression', 'bad_payload']);
 const POOL = [0xE000, 0xE001, 0xE002, 0xE010, 0xE011, 0xE012, 0xE013, 0xE05A, 0xE141, 0xE200, 0xF1FF, 0xF200, 0xF0000, 0xFFFFD, 0x10FFFD,
   0xD83D, 0xDC4D, 0x20, 0x0A, 0x200B, 0x41, 0x42F, 0x1F44D, 0x2841, 0x2854, 0x284D, 0x2845, 0x2800, 0x28FF, 0xB7];
 
@@ -59,15 +59,25 @@ test('30 000 damaged payloads with a correct CRC', () => {
 
 test('20 000 damaged lists of the fragment table with a correct CRC', () => {
   const r = random(7), seen = new Map<string, number>();
-  const blocks: { payload: Buffer; encoded: Buffer }[] = vectorsFile.vectors.filter((v: any) => v.frames_hex).flatMap((v: any) => v.frames_hex.map((h: string, i: number) =>
-    ({ payload: Buffer.from(v.expected.blocks[i].payload_hex, 'hex'), encoded: Buffer.from(h, 'hex').subarray(60), compression: v.expected.blocks[i].compression })))
-    .filter((x: any) => x.compression === 3);
+  const lists = payloads.map(compress);
   for (let i = 0; i < 20_000; i++) {
-    const { payload, encoded } = r.pick(blocks), e = [...encoded], at = r.int(e.length);
+    const e = [...r.pick(lists)], at = r.int(e.length);
     if (r.next() < .6) e[at] = r.int(256); else e.splice(at, r.int(3), r.int(256));
-    check((r.next() < .5 ? a12 : b8)(payload, { compression: 3, encoded: Uint8Array.from(e) }), seen);
+    check((r.next() < .5 ? a12 : b8)(new Uint8Array(), { compression: 3, encoded: Uint8Array.from(e) }), seen);
   }
-  assert.ok(seen.get('bad_compression')! > 1000 && seen.get('bad_payload_crc')! > 1000, JSON.stringify([...seen]));
+  assert.ok(seen.get('bad_compression')! > 1000 && seen.get('bad_payload')! > 1000, JSON.stringify([...seen]));
+});
+
+test('20 000 damaged headers with a correct CRC', () => {
+  const r = random(11), seen = new Map<string, number>();
+  for (let i = 0; i < 20_000; i++) {
+    const h = [...header(r.pick([2, 127, 128]), { type: r.pick([1, 62, 63, 0x8001]), format: 0, flags: r.int(4), anchor: [r.int(4), r.pick([0, 127, 20000]), r.int(300)],
+      ...(r.next() < .5 ? { sequenceNo: r.pick([0, 1, 130]) } : {}) })];
+    const at = r.int(h.length);
+    if (r.next() < .6) h[at] = r.int(256); else h.splice(at, r.int(3), r.int(256));
+    check((r.next() < .5 ? a12Symbols : b8Symbols)(seal(Buffer.concat([Buffer.from(h), Buffer.alloc(r.pick([2, 127, 128]))]))), seen);
+  }
+  assert.ok(seen.get('bad_header')! > 100 && seen.get('unsupported_version')! > 100, JSON.stringify([...seen]));
 });
 
 test('20 000 random strings', () => {

@@ -22,9 +22,8 @@ export interface Anchor {
 
 /** Block errors in the order of the checks (7.3). The names are fixed by the specification. */
 export type BlockErrorCode =
-  | 'too_many_blocks' | 'unsupported_alphabet' | 'truncated' | 'bad_symbol' | 'bad_magic' | 'unsupported_version' | 'bad_header'
-  | 'bad_header_crc' | 'alphabet_mismatch' | 'reserved_nonzero' | 'unsupported_format' | 'unsupported_compression' | 'too_large'
-  | 'bad_length' | 'bad_padding' | 'bad_compression' | 'bad_payload_crc' | 'bad_payload';
+  | 'too_many_blocks' | 'unsupported_alphabet' | 'truncated' | 'bad_symbol' | 'unsupported_version' | 'bad_header' | 'bad_length' | 'bad_padding'
+  | 'bad_crc' | 'unsupported_format' | 'unsupported_compression' | 'too_large' | 'bad_compression' | 'bad_payload';
 
 /** Warnings of the decoder (7.4). schema_violation is a separate check: validateMetadata(). */
 export type WarningCode = 'unknown_type' | 'invalid_anchor' | 'anchor_changed' | 'sequence_gap' | 'mixed_message_id';
@@ -56,9 +55,10 @@ export interface DecodedBlock extends BlockPlace {
   compression: number;
   flags: number;
   anchor: Anchor;
+  /** Number of the block in its message, from 0. */
   sequenceNo: number;
-  /** 32 lower-case hex digits. */
-  messageId: string;
+  /** 8 lower-case hex digits; null if the block is the only one in its message. */
+  messageId: string | null;
   /** The data after decompression. */
   payload: Uint8Array;
   /** Present for CBOR. Untrusted input: the CRC does not protect from forgery. */
@@ -69,7 +69,7 @@ export interface DecodedBlock extends BlockPlace {
 export interface FailedBlock extends BlockPlace {
   status: 'error';
   error: BlockErrorCode;
-  /** Present if the header itself was read correctly. */
+  /** Present if the first two bytes could be read. Not protected by the checksum if the block is damaged (4.2). */
   flags?: number;
 }
 
@@ -83,7 +83,7 @@ export interface DecodeResult {
 }
 
 export interface DecodeOptions {
-  /** Limit for both payload lengths, bytes. Default 1 MiB; never more than 16 MiB. */
+  /** Limit for the payload, before and after decompression, bytes. Default 1 MiB; never more than 16 MiB. */
   maxPayloadLength?: number;
   /** Default 64. */
   maxBlocks?: number;
@@ -106,10 +106,8 @@ export interface BlockInput {
 }
 
 export interface EncodeOptions {
-  /** UUID with or without hyphens. Default: a new random UUIDv4. */
+  /** 8 hex digits, written only if there are several blocks. Default: random. */
   messageId?: string;
-  /** Write anchor_hash for ranges and paragraphs. Default true. */
-  anchorHash?: boolean;
   /**
    * Compress with the table of English fragments every block that gets shorter. Default false:
    * a decoder without this optional feature cannot read such blocks.

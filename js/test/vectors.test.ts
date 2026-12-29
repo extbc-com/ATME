@@ -19,7 +19,7 @@ const UNSUPPORTED: Record<string, string> = {
 /** Result with the field names used in the vectors. */
 function toSpec(r: DecodeResult) {
   const block = (b: Block) => b.status === 'error'
-    ? { status: b.status, error: b.error, position: b.position }
+    ? { status: b.status, error: b.error, position: b.position, ...('flags' in b ? { flags: b.flags } : {}) }
     : {
       status: b.status, metadata_type: b.metadataType, payload_format: b.payloadFormat, compression: b.compression, flags: b.flags,
       anchor: b.anchor, sequence_no: b.sequenceNo, message_id: b.messageId, payload_hex: hex(b.payload), warnings: b.warnings,
@@ -35,11 +35,11 @@ function fromSpec(b: any): BlockInput {
   };
 }
 
-test('98 vectors are present', () => assert.equal(vectorsFile.vectors.length, 98));
+test('100 vectors are present', () => assert.equal(vectorsFile.vectors.length, 100));
 
 for (const v of vectorsFile.vectors) {
   test(`decode ${v.id}: ${v.title}`, () => {
-    const got = decode(v.string, { maxPayloadLength: vectorsFile.decoder_limit_bytes, maxBlocks: v.options?.max_blocks ?? vectorsFile.decoder_max_blocks });
+    const got = decode(v.string, { maxPayloadLength: v.options?.limit_bytes ?? vectorsFile.decoder_limit_bytes, maxBlocks: v.options?.max_blocks ?? vectorsFile.decoder_max_blocks });
     const code = UNSUPPORTED[v.id];
     if (code) {
       assert.deepEqual(got.blocks.map(b => b.status === 'error' ? b.error : b.status), [code]);
@@ -50,7 +50,7 @@ for (const v of vectorsFile.vectors) {
   if (v.mode === 'encode_decode' && v.input.alphabet === 'A12' && !UNSUPPORTED[v.id]) {
     test(`encode ${v.id}`, () => {
       const got = encode(v.input.base_text, v.input.blocks.map(fromSpec), {
-        messageId: v.input.blocks[0].message_id, anchorHash: false, compress: v.input.blocks.some((b: any) => b.compression === 3),
+        messageId: v.input.blocks[0].message_id ?? undefined, compress: v.input.blocks.some((b: any) => b.compression === 3),
       });
       assert.equal(got, v.string);
     });
@@ -69,7 +69,7 @@ test('A12 packing', () => {
 for (const row of vectorsFile.length_matrix.rows) {
   test(`length matrix: ${row.payload_length} bytes`, () => {
     const payload = Uint8Array.from({ length: row.payload_length }, (_, i) => (i * 31 + 7) & 255);
-    const string = encode('', [{ metadataType: 0xFFFF, payload }], { messageId: '0f1e2d3c-4b5a-4678-9abc-def012345678' });
+    const string = encode('', [{ metadataType: 0xFFFF, payload }]);
     assert.equal(sha256(string), row.A12.string_utf8_sha256);
     assert.equal([...string].length, row.A12.code_points);
 

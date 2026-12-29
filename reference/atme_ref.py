@@ -1,21 +1,23 @@
 """ATME-1.0 reference codec (used to generate the test vectors)."""
-import hashlib, json, struct, zlib
+import hashlib, json, zlib
 from functools import cache
 from pathlib import Path
 
 START, END, ESC = 0xE000, 0xE001, 0xE002
 SERVICE = {0xE000, 0xE001, 0xE002, 0xE010, 0xE011, 0xE012}
-ALPH = {0xE010: (0x08, 8, 0xE100), 0xE011: (0x0C, 12, 0xE200), 0xE012: (0x0F, 15, 0xF0000)}
+ALPH = {0xE010: (8, 0xE100), 0xE011: (12, 0xE200), 0xE012: (15, 0xF0000)}
 SEL = {8: 0xE010, 12: 0xE011, 15: 0xE012}
 IGN = {0x09, 0x0A, 0x0D, 0x20, 0xA0, 0x200B, 0x2060, 0xFEFF}
-B8 = 28                       # Braille mode: byte 0 = U+00B7, bytes 1..255 = U+2800 + byte; alphabet_id 0x28, no START/SELECTOR/END
+B8 = 28                       # Braille mode: byte 0 = U+00B7, bytes 1..255 = U+2800 + byte; no SELECTOR and END
 DOT = 0xB7                    # U+2800 (blank) is not used: messengers turn it into a space
-BRL = "".join(chr(0x2800 + x) for x in b"ATME")
+BRL = "".join(chr(0x2800 + x) for x in b"ATME")      # start of a Braille block, not a part of the frame
 RAW, CBOR, JSON = 0, 1, 2
 ZLIB, TABLE = 1, 3              # compression; 2 is not assigned
 MAX_INT = 2**53 - 1
 MAX_PAYLOAD = 1 << 20          # default decoder limit; format maximum is 16 MiB
 MAX_BLOCKS = 64               # default limit of blocks per string
+MAX_NUMBER = (1 << 28) - 1    # numbers in the header take 1 to 4 bytes
+LONG_TYPE = 63                # types from 63 up are written in two more bytes
 KNOWN = set(range(1, 11))
 crc = zlib.crc32
 
@@ -137,15 +139,12 @@ def table_enc(b):
     return table_pack(table_list(b))
 
 
-def table_dec(e, plen):
-    entries = fragments()[0]; out = bytearray(); n = 0
-    while len(out) < plen:
-        at = n * 3 // 2
-        if at + 2 > len(e): raise AtmeError("bad_compression")
-        pair = e[at] << 8 | e[at + 1]
-        out += entries[pair & 0xFFF if n % 2 else pair >> 4]; n += 1
-    if len(out) > plen or len(e) != (n * 3 + 1) // 2 or n % 2 and e[-1] & 15: raise AtmeError("bad_compression")
-    return bytes(out)
+def table_dec(e, limit):
+    entries = fragments()[0]; n = len(e) * 2 // 3
+    numbers = [(e[k * 3 // 2] << 8 | e[k * 3 // 2 + 1]) >> (0 if k % 2 else 4) & 0xFFF for k in range(n)]
+    if sum(len(entries[i]) for i in numbers) > limit: raise AtmeError("too_large")
+    if len(e) != (n * 3 + 1) // 2 or n % 2 and e[-1] & 15: raise AtmeError("bad_compression")
+    return b"".join(entries[i] for i in numbers)
 
 
 # ---------- symbols ----------
@@ -171,22 +170,37 @@ def unpack(vals, n, nbytes):
 
 
 # ---------- frame ----------
-def header(*, alphabet, mtype, fmt, comp, atype, plen, elen, astart, alen, seq, mid, pcrc,
-           flags=0, reserved=0, magic=b"ATME", major=1, minor=0, hlen=60, hcrc=None):
-    h = struct.pack(">4s4B2H4B5I", magic, major, minor, alphabet, flags, hlen, mtype, fmt, comp, atype,
-                    reserved, plen, elen, astart, alen, seq) + mid + struct.pack(">I", pcrc)
-    return h + struct.pack(">I", crc(h) if hcrc is None else hcrc)
+def number(v):
+    """7 bits per byte, low bits first; bit 7 means that another byte follows."""
+    assert 0 <= v <= MAX_NUMBER
+    out = bytearray()
+    while v > 127: out.append(v & 127 | 128); v >>= 7
+    return bytes(out + bytes([v]))
 
 
-def block(payload, mtype, *, mid, n=12, fmt=RAW, comp=0, anchor=(0, 0, 0), seq=0, flags=0, encoded=None, **over):
-    if encoded is not None: enc = encoded
-    else: enc = table_enc(payload) if comp == TABLE else zlib.compress(payload, 9) if comp else payload
-    kw = dict(alphabet={8: 8, 12: 12, 15: 15, B8: 0x28}[n], mtype=mtype, fmt=fmt, comp=comp, atype=anchor[0], plen=len(payload),
-              elen=len(enc), astart=anchor[1], alen=anchor[2], seq=seq, mid=mid, pcrc=crc(payload), flags=flags)
-    kw.update(over)
-    frame = header(**kw) + enc
-    if n == B8: return pack(frame, n), frame
-    return chr(START) + chr(SEL[n]) + pack(frame, n) + chr(END), frame
+def header(mtype, length, *, fmt=RAW, comp=0, flags=0, anchor=(0, 0, 0), check=bytes(4), seq=0, mid=None):
+    """mid: 4 bytes if the message has several blocks, None for a single block."""
+    h = bytes([flags << 6 | anchor[0] << 4 | fmt << 2 | comp, (mid is not None) << 7 | min(mtype, LONG_TYPE)])
+    if mtype >= LONG_TYPE: h += mtype.to_bytes(2, "big")
+    if anchor[0] in (1, 2): h += number(anchor[1]) + number(anchor[2]) + check
+    if mid is not None: h += number(seq) + mid
+    return h + number(length)
+
+
+def seal(body):
+    return body + crc(body).to_bytes(4, "big")
+
+
+def symbols(frame, n):
+    return BRL + pack(frame, n) if n == B8 else chr(START) + chr(SEL[n]) + pack(frame, n) + chr(END)
+
+
+def block(payload, mtype, *, n=12, comp=0, encoded=None, text=None, anchor=(0, 0, 0), **fields):
+    """text: the base text, needed for the check of a fragment or paragraphs. Returns the string and the frame."""
+    if encoded is None: encoded = table_enc(payload) if comp == TABLE else zlib.compress(payload, 9) if comp else payload
+    if text is not None and anchor[0] in (1, 2): fields["check"] = anchor_hash(fragment(text, anchor))
+    frame = seal(header(mtype, len(encoded), comp=comp, anchor=anchor, **fields) + encoded)
+    return symbols(frame, n), frame
 
 
 def escape(t):
@@ -220,7 +234,7 @@ def fragment(text, a):
 
 
 def anchor_hash(frag):
-    return hashlib.sha256(frag.encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha256(frag.encode("utf-8")).digest()[:4]
 
 
 # ---------- decoder ----------
@@ -228,77 +242,95 @@ def is_sym(c):
     return 0xE100 <= c <= 0xF8FF or 0xF0000 <= c <= 0xFFFFD or 0x100000 <= c <= 0x10FFFD
 
 
+def flags_of(first):
+    """Flags of a block that was not read: from its first two bytes, before the checksum is checked."""
+    return {} if len(first) < 2 or first[1] & 0x40 else dict(flags=first[0] >> 6)
+
+
 def parse_block(sel, syms, closed, limit=MAX_PAYLOAD):
-    if sel not in ALPH: raise AtmeError("unsupported_alphabet")
-    if not closed: raise AtmeError("truncated")
-    aid, n, base = ALPH[sel]
-    vals = [c - base for c in syms]
-    if any(not 0 <= v < 1 << n for v in vals): raise AtmeError("bad_symbol")
-    hs = 480 // n
-    if len(vals) < hs: raise AtmeError("truncated")
-    f = read_header(unpack(vals[:hs], n, 60)[0])
-    check_header(f, aid, limit)
-    need = hs + (f["elen"] * 8 + n - 1) // n
-    if len(vals) < need: raise AtmeError("truncated")
-    if len(vals) > need: raise AtmeError("bad_length")
-    enc, pad = unpack(vals[hs:], n, f["elen"])
-    if pad: raise AtmeError("bad_padding")
-    return read_payload(f, enc)
+    if sel not in ALPH: return dict(status="error", error="unsupported_alphabet")
+    n, base = ALPH[sel]
+    vals = [c - base for c in syms]; two = -(-16 // n)
+    known = flags_of(unpack(vals[:two], n, 2)[0]) if len(vals) >= two and all(0 <= v < 1 << n for v in vals[:two]) else {}
+    try:
+        if not closed: raise AtmeError("truncated")
+        if any(not 0 <= v < 1 << n for v in vals): raise AtmeError("bad_symbol")
+        f = read_header(unpack(vals, n, len(vals) * n // 8)[0])
+        need = -(-f["size"] * 8 // n)
+        if len(vals) < need: raise AtmeError("truncated")
+        if len(vals) > need: raise AtmeError("bad_length")
+        frame, pad = unpack(vals, n, f["size"])
+        if pad: raise AtmeError("bad_padding")
+        if seal(frame[:-4]) != frame: raise AtmeError("bad_crc")
+        return read_payload(f, frame, limit)
+    except AtmeError as e: return dict(status="error", error=str(e), **known)
 
 
 def parse_braille(run, limit):
-    """run: bytes of the whole Braille run. Returns (result, signs that belong to the block)."""
-    used = len(run)
+    """run: bytes of the whole Braille run after its start. Returns (result, bytes that belong to the block)."""
+    used = len(run); whole = False
     try:
-        if len(run) < 60: raise AtmeError("truncated")
-        f = read_header(run[:60])
-        used = min(used, 60 + f["elen"])
-        check_header(f, 0x28, limit)
-        if len(run) < 60 + f["elen"]: raise AtmeError("truncated")
-        return read_payload(f, run[60:used]), used
+        f = read_header(run)
+        if len(run) < f["size"]: raise AtmeError("truncated")
+        frame = run[:f["size"]]
+        if seal(frame[:-4]) != frame: raise AtmeError("bad_crc")
+        whole = True
+        return read_payload(f, frame, limit), len(frame)
     except AtmeError as e:
-        nxt = run.find(b"ATME", 1)
-        return dict(status="error", error=str(e)), used if nxt < 0 else min(used, nxt)
+        nxt = run.find(b"ATME")
+        return dict(status="error", error=str(e), **flags_of(run)), len(frame) if whole else used if nxt < 0 else nxt
 
 
-def read_header(h):
-    (magic, major, minor, alphabet, flags, hlen, mtype, fmt, comp, atype, reserved, plen, elen, astart, alen,
-     seq) = struct.unpack(">4s4B2H4B5I", h[:36])
-    pcrc, hcrc = struct.unpack(">2I", h[52:])
-    if magic != b"ATME": raise AtmeError("bad_magic")
-    if major != 1: raise AtmeError("unsupported_version")
-    if hlen != 60: raise AtmeError("bad_header")
-    if crc(h[:56]) != hcrc: raise AtmeError("bad_header_crc")
-    return dict(alphabet=alphabet, flags=flags, mtype=mtype, fmt=fmt, comp=comp, atype=atype, reserved=reserved, plen=plen,
-                elen=elen, astart=astart, alen=alen, seq=seq, mid=h[36:52], pcrc=pcrc)
+def read_header(b):
+    """b: all bytes of the block. The fields are read in order, the first problem stops the reading."""
+    pos = 0
+
+    def take(n):
+        nonlocal pos
+        if pos + n > len(b): raise AtmeError("truncated")
+        pos += n
+        return b[pos - n:pos]
+
+    def read_number():
+        v = 0
+        for k in range(4):
+            x = take(1)[0]; v |= (x & 127) << 7 * k
+            if x < 128:
+                if k and x == 0: raise AtmeError("bad_header")     # not the shortest form
+                return v
+        raise AtmeError("bad_header")
+
+    first, second = take(2)
+    if second & 0x40: raise AtmeError("unsupported_version")
+    f = dict(flags=first >> 6, atype=first >> 4 & 3, fmt=first >> 2 & 3, comp=first & 3, mtype=second & 63, astart=0, alen=0, check=None, seq=0, mid=None)
+    if f["mtype"] == LONG_TYPE:
+        f["mtype"] = int.from_bytes(take(2), "big")
+        if f["mtype"] < LONG_TYPE: raise AtmeError("bad_header")
+    if f["atype"] in (1, 2): f["astart"] = read_number(); f["alen"] = read_number(); f["check"] = take(4)
+    if second & 0x80: f["seq"] = read_number(); f["mid"] = take(4).hex()
+    length = read_number()
+    return dict(f, start=pos, length=length, size=pos + length + 4)
 
 
-def check_header(f, aid, limit):
-    alphabet, reserved, flags, fmt, comp, plen, elen = (f[k] for k in "alphabet reserved flags fmt comp plen elen".split())
-    if alphabet != aid: raise AtmeError("alphabet_mismatch")
-    if reserved or flags & 0xFC: raise AtmeError("reserved_nonzero")
+def read_payload(f, frame, limit):
+    fmt, comp, enc = f["fmt"], f["comp"], frame[f["start"]:-4]
     if fmt > 2: raise AtmeError("unsupported_format")
     if comp not in (0, ZLIB, TABLE): raise AtmeError("unsupported_compression")
-    if plen > limit or elen > limit: raise AtmeError("too_large")
-    if comp == 0 and plen != elen: raise AtmeError("bad_length")
-
-
-def read_payload(f, enc):
-    fmt, comp, plen = f["fmt"], f["comp"], f["plen"]
-    if comp == TABLE: payload = table_dec(enc, plen)
+    if len(enc) > limit: raise AtmeError("too_large")
+    if comp == TABLE: payload = table_dec(enc, limit)
     elif comp == ZLIB:
         d = zlib.decompressobj()
-        try: payload = d.decompress(enc, plen + 1)
+        try: payload = d.decompress(enc, limit + 1)
         except zlib.error: raise AtmeError("bad_compression")
-        if len(payload) != plen or not d.eof or d.unused_data: raise AtmeError("bad_compression")
+        if len(payload) > limit: raise AtmeError("too_large")
+        if not d.eof or d.unused_data: raise AtmeError("bad_compression")
     else: payload = enc
-    if crc(payload) != f["pcrc"]: raise AtmeError("bad_payload_crc")
     data = None
     if fmt == CBOR: data = cbor_dec(payload)
     elif fmt == JSON: data = json_dec(payload)
     r = dict(status="ok", metadata_type=f["mtype"], payload_format=fmt, compression=comp, flags=f["flags"],
-             anchor=dict(type=f["atype"], start=f["astart"], length=f["alen"]), sequence_no=f["seq"], message_id=f["mid"].hex(),
-             payload_hex=payload.hex(), warnings=[])
+             anchor=dict(type=f["atype"], start=f["astart"], length=f["alen"]), sequence_no=f["seq"], message_id=f["mid"],
+             payload_hex=payload.hex(), warnings=[], check=f["check"])
     if fmt: r["data"] = data
     return r
 
@@ -319,7 +351,8 @@ def decode(s, limit=MAX_PAYLOAD, max_blocks=MAX_BLOCKS):
                 if cps[j] not in IGN: at.append(j)
                 j += 1
             if len(blocks) >= max_blocks: r, used = dict(status="error", error="too_many_blocks"), len(at)
-            else: r, used = parse_braille(bytes(0 if cps[x] == DOT else cps[x] - 0x2800 for x in at), limit)
+            else:
+                r, used = parse_braille(bytes(0 if cps[x] == DOT else cps[x] - 0x2800 for x in at[4:]), limit); used += 4
             r["position"] = len(base); blocks.append(r); i = at[used - 1] + 1; continue
         if c == START and 0xE010 <= nx <= 0xE01F:
             j = last = i + 2; syms = []; closed = False
@@ -328,10 +361,8 @@ def decode(s, limit=MAX_PAYLOAD, max_blocks=MAX_BLOCKS):
                 elif cps[j] in IGN: j += 1
                 else: break
             if j < n and cps[j] == END: closed = True; last = j + 1
-            try:
-                if len(blocks) >= max_blocks: raise AtmeError("too_many_blocks")
-                r = parse_block(nx, syms, closed, limit)
-            except AtmeError as e: r = dict(status="error", error=str(e))
+            if len(blocks) >= max_blocks: r = dict(status="error", error="too_many_blocks")
+            else: r = parse_block(nx, syms, closed, limit)
             r["position"] = len(base)
             blocks.append(r); i = last; continue
         if c in SERVICE: stray.append(len(base))
@@ -339,15 +370,16 @@ def decode(s, limit=MAX_PAYLOAD, max_blocks=MAX_BLOCKS):
     text = "".join(map(chr, base))
     seen = {}
     ok = [b for b in blocks if b["status"] == "ok"]
-    mixed = len({b["message_id"] for b in ok}) > 1
+    mixed = len({b["message_id"] or i for i, b in enumerate(ok)}) > 1        # a block without message_id is a message of its own
     for b in ok:
         w, a = b["warnings"], b["anchor"]
         if b["metadata_type"] not in KNOWN: w.append("unknown_type")
         frag = fragment(text, (a["type"], a["start"], a["length"]))
         if frag is None: w.append("invalid_anchor")
-        elif a["type"] != 3 and isinstance(b.get("data"), dict) and "anchor_hash" in b["data"] \
-                and b["data"]["anchor_hash"] != anchor_hash(frag): w.append("anchor_changed")
-        k = seen.get(b["message_id"], 0); seen[b["message_id"]] = k + 1
-        if b["sequence_no"] != k: w.append("sequence_gap")
+        elif a["type"] in (1, 2) and b["check"] != anchor_hash(frag): w.append("anchor_changed")
+        del b["check"]
+        if b["message_id"]:
+            k = seen.get(b["message_id"], 0); seen[b["message_id"]] = k + 1
+            if b["sequence_no"] != k: w.append("sequence_gap")
         if mixed: w.append("mixed_message_id")
     return dict(base_text=text, blocks=blocks, stray_service=stray)

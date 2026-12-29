@@ -8,7 +8,7 @@ Two independent implementations of the format. They are used to check the test v
 | `verify.js` | Second codec, in JavaScript. Checks the vectors and the registry in `../docs` |
 | `gen_vectors.py` | Builds `../docs/atme1-test-vectors.json` |
 | `registry.py` | Type registry. Builds `../docs/atme1-registry.json` |
-| `fuzz.py` | Damaged strings and payloads: compares both codecs |
+| `fuzz.py` | Damaged strings, headers and payloads: compares both codecs |
 | `fragments-en/` | How the table of English fragments in `../docs/atme1-fragments-en.json` was made and measured |
 | `mkfont.py` | Prototype font made of dots. Builds `../docs/atme-a12-prototype.ttf` |
 

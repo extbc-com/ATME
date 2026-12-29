@@ -256,15 +256,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": ""
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003cffff0000000000000000000000000000000000000000000000000f1e2d3c4b5a46789abcdef012345678000000007c59815e"
+    "003fffff0043d6d675"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue27c\ue798\ue35e\ue001",
+   "string": "\ue000\ue011\ue203\uf1ff\uf1f0\ue243\uef6d\ue875\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -280,7 +280,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "",
       "warnings": [
        "unknown_type"
@@ -293,7 +293,7 @@
   },
   {
    "id": "P-02",
-   "title": "1 byte, 4 padding bits",
+   "title": "1 byte",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -311,15 +311,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "ab"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003cffff0000000000000001000000010000000000000000000000000f1e2d3c4b5a46789abcdef012345678930695edb3aed4d0ab"
+    "003fffff01abaa31f7c9"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue201\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\ue506\ueb5e\uefb3\ueced\ue6d0\uecb0\ue001",
+   "string": "\ue000\ue011\ue203\uf1ff\uf1f0\ue3ab\ueca3\ue3f7\uee90\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -335,7 +335,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "ab",
       "warnings": [
        "unknown_type"
@@ -348,7 +348,7 @@
   },
   {
    "id": "P-03",
-   "title": "2 bytes, 8 padding bits",
+   "title": "2 bytes",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -366,15 +366,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "abcd"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003cffff0000000000000002000000020000000000000000000000000f1e2d3c4b5a46789abcdef012345678e9ffc9d042290c4babcd"
+    "003fffff02abcdd783a43a"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue001",
+   "string": "\ue000\ue011\ue203\uf1ff\uf1f0\ue4ab\ueedd\ue983\uec43\uec00\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -390,7 +390,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "abcd",
       "warnings": [
        "unknown_type"
@@ -403,7 +403,7 @@
   },
   {
    "id": "P-04",
-   "title": "3 bytes, no padding",
+   "title": "3 bytes",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -421,15 +421,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "abcdef"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003cffff0000000000000003000000030000000000000000000000000f1e2d3c4b5a46789abcdef012345678648d3d7963b7668aabcdef"
+    "003fffff03abcdef9cd02d17"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue500\ue200\ue203\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue986\ue68d\ue5d7\ueb63\ued76\ue88a\uecbc\uefef\ue001",
+   "string": "\ue000\ue011\ue203\uf1ff\uf1f0\ue5ab\ueede\uf19c\uef02\uef17\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -445,7 +445,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "abcdef",
       "warnings": [
        "unknown_type"
@@ -476,15 +476,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "01000000"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003cffff0000000000000004000000040000000000000000000000000f1e2d3c4b5a46789abcdef01234567899f8b879b79af54301000000"
+    "003fffff0401000000812a7526"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue600\ue200\ue204\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\uebf8\ued87\uebb7\uebaf\ue743\ue210\ue200\ue200\ue001",
+   "string": "\ue000\ue011\ue203\uf1ff\uf1f0\ue601\ue200\ue200\uea12\uec75\ue460\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -500,7 +500,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "01000000",
       "warnings": [
        "unknown_type"
@@ -513,7 +513,7 @@
   },
   {
    "id": "P-06",
-   "title": "All 256 byte values",
+   "title": "All 256 byte values, the length takes 2 bytes",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -531,15 +531,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003cffff0000000000000100000001000000000000000000000000000f1e2d3c4b5a46789abcdef01234567829058c735098f814000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+    "003fffff8002000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff9ea2e98a"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue210\ue200\ue200\ue300\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ueb05\ueac7\ue550\ueb8f\uea14\ue200\ue302\ue230\ue605\ue260\ue908\ue290\uec0b\ue2c0\uef0e\ue2f1\ue211\ue321\ue514\ue351\ue817\ue381\ueb1a\ue3b1\uee1d\ue3e1\uf120\ue412\ue423\ue442\ue726\ue472\uea29\ue4a2\ued2c\ue4d2\uf02f\ue503\ue332\ue533\ue635\ue563\ue938\ue593\uec3b\ue5c3\uef3e\ue5f4\ue241\ue624\ue544\ue654\ue847\ue684\ueb4a\ue6b4\uee4d\ue6e4\uf150\ue715\ue453\ue745\ue756\ue775\uea59\ue7a5\ued5c\ue7d5\uf05f\ue806\ue362\ue836\ue665\ue866\ue968\ue896\uec6b\ue8c6\uef6e\ue8f7\ue271\ue927\ue574\ue957\ue877\ue987\ueb7a\ue9b7\uee7d\ue9e7\uf180\uea18\ue483\uea48\ue786\uea78\uea89\ueaa8\ued8c\uead8\uf08f\ueb09\ue392\ueb39\ue695\ueb69\ue998\ueb99\uec9b\uebc9\uef9e\uebfa\ue2a1\uec2a\ue5a4\uec5a\ue8a7\uec8a\uebaa\uecba\ueead\uecea\uf1b0\ued1b\ue4b3\ued4b\ue7b6\ued7b\ueab9\uedab\uedbc\ueddb\uf0bf\uee0c\ue3c2\uee3c\ue6c5\uee6c\ue9c8\uee9c\ueccb\ueecc\uefce\ueefd\ue2d1\uef2d\ue5d4\uef5d\ue8d7\uef8d\uebda\uefbd\ueedd\uefed\uf1e0\uf01e\ue4e3\uf04e\ue7e6\uf07e\ueae9\uf0ae\uedec\uf0de\uf0ef\uf10f\ue3f2\uf13f\ue6f5\uf16f\ue9f8\uf19f\uecfb\uf1cf\ueffe\uf1f0\ue001",
+   "string": "\ue000\ue011\ue203\uf1ff\uf1f8\ue202\ue200\ue302\ue230\ue605\ue260\ue908\ue290\uec0b\ue2c0\uef0e\ue2f1\ue211\ue321\ue514\ue351\ue817\ue381\ueb1a\ue3b1\uee1d\ue3e1\uf120\ue412\ue423\ue442\ue726\ue472\uea29\ue4a2\ued2c\ue4d2\uf02f\ue503\ue332\ue533\ue635\ue563\ue938\ue593\uec3b\ue5c3\uef3e\ue5f4\ue241\ue624\ue544\ue654\ue847\ue684\ueb4a\ue6b4\uee4d\ue6e4\uf150\ue715\ue453\ue745\ue756\ue775\uea59\ue7a5\ued5c\ue7d5\uf05f\ue806\ue362\ue836\ue665\ue866\ue968\ue896\uec6b\ue8c6\uef6e\ue8f7\ue271\ue927\ue574\ue957\ue877\ue987\ueb7a\ue9b7\uee7d\ue9e7\uf180\uea18\ue483\uea48\ue786\uea78\uea89\ueaa8\ued8c\uead8\uf08f\ueb09\ue392\ueb39\ue695\ueb69\ue998\ueb99\uec9b\uebc9\uef9e\uebfa\ue2a1\uec2a\ue5a4\uec5a\ue8a7\uec8a\uebaa\uecba\ueead\uecea\uf1b0\ued1b\ue4b3\ued4b\ue7b6\ued7b\ueab9\uedab\uedbc\ueddb\uf0bf\uee0c\ue3c2\uee3c\ue6c5\uee6c\ue9c8\uee9c\ueccb\ueecc\uefce\ueefd\ue2d1\uef2d\ue5d4\uef5d\ue8d7\uef8d\uebda\uefbd\ueedd\uefed\uf1e0\uf01e\ue4e3\uf04e\ue7e6\uf07e\ueae9\uf0ae\uedec\uf0de\uf0ef\uf10f\ue3f2\uf13f\ue6f5\uf16f\ue9f8\uf19f\uecfb\uf1cf\ueffe\uf1f9\uf0a2\uf098\uec00\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -555,7 +555,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
       "warnings": [
        "unknown_type"
@@ -586,7 +586,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "kind": "meeting",
        "start": "2026-12-30T15:00:00+01:00",
@@ -603,9 +603,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d71b449b6a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+    "040972a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572550b0114"
    ],
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue240\ueb72\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue750\ued01\ue340\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -621,7 +621,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -662,7 +662,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "items": [
         {
@@ -698,9 +698,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c000a01000000000000bc000000bc0000000000000000000000000f1e2d3c4b5a46789abcdef012345678657f6a7ae28d24baa1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506"
+    "040abc01a1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506154ef521"
    ],
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue20a\ue210\ue200\ue200\ue200\ue20b\uee00\ue200\ue2bc\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue986\ue77f\ue8a7\uece2\uead2\ue6ba\uec16\ue769\ue946\ue76d\ue938\ue5a2\ue846\ue661\ue946\ue3a4\ue827\ue67a\ue914\ue775\ue926\uf170\ue852\uf142\ue926\ue374\ue897\ue56c\ue817\ue861\ue846\ued69\ue8e6\ue667\ue8d6\ue765\ue946\ueb6e\ue876\ue773\ue946\ue372\ue947\uea19\ue523\ue232\ue562\uef31\ue522\uef33\ue505\ue631\ue553\uec30\ue503\uec30\ue502\ued30\ue513\uec30\ue506\uee70\ue817\ue474\ue896\ue569\ue906\ue36e\ue947\ue581\uec36\ue469\ue846\ue843\ue4d3\ue330\ue543\ue462\ue8e7\ue563\ue837\ue46d\ue846\ued69\ue8e6\ue668\ue837\ue773\ue946\uf16d\ue857\ue464\ue947\ueb70\ue850\ueba2\ue846\ue661\ue946\ue3a1\ue887\ue272\ue896\uf172\ue897\ue679\ue866\uf06f\ue926\uef61\ue8c6\ue674\ue997\ue265\ue24a\ue464\ue846\ue374\ue81a\ue366\ue936\uf175\ue926\ue565\ue847\ue773\ue857\ue464\ue947\ueb70\ue850\ue800\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue240\uecbc\ue21a\ue365\ue897\ue665\ue8d7\ue583\uec26\ue664\ue817\ue661\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue847\ue679\ue906\ue709\uec26\ue664\ue817\ue661\uec16\uea70\ue926\ueb6f\ue926\ueb74\ue996\ue86e\ue8f7\ue46d\ue816\uee64\ue947\ueb70\ue850\ue6a2\ue846\ue661\ue946\ue3a1\ue867\ue56f\ue957\ue463\ue856\ue675\ue936\ue772\ue847\ue679\ue906\ue706\ue354\uf0f5\ue410\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -716,7 +716,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506",
       "warnings": [],
       "data": {
@@ -758,7 +758,7 @@
   },
   {
    "id": "P-09",
-   "title": "Range after an emoji (outside the BMP) and anchor_hash",
+   "title": "Range after an emoji (outside the BMP)",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -776,7 +776,7 @@
        "length": 8
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "entities": [
         {
@@ -785,16 +785,15 @@
          "id": "C-1042",
          "name": "Acme Ltd"
         }
-       ],
-       "anchor_hash": "0f72986d73ffd220"
+       ]
       }
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00020100010000000056000000560000001300000008000000000f1e2d3c4b5a46789abcdef012345678ee81430da9b79098a268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c74646b616e63686f725f686173687030663732393836643733666664323230"
+    "140213080f72986d39a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464de5982e7"
    ],
-   "string": "👍 Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue201\ue200\ue200\ue205\ue800\ue200\ue256\ue200\ue200\ue330\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uf081\ue630\uefa9\ued79\ue298\uec26\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue8b6\ue36e\ue836\uea6f\ue925\uf168\ue817\ue568\ue903\ue266\ue573\ue439\ue583\ue864\ue573\ue566\ue866\ue632\ue523\ue200\ue001",
+   "string": "👍 Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue340\ue413\ue280\uf172\ueb86\uef39\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\uefe5\ueb82\uf070\ue001",
    "expected": {
     "base_text": "👍 Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -810,8 +809,8 @@
        "length": 8
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c74646b616e63686f725f686173687030663732393836643733666664323230",
+      "message_id": null,
+      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
       "warnings": [],
       "data": {
        "entities": [
@@ -821,8 +820,7 @@
          "kind": "customer",
          "name": "Acme Ltd"
         }
-       ],
-       "anchor_hash": "0f72986d73ffd220"
+       ]
       },
       "position": 35
      }
@@ -850,7 +848,7 @@
        "length": 8
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "data": {
        "entities": [
         {
@@ -874,7 +872,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "data": {
        "kind": "meeting",
        "start": "2026-12-30T15:00:00+01:00",
@@ -891,10 +889,10 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00020100010000000039000000390000001100000008000000000f1e2d3c4b5a46789abcdef012345678f26108f1516e4bafa168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
-    "41544d4501000c00003c00090100000000000072000000720000000000000000000000010f1e2d3c4b5a46789abcdef012345678bde1746dee6eca28a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+    "148211080f72986d000f1e2d3c39a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464458c59c6",
+    "0489010f1e2d3c72a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572ce3c9add"
    ],
-   "string": "Tomorrow we meet Acme Ltd\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue201\ue200\ue200\ue203\ueb00\ue200\ue239\ue200\ue200\ue310\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\ue461\ue28f\ue351\ue8e4\uedaf\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue001 at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uefee\ue8ec\uec28\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
+   "string": "Tomorrow we meet Acme Ltd\ue000\ue011\ue348\ue411\ue280\uf172\ueb86\uef00\ue2f1\uf02d\ue5c3\ueba1\ue886\ue76e\ue946\ueb74\ue896\ue773\uea1a\ue662\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue846\uf061\ue8d6\ue768\ue616\ue56d\ue852\ue24c\ue946\ue645\ueac5\uebc6\ue001 at 3 PM\ue000\ue011\ue248\ueb01\ue2f1\uf02d\ue5c7\ue4a4\ue827\ue67a\ue914\ue775\ue926\uf170\ue852\uf142\ue926\ue374\ue897\ue56c\ue817\ue861\ue846\ued69\ue8e6\ue667\ue8d6\ue765\ue946\ueb6e\ue876\ue773\ue946\ue372\ue947\uea19\ue523\ue232\ue562\uef31\ue522\uef33\ue505\ue631\ue553\uec30\ue503\uec30\ue502\ued30\ue513\uec30\ue506\uee70\ue817\ue474\ue896\ue569\ue906\ue36e\ue947\ue581\uec36\ue469\ue846\ue843\ue4d3\ue330\ue543\ue462\ue8e7\ue563\ue837\ue46d\ue846\ued69\ue8e6\ue668\ue837\ue773\ue946\uf16d\ue857\ue4ce\ue5c9\uecdd\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -910,7 +908,7 @@
        "length": 8
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
       "warnings": [],
       "data": {
@@ -937,7 +935,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -978,15 +976,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "01"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003cffff0000000000000001000000010000000000000000000000000f1e2d3c4b5a46789abcdef012345678a505df1b3ae03d5201"
+    "003fffff01019c32bd3f"
    ],
-   "string": "a\ue002\ue000b\ue002\ue001c\ue002\ue002d\ue002\ue010e\ue002\ue011f\ue002\ue012g\ue200\uf8ff\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue201\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98a\ue705\ueff1\ued3a\uf003\uef52\ue210\ue001",
+   "string": "a\ue002\ue000b\ue002\ue001c\ue002\ue002d\ue002\ue010e\ue002\ue011f\ue002\ue012g\ue200\uf8ff\ue000\ue011\ue203\uf1ff\uf1f0\ue301\uebc3\ue4bd\ue5f0\ue001",
    "expected": {
     "base_text": "a\ue000b\ue001c\ue002d\ue010e\ue011f\ue012g\ue200\uf8ff",
     "blocks": [
@@ -1002,7 +1000,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "01",
       "warnings": [
        "unknown_type"
@@ -1033,18 +1031,17 @@
        "length": 2
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
-       "topic": "Café",
-       "anchor_hash": "2d8e0ac6027ca2b0"
+       "topic": "Café"
       }
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c0001010002000000002a0000002a0000000100000002000000000f1e2d3c4b5a46789abcdef0123456783785d4c2ab9fda91a265746f70696365436166c3a96b616e63686f725f686173687032643865306163363032376361326230"
+    "240101022d8e0ac60da165746f70696365436166c3a910de2767"
    ],
-   "string": "Agenda\r\n\r\nCafé at noon\nBudget: €40\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue202\ue200\ue200\ue202\uec00\ue200\ue22a\ue200\ue200\ue210\ue200\ue200\ue400\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue983\ue985\uef4c\ue4ab\uebfd\uec91\uec26\ue774\ue8f7\ue269\ue836\ue743\ue816\ue8c3\uec96\ued61\ue8e6\ue568\ue8f7\ue45f\ue886\ue373\ue887\ue232\ue843\uea65\ue506\ue363\ue563\ue232\ue576\ue561\ue526\ue430\ue001",
+   "string": "Agenda\r\n\r\nCafé at noon\nBudget: €40\ue000\ue011\ue440\ue301\ue222\uef8e\ue2ac\ue80d\uec16\ue774\ue8f7\ue269\ue836\ue743\ue816\ue8c3\uec91\ue2de\ue476\ue900\ue001",
    "expected": {
     "base_text": "Agenda\r\n\r\nCafé at noon\nBudget: €40",
     "blocks": [
@@ -1060,12 +1057,11 @@
        "length": 2
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a265746f70696365436166c3a96b616e63686f725f686173687032643865306163363032376361326230",
+      "message_id": null,
+      "payload_hex": "a165746f70696365436166c3a9",
       "warnings": [],
       "data": {
-       "topic": "Café",
-       "anchor_hash": "2d8e0ac6027ca2b0"
+       "topic": "Café"
       },
       "position": 34
      }
@@ -1093,7 +1089,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "entities": [
         {
@@ -1108,9 +1104,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c03003c00020100030000000039000000390000000000000000000000000f1e2d3c4b5a46789abcdef012345678f26108f14b31f4d0a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464"
+    "f40239a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c746414f49fd2"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue500\ue5c0\ue202\ue210\ue203\ue200\ue200\ue203\ueb00\ue200\ue239\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\ue461\ue28f\ue34b\ue51f\ue6d0\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue001",
+   "string": "\ue000\ue011\uf140\ue439\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue34f\ue69f\uef20\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1126,7 +1122,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
       "warnings": [],
       "data": {
@@ -1165,7 +1161,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "category": "sales",
        "priority": "high",
@@ -1178,9 +1174,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00040200000000000041000000410000000000000000000000000f1e2d3c4b5a46789abcdef012345678c2c5c2789633090e7b2263617465676f7279223a2273616c6573222c226c6162656c73223a5b22766970222c2272656e6577616c225d2c227072696f72697479223a2268696768227d"
+    "0804417b2263617465676f7279223a2273616c6573222c226c6162656c73223a5b22766970222c2272656e6577616c225d2c227072696f72697479223a2268696768227d8c2eb715"
    ],
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue204\ue220\ue200\ue200\ue200\ue204\ue300\ue200\ue241\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98c\ue4c5\uee27\uea96\ue530\ueb0e\ue9b2\ue463\ue817\ue665\ue876\uf172\ue992\ue43a\ue427\ue561\ue8c6\ue773\ue422\uee22\ue8c6\ue362\ue856\uee73\ue423\uec5b\ue427\ue869\ue902\ue42c\ue427\ue465\ue8e6\ue777\ue816\uee22\ue7d2\uee22\ue907\ue469\ue8f7\ue469\ue947\ueb22\ue5a2\ue468\ue896\ue968\ue427\uef00\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue280\ue641\ue9b2\ue463\ue817\ue665\ue876\uf172\ue992\ue43a\ue427\ue561\ue8c6\ue773\ue422\uee22\ue8c6\ue362\ue856\uee73\ue423\uec5b\ue427\ue869\ue902\ue42c\ue427\ue465\ue8e6\ue777\ue816\uee22\ue7d2\uee22\ue907\ue469\ue8f7\ue469\ue947\ueb22\ue5a2\ue468\ue896\ue968\ue427\uef8c\ue4eb\ue915\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -1196,7 +1192,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "7b2263617465676f7279223a2273616c6573222c226c6162656c73223a5b22766970222c2272656e6577616c225d2c227072696f72697479223a2268696768227d",
       "warnings": [],
       "data": {
@@ -1233,7 +1229,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "kind": "meeting",
        "start": "2026-12-30T15:00:00+01:00",
@@ -1250,9 +1246,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000800003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d0ce324b1a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+    "040972a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572550b0114"
    ],
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue010\ue141\ue154\ue14d\ue145\ue101\ue100\ue108\ue100\ue100\ue13c\ue100\ue109\ue101\ue100\ue100\ue100\ue100\ue100\ue100\ue172\ue100\ue100\ue100\ue172\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue100\ue10f\ue11e\ue12d\ue13c\ue14b\ue15a\ue146\ue178\ue19a\ue1bc\ue1de\ue1f0\ue112\ue134\ue156\ue178\ue1bd\ue1e1\ue174\ue16d\ue10c\ue1e3\ue124\ue1b1\ue1a4\ue162\ue174\ue17a\ue171\ue145\ue175\ue172\ue16f\ue170\ue165\ue12f\ue142\ue172\ue161\ue174\ue169\ue173\ue16c\ue161\ue176\ue161\ue164\ue16b\ue169\ue16e\ue164\ue167\ue16d\ue165\ue165\ue174\ue169\ue16e\ue167\ue165\ue173\ue174\ue161\ue172\ue174\ue178\ue119\ue132\ue130\ue132\ue136\ue12d\ue131\ue132\ue12d\ue133\ue130\ue154\ue131\ue135\ue13a\ue130\ue130\ue13a\ue130\ue130\ue12b\ue130\ue131\ue13a\ue130\ue130\ue16c\ue170\ue161\ue172\ue174\ue169\ue163\ue169\ue170\ue161\ue16e\ue174\ue173\ue181\ue1a3\ue162\ue169\ue164\ue166\ue143\ue12d\ue131\ue130\ue134\ue132\ue162\ue16e\ue173\ue163\ue163\ue172\ue16d\ue164\ue16b\ue169\ue16e\ue164\ue168\ue163\ue175\ue173\ue174\ue16f\ue16d\ue165\ue172\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue010\ue104\ue109\ue172\ue1a4\ue162\ue174\ue17a\ue171\ue145\ue175\ue172\ue16f\ue170\ue165\ue12f\ue142\ue172\ue161\ue174\ue169\ue173\ue16c\ue161\ue176\ue161\ue164\ue16b\ue169\ue16e\ue164\ue167\ue16d\ue165\ue165\ue174\ue169\ue16e\ue167\ue165\ue173\ue174\ue161\ue172\ue174\ue178\ue119\ue132\ue130\ue132\ue136\ue12d\ue131\ue132\ue12d\ue133\ue130\ue154\ue131\ue135\ue13a\ue130\ue130\ue13a\ue130\ue130\ue12b\ue130\ue131\ue13a\ue130\ue130\ue16c\ue170\ue161\ue172\ue174\ue169\ue163\ue169\ue170\ue161\ue16e\ue174\ue173\ue181\ue1a3\ue162\ue169\ue164\ue166\ue143\ue12d\ue131\ue130\ue134\ue132\ue162\ue16e\ue173\ue163\ue163\ue172\ue16d\ue164\ue16b\ue169\ue16e\ue164\ue168\ue163\ue175\ue173\ue174\ue16f\ue16d\ue165\ue172\ue155\ue10b\ue101\ue114\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -1268,7 +1264,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -1309,7 +1305,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "kind": "meeting",
        "start": "2026-12-30T15:00:00+01:00",
@@ -1326,9 +1322,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000f00003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d269665e4a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+    "040972a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572550b0114"
    ],
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue012\udb88\udcaa\udb84\udf51\udb88\udc20\udb80\udcf0\udb80\udc01\udb9c\udc00\udb84\ude02\udb80\udc00\udb80\udc00\udb80\udc00\udb83\ude40\udb80\udc00\udb80\udf90\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udc00\udb80\udcf1\udb9c\udd69\udb9c\udd2d\udb8d\udc8c\udb9e\udc9a\udb97\ude6f\udb8f\udc04\udb91\ude8a\udb99\udf8b\udb9b\udf0b\udb94\uddb4\udb93\udd2c\udb99\udde4\udb94\ude31\udb87\udd1e\udb93\ude28\udb95\udf57\udb84\udf7b\udb90\udd94\udb97\ude84\udb9c\ude61\udb8e\ude34\udb97\udcdb\udb83\udc2e\udb99\ude16\udb88\udf5b\udb89\uddb9\udb92\udcce\udb9b\udd65\udb8c\udeba\udb86\ude5b\udb93\udcec\udb95\udf37\udb88\udf0b\udb92\uddd1\udb9c\udc32\udb8c\ude30\udb86\udd1b\udb82\udf4c\udb89\ude45\udb94\udf33\udb80\udea1\udb91\udcd4\udb9d\udc60\udb8c\udc3a\udb86\udc18\udb82\udecc\udb81\ude27\udb88\udf03\udb80\udf63\udb90\udd85\udb99\udce8\udb9a\udd63\udb8d\udcb8\udb86\udc5b\udb93\ude8e\udb8e\udc1a\udb86\udf13\udb89\udd91\udb93\udc86\udb8b\udd31\udb86\udc1a\udb83\udc98\udb93\uddce\udb8d\ude36\udb86\udf93\udb8d\udd91\udb95\uded2\udb9b\ude64\udb8d\udc31\udb97\udd5c\udb9b\ude8d\udb9d\uded6\udb8a\udf90\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue012\udb80\ude04\udb97\udca9\udb83\udc4e\udb91\udfa7\udb82\ude2b\udb95\uddc9\udb97\udee0\udb99\udd2f\udb88\udd39\udb86\udc5d\udb83\udd2e\udb8d\udec6\udb82\udfb3\udb81\udd91\udb95\uded2\udb9b\ude64\udb8c\udfb6\udb96\udd59\udb8b\ude8d\udb85\udee6\udb8e\udf2b\udb93\uddd1\udb90\udee4\udb9d\udc78\udb83\udc99\udb83\udc0c\udb91\udec5\udb94\udf13\udb84\udd69\udb93\udcc1\udb8a\udc62\udb8d\udd3a\udb86\udc18\udb83\ude8c\udb81\ude05\udb8c\udf03\udb82\uddd1\udb90\udcc1\udb96\udce0\udb98\udd72\udb8e\ude34\udb96\udcda\udb8b\ude0c\udb85\udee7\udb88\udf9c\udb81\ude8d\udb91\udcd2\udb99\udc66\udb88\udd96\udb93\udc4c\udb81\ude86\udb89\ude26\udb9c\udf9b\udb83\udd8d\udb99\udcda\udb99\udc6b\udb8d\udcb7\udb86\udd1a\udb83\udc6e\udb95\udf37\udb88\udf7b\udb8d\udd95\udb99\udcaa\udb82\udf01\udb82\ude00\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -1344,7 +1340,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -1385,7 +1381,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "kind": "meeting",
        "start": "2026-12-30T15:00:00+01:00",
@@ -1402,9 +1398,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c000901030000000000720000003b0000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d335941db0a4c49071af8042efbf9f073e15061ca3d6bd28ff3a30a18a54a1eac8989e3e0810a3c4306604302da11a67c44c5a07206dca3068c7af7aea80720"
+    "07093b0a4c49071af8042efbf9f073e15061ca3d6bd28ff3a30a18a54a1eac8989e3e0810a3c4306604302da11a67c44c5a07206dca3068c7af7aea80720d2bb4e27"
    ],
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue500\ue200\ue200\ue207\ue400\ue200\ue23b\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef33\ue794\ue3db\ue2a4\uee49\ue271\uecf8\ue242\uf0fb\uf19f\ue273\uf015\ue261\ueea3\uef6b\uef28\uf1f3\uec30\uec18\uec54\uec1e\uecc8\ueb89\uf03e\ue281\ue2a3\uee43\ue266\ue243\ue22d\uec11\uec67\uee44\uee5a\ue272\ue26d\ueea3\ue268\uee7a\uf17a\uf0a8\ue272\ue200\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue270\ueb3b\ue2a4\uee49\ue271\uecf8\ue242\uf0fb\uf19f\ue273\uf015\ue261\ueea3\uef6b\uef28\uf1f3\uec30\uec18\uec54\uec1e\uecc8\ueb89\uf03e\ue281\ue2a3\uee43\ue266\ue243\ue22d\uec11\uec67\uee44\uee5a\ue272\ue26d\ueea3\ue268\uee7a\uf17a\uf0a8\ue272\ue2d2\uedb4\uf027\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -1420,7 +1416,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -1461,7 +1457,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "topic": "Contract renewal",
        "summary": "The customer wants to extend the contract for two years, but asks for a lower price on support and a fixed response time. We promised to send an offer by Friday. The next call is on Monday morning, and the sales manager will join it."
@@ -1470,9 +1466,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c0001010300000000010b000000600000000000000000000000000f1e2d3c4b5a46789abcdef0123456783fc5ef879e2c3f820a2d2e070043eb2efe0746c9e70077bd4d710780e9b7e33b8db3daf950647ec31d4218a594b99524807342354bedd69e62b7aa2104196eff5e8411b16af84472720b6252b31419db5f72bb511eab1765cf99370bd22597bc607291852ddc1527"
+    "0701600a2d2e070043eb2efe0746c9e70077bd4d710780e9b7e33b8db3daf950647ec31d4218a594b99524807342354bedd69e62b7aa2104196eff5e8411b16af84472720b6252b31419db5f72bb511eab1765cf99370bd22597bc607291852ddc15279223d2d1"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue500\ue200\ue200\ue210\ued00\ue200\ue260\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue983\uf1c5\uf0f8\ue99e\ue4c3\uf182\ue2a2\uef2e\ue270\ue243\uf0b2\uf0fe\ue274\ue8c9\uf070\ue277\uedd4\uef71\ue278\ue2e9\ued7e\ue53b\ueadb\ue5da\uf195\ue264\ue9ec\ue51d\ue621\ueaa5\ueb4b\ueb95\ue448\ue273\ue623\ue74b\uf0dd\ue89e\ue82b\ue9aa\ue410\ue619\ue8ef\uf15e\uea41\ue3b1\ue8af\uea44\ue927\ue40b\ue825\ue4b3\ue341\uebdb\ue7f7\ue4bb\ue711\uf0ab\ue376\ue7cf\ueb93\ue90b\uef22\ue797\uedc6\ue272\ueb18\ue72d\uefc1\ue727\ue001",
+   "string": "\ue000\ue011\ue270\ue360\ue2a2\uef2e\ue270\ue243\uf0b2\uf0fe\ue274\ue8c9\uf070\ue277\uedd4\uef71\ue278\ue2e9\ued7e\ue53b\ueadb\ue5da\uf195\ue264\ue9ec\ue51d\ue621\ueaa5\ueb4b\ueb95\ue448\ue273\ue623\ue74b\uf0dd\ue89e\ue82b\ue9aa\ue410\ue619\ue8ef\uf15e\uea41\ue3b1\ue8af\uea44\ue927\ue40b\ue825\ue4b3\ue341\uebdb\ue7f7\ue4bb\ue711\uf0ab\ue376\ue7cf\ueb93\ue90b\uef22\ue797\uedc6\ue272\ueb18\ue72d\uefc1\ue727\ueb22\ue5d2\uef10\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1488,7 +1484,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a265746f70696370436f6e74726163742072656e6577616c6773756d6d61727978e954686520637573746f6d65722077616e747320746f20657874656e642074686520636f6e747261637420666f722074776f2079656172732c206275742061736b7320666f722061206c6f776572207072696365206f6e20737570706f727420616e64206120666978656420726573706f6e73652074696d652e2057652070726f6d6973656420746f2073656e6420616e206f66666572206279204672696461792e20546865206e6578742063616c6c206973206f6e204d6f6e646179206d6f726e696e672c20616e64207468652073616c6573206d616e616765722077696c6c206a6f696e2069742e",
       "warnings": [],
       "data": {
@@ -1521,7 +1517,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "topic": "Meeting with Kováč & Syn in Žilina",
        "summary": "The budget is €1250 for the first month 👍"
@@ -1530,9 +1526,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c000101030000000000660000003f0000000000000000000000000f1e2d3c4b5a46789abcdef0123456783df568c0407c662d0a2d2e07802504dce0dca92104bed80c30a10c408d10219e06e4e50200c50bddb4dc2d7107802eb7e2aa5110e20820aca17a754284165cb0200f009f09108d"
+    "07013f0a2d2e07802504dce0dca92104bed80c30a10c408d10219e06e4e50200c50bddb4dc2d7107802eb7e2aa5110e20820aca17a754284165cb0200f009f09108d893f14dd"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue500\ue200\ue200\ue206\ue800\ue200\ue23f\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue983\ueff5\ue88c\ue240\ue9c6\ue82d\ue2a2\uef2e\ue278\ue225\ue24d\ueee0\uefca\ueb21\ue24b\uf0d8\ue2c3\ue2a1\ue2c4\ue28d\ue302\ue39e\ue26e\ue6e5\ue220\ue2c5\ue2bd\uefb4\uefc2\uef71\ue278\ue22e\ued7e\ue4aa\ue711\ue2e2\ue282\ue2ac\uec17\uec75\ue628\ue616\ue7cb\ue220\ue2f0\ue29f\ue291\ue28d\ue001",
+   "string": "\ue000\ue011\ue270\ue33f\ue2a2\uef2e\ue278\ue225\ue24d\ueee0\uefca\ueb21\ue24b\uf0d8\ue2c3\ue2a1\ue2c4\ue28d\ue302\ue39e\ue26e\ue6e5\ue220\ue2c5\ue2bd\uefb4\uefc2\uef71\ue278\ue22e\ued7e\ue4aa\ue711\ue2e2\ue282\ue2ac\uec17\uec75\ue628\ue616\ue7cb\ue220\ue2f0\ue29f\ue291\ue28d\uea93\uf114\uefd0\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1548,7 +1544,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a265746f70696378254d656574696e672077697468204b6f76c3a1c48d20262053796e20696e20c5bd696c696e616773756d6d617279782e5468652062756467657420697320e282ac3132353020666f7220746865206669727374206d6f6e746820f09f918d",
       "warnings": [],
       "data": {
@@ -1563,7 +1559,7 @@
   },
   {
    "id": "P-20",
-   "title": "Fragment table: anchor_hash and two blocks, one of them not compressed",
+   "title": "Fragment table: two blocks, one of them not compressed",
    "mode": "encode_decode",
    "input": {
     "alphabet": "A12",
@@ -1581,7 +1577,7 @@
        "length": 8
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "data": {
        "entities": [
         {
@@ -1590,8 +1586,7 @@
          "id": "C-1042",
          "name": "Acme Ltd"
         }
-       ],
-       "anchor_hash": "0f72986d73ffd220"
+       ]
       }
      },
      {
@@ -1606,16 +1601,16 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "fffefd"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00020103010000000056000000390000001100000008000000000f1e2d3c4b5a46789abcdef012345678ee81430df39d49b20a2d7e0810a4c4306604302da11a67c44c5a07206dca3068c7af7aea8072ca7068041063e4d16a074064e04070a10a97abda92a98d4cc80a2e",
-    "41544d4501000c00003cffff0000000000000003000000030000000000000000000000010f1e2d3c4b5a46789abcdef01234567808eaaf6d99a84ceffffefd"
+    "178211080f72986d000f1e2d3c2a0a1d7e0810a4c4306604302da11a67c44c5a07206dca3068c7af7aea8072ca7068041063e4d16a07406434723c35",
+    "00bfffff010f1e2d3c03fffefd3135bf2b"
    ],
-   "string": "Tomorrow we meet Acme Ltd\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue501\ue200\ue200\ue205\ue800\ue200\ue239\ue200\ue200\ue310\ue200\ue200\uea00\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uf081\ue630\ueff3\uebd4\uebb2\ue2a2\uef7e\ue281\ue2a4\uee43\ue266\ue243\ue22d\uec11\uec67\uee44\uee5a\ue272\ue26d\ueea3\ue268\uee7a\uf17a\uf0a8\ue272\ueea7\ue268\ue241\ue263\uf04d\ue36a\ue274\ue264\uf004\ue270\uec10\uec97\uecbd\uec92\uec98\uef4c\uee80\uec2e\ue001 at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue500\ue200\ue203\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ueaea\uecf6\uef99\uec84\ueeef\uf1ff\uf0fd\ue001",
+   "string": "Tomorrow we meet Acme Ltd\ue000\ue011\ue378\ue411\ue280\uf172\ueb86\uef00\ue2f1\uf02d\ue5c2\uec0a\ue3d7\uf008\ue30a\ue6c4\ue506\ue804\ue502\uefa1\ue3a6\ue9c4\ue6c5\uec07\ue406\uefca\ue506\ueac7\uecf7\uecea\uea07\ue4ca\ue906\uea04\ue306\ue5e4\uef16\uec07\ue606\ue634\ue923\uee35\ue001 at 3 PM\ue000\ue011\ue20b\uf1ff\uf1f0\ue30f\ue3e2\uef3c\ue23f\uf1fe\uf1d3\ue335\uedf2\ued00\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -1631,8 +1626,8 @@
        "length": 8
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a268656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c74646b616e63686f725f686173687030663732393836643733666664323230",
+      "message_id": "0f1e2d3c",
+      "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
       "warnings": [],
       "data": {
        "entities": [
@@ -1642,8 +1637,7 @@
          "kind": "customer",
          "name": "Acme Ltd"
         }
-       ],
-       "anchor_hash": "0f72986d73ffd220"
+       ]
       },
       "position": 25
      },
@@ -1659,7 +1653,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "fffefd",
       "warnings": [
        "unknown_type"
@@ -1671,13 +1665,75 @@
    }
   },
   {
+   "id": "P-21",
+   "title": "Range that starts after position 127, a number of 2 bytes",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. ",
+    "blocks": [
+     {
+      "position": 200,
+      "metadata_type": 4,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 1,
+       "start": 192,
+       "length": 6
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "data": {
+       "labels": [
+        "vip"
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "1404c00106948fe6030da1666c6162656c7381637669702169c949"
+   ],
+   "string": "The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. \ue000\ue011\ue340\ue6c0\ue210\ue894\ueafe\ue803\ue2da\ue366\ue8c6\ue362\ue856\uee73\uea16\ue576\ue897\ue221\ue89c\ueb49\ue001",
+   "expected": {
+    "base_text": "The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. The next paragraph is about the client. ",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 4,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 1,
+       "start": 192,
+       "length": 6
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "a1666c6162656c738163766970",
+      "warnings": [],
+      "data": {
+       "labels": [
+        "vip"
+       ]
+      },
+      "position": 200
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
    "id": "D-01",
    "title": "zlib compression (decoding only)",
    "mode": "decode_only",
    "frames_hex": [
-    "41544d4501000c00003c000301010000000001a2000000830000000000000000000000000f1e2d3c4b5a46789abcdef01234567848aa393169a8be6b78da55cf491201511444517de92936a26f56237ef04a8850268a95d8002b35c81c644ecfe8de6f14e95c3d3fbfcb239551dcaa284f8b78a7fb2b6a6a4b585d6d056ba8ad614db50daca5b685b5d576b08eda1e96a91d605db523ac07bba299237d439e0c0cb93234e4cbc890336343de4c0cb93335e44f6ec8a199218fe67fa6d9a2bc"
+    "0503830178da55cf491201511444517de92936a26f56237ef04a8850268a95d8002b35c81c644ecfe8de6f14e95c3d3fbfcb239551dcaa284f8b78a7fb2b6a6a4b585d6d056ba8ad614db50daca5b685b5d576b08eda1e96a91d605db523ac07bba299237d439e0c0cb93234e4cbc890336343de4c0cb93335e44f6ec8a199218fe67fa6d9a2bcacecf241"
    ],
-   "string": "x\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue203\ue210\ue300\ue200\ue200\ue21a\ue400\ue200\ue283\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue984\ueaaa\ue593\ue369\uec8b\uf06b\ue98d\uec55\ueef4\ueb12\ue215\ue314\ue645\ue37d\uf092\ueb36\uec26\uf156\ue437\uf0f0\ue6a8\uea50\ue468\uec95\uef80\ue22b\ue55c\uea1c\ue844\uf0cf\uf08d\uf06f\ue34e\ueb5c\ue5d3\uf1bf\ueeb2\ue595\ue71d\ueeaa\ue484\uf18b\ue98a\ue9fb\ue4b6\uec6a\ue6b5\uea5d\ue8d0\ue76b\uec8a\uef61\ue6db\ue70d\uecca\ue7b6\uea5b\ue7d5\ue96b\ue28e\uefa1\uf096\uec91\uef60\ue7db\ue723\uecc0\ue9bb\uec29\ueb23\ue9d4\ue59e\ue2c0\ueeb9\ue523\ue6e4\ueebc\uea90\ue536\ue543\uefe4\uee0c\ued93\ue535\uf044\uf16e\uee8a\ue399\ue418\uf1e6\ue9fa\ue8d9\uec2b\uee00\ue001",
+   "string": "x\ue000\ue011\ue250\ue583\ue217\ueada\ue75c\uf149\ue320\ue351\ue344\ue651\ue9de\ueb29\ue56a\ue46f\ue762\ue57e\uf104\uec88\ue702\ue88a\ueb5d\uea00\ue4b3\ue7c8\ue3c6\ue64e\ueefe\ueade\ue8f1\ue6e9\ue7c3\uef3f\uedfc\ued23\ueb55\ue3dc\ueca2\uea4f\ueab7\ueaa7\uf1b2\ued6a\ue8a4\ued58\ue7d6\uef05\ue8ba\ueaad\ue814\uefb5\ue2da\ueea5\ued68\ue7b5\uef57\ue8b0\ueaed\uec1e\ueb6a\ueb1d\ue805\uefb5\ue43a\uee07\uedba\ue499\ue437\uef43\uebe0\uee0c\ued93\ue434\uf04c\uedc8\ueb03\ue563\ue63d\uf04c\ue2cb\ueb33\ue55e\ue64f\ue8ec\ueaa1\ueb92\ue38f\uf067\uf1a6\uef9a\ue4bc\uecce\ueef2\ue610\ue001",
    "expected": {
     "base_text": "x",
     "blocks": [
@@ -1693,7 +1749,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165666163747394a2646e616d65666974656d5f306576616c756500a2646e616d65666974656d5f316576616c756501a2646e616d65666974656d5f326576616c756502a2646e616d65666974656d5f336576616c756503a2646e616d65666974656d5f346576616c756504a2646e616d65666974656d5f356576616c756505a2646e616d65666974656d5f366576616c756506a2646e616d65666974656d5f376576616c756507a2646e616d65666974656d5f386576616c756508a2646e616d65666974656d5f396576616c756509a2646e616d65676974656d5f31306576616c75650aa2646e616d65676974656d5f31316576616c75650ba2646e616d65676974656d5f31326576616c75650ca2646e616d65676974656d5f31336576616c75650da2646e616d65676974656d5f31346576616c75650ea2646e616d65676974656d5f31356576616c75650fa2646e616d65676974656d5f31366576616c756510a2646e616d65676974656d5f31376576616c756511a2646e616d65676974656d5f31386576616c756512a2646e616d65676974656d5f31396576616c756513",
       "warnings": [],
       "data": {
@@ -1790,7 +1846,7 @@
    "id": "D-02",
    "title": "Line breaks and spaces inside the block",
    "mode": "decode_only",
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\n\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\r\n\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678 \u200b\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001\n",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\n\ue000\ue011\ue240\ueb72\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\r\n\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572 \u200b\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue750\ued01\ue340\ue001\n",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM\n\n",
     "blocks": [
@@ -1806,7 +1862,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -1831,7 +1887,7 @@
    "id": "D-03",
    "title": "CBOR numbers and lengths not in the shortest form",
    "mode": "decode_only",
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue203\ue210\ue200\ue200\ue200\ue202\ue900\ue200\ue227\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\uebe8\ue274\ueab9\uee84\ue8a9\ued90\ue201\ue980\ue766\ue816\ue574\ue939\uea01\ued90\ue202\ue846\uf061\ue8d6\ue779\ue200\ue361\ue857\ue861\ue8c7\ue765\ue3b0\ue200\ue200\ue200\ue200\ue201\ue001",
+   "string": "\ue000\ue011\ue240\ue527\ued90\ue201\ue980\ue766\ue816\ue574\ue939\uea01\ued90\ue202\ue846\uf061\ue8d6\ue779\ue200\ue361\ue857\ue861\ue8c7\ue765\ue3b0\ue200\ue200\ue200\ue200\ue201\ueafc\ued87\uec00\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1847,7 +1903,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "b90001780566616374739801b90002646e616d65790001616576616c75651b0000000000000001",
       "warnings": [],
       "data": {
@@ -1868,7 +1924,7 @@
    "id": "D-04",
    "title": "Fragment table: a longer list than necessary",
    "mode": "decode_only",
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue500\ue200\ue200\ue207\ue400\ue200\ue24d\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uefe5\ueb42\ue52c\ue2a4\uee49\ue271\uecf8\ue242\uf0fb\uf19f\ue273\uf015\ue261\ueea3\uef6b\uef28\uf1f3\uec30\uec18\uec54\uec1e\uecc8\ueb89\ue26c\ue270\ue261\ue272\ue274\ue269\ue263\ue269\ue270\ue261\ue26e\ue274\ue273\ue281\ue2a3\uee43\ue266\ue243\ue22d\uec11\uec67\uee44\uee5a\ue272\ue26d\ueea3\ue268\uee7a\uf17a\uf0a8\ue272\ue200\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue270\ueb4d\ue2a4\uee49\ue271\uecf8\ue242\uf0fb\uf19f\ue273\uf015\ue261\ueea3\uef6b\uef28\uf1f3\uec30\uec18\uec54\uec1e\uecc8\ueb89\ue26c\ue270\ue261\ue272\ue274\ue269\ue263\ue269\ue270\ue261\ue26e\ue274\ue273\ue281\ue2a3\uee43\ue266\ue243\ue22d\uec11\uec67\uee44\uee5a\ue272\ue26d\ueea3\ue268\uee7a\uf17a\uf0a8\ue272\ue285\ue535\uee65\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -1884,7 +1940,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -1925,7 +1981,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "topic": "Contract renewal",
        "domain": "sales",
@@ -1935,9 +1991,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c0001010000000000003a0000003a0000000000000000000000000f1e2d3c4b5a46789abcdef01234567804ba2ec1c0f8d815a364726f6c656f6163636f756e745f6d616e6167657265746f70696370436f6e74726163742072656e6577616c66646f6d61696e6573616c6573"
+    "04013aa364726f6c656f6163636f756e745f6d616e6167657265746f70696370436f6e74726163742072656e6577616c66646f6d61696e6573616c6573b0ab6dce"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue203\uec00\ue200\ue23a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue6ba\ue4ec\ue3c0\uf18d\uea15\uec36\ue672\ue8f6\uee65\ue8f6\ue363\ue836\uf175\ue8e7\ue65f\ue8d6\ue36e\ue816\ue965\ue926\ue774\ue8f7\ue269\ue837\ue243\ue8f6\uf074\ue926\ue363\ue942\ue272\ue856\uf065\ue976\ue36c\ue866\ue66f\ue8d6\ue369\ue8e6\ue773\ue816\uee65\ue930\ue001",
+   "string": "\ue000\ue011\ue240\ue33a\uec36\ue672\ue8f6\uee65\ue8f6\ue363\ue836\uf175\ue8e7\ue65f\ue8d6\ue36e\ue816\ue965\ue926\ue774\ue8f7\ue269\ue837\ue243\ue8f6\uf074\ue926\ue363\ue942\ue272\ue856\uf065\ue976\ue36c\ue866\ue66f\ue8d6\ue369\ue8e6\ue773\ue816\uee65\ue93b\ue2ab\ue8dc\uf000\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -1953,7 +2009,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a364726f6c656f6163636f756e745f6d616e6167657265746f70696370436f6e74726163742072656e6577616c66646f6d61696e6573616c6573",
       "warnings": [],
       "data": {
@@ -1987,7 +2043,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "entities": [
         {
@@ -2002,9 +2058,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00020100000000000039000000390000000000000000000000000f1e2d3c4b5a46789abcdef012345678f26108f1399308d7a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464"
+    "040239a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c74648c012eab"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue202\ue210\ue200\ue200\ue200\ue203\ueb00\ue200\ue239\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\ue461\ue28f\ue339\ueb30\uead7\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ue001",
+   "string": "\ue000\ue011\ue240\ue439\uec16\uea65\ue8e7\ue669\ue946\ueb65\ue938\ue3a4\ue826\ueb64\ue864\ue52d\ue513\ue234\ue526\ue46e\ue936\ue563\ue926\uef64\ue8b6\ueb6e\ue846\uea63\ue957\ue574\ue8f6\uef65\ue926\ue66e\ue816\uef65\ue884\ue363\ue8d6\ue720\ue6c7\ue664\ueac0\ue32e\uecb0\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2020,7 +2076,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a168656e74697469657381a462696466432d31303432626e736363726d646b696e6468637573746f6d6572646e616d656841636d65204c7464",
       "warnings": [],
       "data": {
@@ -2059,7 +2115,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "facts": [
         {
@@ -2078,9 +2134,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c0003010000000000004c0000004c0000000000000000000000000f1e2d3c4b5a46789abcdef01234567844b8f26b48704f3fa165666163747382a3646e616d65666275646765746576616c756567313235302e30306863757272656e637963455552a3646e616d656677656967687464756e6974626b676576616c75650c"
+    "04034ca165666163747382a3646e616d65666275646765746576616c756567313235302e30306863757272656e637963455552a3646e616d656677656967687464756e6974626b676576616c75650cd9a56372"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue203\ue210\ue200\ue200\ue200\ue204\uee00\ue200\ue24c\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue984\ue6b8\uf126\ued48\ue904\uf13f\uec16\ue766\ue816\ue574\ue938\ue4a3\ue846\uf061\ue8d6\ue766\ue827\ue764\ue876\ue774\ue857\ue861\ue8c7\ue765\ue873\ue332\ue553\ue22e\ue503\ue268\ue837\ue772\ue926\ue76e\ue837\ueb63\ue655\ue752\uec36\ue66e\ue816\uef65\ue867\ue965\ue896\ue968\ue946\ue675\ue8e6\ueb74\ue826\ued67\ue857\ue861\ue8c7\ue765\ue2c0\ue001",
+   "string": "\ue000\ue011\ue240\ue54c\uec16\ue766\ue816\ue574\ue938\ue4a3\ue846\uf061\ue8d6\ue766\ue827\ue764\ue876\ue774\ue857\ue861\ue8c7\ue765\ue873\ue332\ue553\ue22e\ue503\ue268\ue837\ue772\ue926\ue76e\ue837\ueb63\ue655\ue752\uec36\ue66e\ue816\uef65\ue867\ue965\ue896\ue968\ue946\ue675\ue8e6\ueb74\ue826\ued67\ue857\ue861\ue8c7\ue765\ue2cd\ueba5\ue837\ue400\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2096,7 +2152,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165666163747382a3646e616d65666275646765746576616c756567313235302e30306863757272656e637963455552a3646e616d656677656967687464756e6974626b676576616c75650c",
       "warnings": [],
       "data": {
@@ -2139,7 +2195,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "category": "sales",
        "priority": "high",
@@ -2152,9 +2208,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00040100000000000032000000320000000000000000000000000f1e2d3c4b5a46789abcdef012345678e01f279295e885eea3666c6162656c7382637669706772656e6577616c6863617465676f72796573616c6573687072696f726974796468696768"
+    "040432a3666c6162656c7382637669706772656e6577616c6863617465676f72796573616c6573687072696f726974796468696768cb76fed8"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue204\ue210\ue200\ue200\ue200\ue203\ue400\ue200\ue232\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\ue21f\ue479\ue495\uf088\ue7ee\uec36\ue86c\ue816\ue465\ue8c7\ue582\ue837\ue869\ue906\ue972\ue856\uf065\ue976\ue36c\ue886\ue561\ue946\ue767\ue8f7\ue479\ue857\ue561\ue8c6\ue773\ue887\ue272\ue896\uf172\ue897\ue679\ue846\uea69\ue876\uea00\ue001",
+   "string": "\ue000\ue011\ue240\ue632\uec36\ue86c\ue816\ue465\ue8c7\ue582\ue837\ue869\ue906\ue972\ue856\uf065\ue976\ue36c\ue886\ue561\ue946\ue767\ue8f7\ue479\ue857\ue561\ue8c6\ue773\ue887\ue272\ue896\uf172\ue897\ue679\ue846\uea69\ue876\ueacb\ue96f\uf0d8\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2170,7 +2226,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a3666c6162656c7382637669706772656e6577616c6863617465676f72796573616c6573687072696f726974796468696768",
       "warnings": [],
       "data": {
@@ -2207,7 +2263,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "rules": [
         {
@@ -2224,9 +2280,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00050100000000000038000000380000000000000000000000000f1e2d3c4b5a46789abcdef0123456781a3d00a98895b790a16572756c657382a2646b696e64686c616e67756167656576616c756562656ea2646b696e6464746f6e656576616c756566666f726d616c"
+    "040538a16572756c657382a2646b696e64686c616e67756167656576616c756562656ea2646b696e6464746f6e656576616c756566666f726d616cfce91d78"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue205\ue210\ue200\ue200\ue200\ue203\uea00\ue200\ue238\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue981\uec3d\ue20a\ueb88\ueb5b\ue990\uec16\ue772\ue956\uee65\ue938\ue4a2\ue846\ued69\ue8e6\ue668\ue8c6\ue36e\ue877\ue761\ue876\ue765\ue966\ue36c\ue956\ue762\ue856\uf0a2\ue846\ued69\ue8e6\ue664\ue946\uf16e\ue856\ue776\ue816\uee75\ue856\ue866\ue8f7\ue46d\ue816\uee00\ue001",
+   "string": "\ue000\ue011\ue240\ue738\uec16\ue772\ue956\uee65\ue938\ue4a2\ue846\ued69\ue8e6\ue668\ue8c6\ue36e\ue877\ue761\ue876\ue765\ue966\ue36c\ue956\ue762\ue856\uf0a2\ue846\ued69\ue8e6\ue664\ue946\uf16e\ue856\ue776\ue816\uee75\ue856\ue866\ue8f7\ue46d\ue816\ueefc\uf091\uef78\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2242,7 +2298,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a16572756c657382a2646b696e64686c616e67756167656576616c756562656ea2646b696e6464746f6e656576616c756566666f726d616c",
       "warnings": [],
       "data": {
@@ -2283,7 +2339,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "source": "import",
        "system": "crm",
@@ -2293,9 +2349,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00060100000000000041000000410000000000000000000000000f1e2d3c4b5a46789abcdef012345678d0e178f2a2054a55a366736f7572636566696d706f72746673797374656d6363726d6b6f627461696e65645f61747819323032362d31322d32395431333a30303a30302b30313a3030"
+    "040641a366736f7572636566696d706f72746673797374656d6363726d6b6f627461696e65645f61747819323032362d31322d32395431333a30303a30302b30313a30308f716835"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue206\ue210\ue200\ue200\ue200\ue204\ue300\ue200\ue241\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98d\ue2e1\ue98f\ue4a2\ue254\uec55\uec36\ue873\ue8f7\ue772\ue836\ue766\ue896\uef70\ue8f7\ue474\ue867\ue579\ue937\ue665\ue8d6\ue563\ue926\uef6b\ue8f6\ue474\ue816\ueb6e\ue856\ue65f\ue817\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue523\ueb54\ue513\ue53a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue200\ue001",
+   "string": "\ue000\ue011\ue240\ue841\uec36\ue873\ue8f7\ue772\ue836\ue766\ue896\uef70\ue8f7\ue474\ue867\ue579\ue937\ue665\ue8d6\ue563\ue926\uef6b\ue8f6\ue474\ue816\ueb6e\ue856\ue65f\ue817\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue523\ueb54\ue513\ue53a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue28f\ue916\uea35\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2311,7 +2367,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a366736f7572636566696d706f72746673797374656d6363726d6b6f627461696e65645f61747819323032362d31322d32395431333a30303a30302b30313a3030",
       "warnings": [],
       "data": {
@@ -2345,7 +2401,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "relations": [
         {
@@ -2368,9 +2424,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c0007010000000000004b0000004b0000000000000000000000000f1e2d3c4b5a46789abcdef01234567842b327a35f9ab42fa16972656c6174696f6e7381a362746fa362696466432d31303432626e736363726d646b696e6468637573746f6d65726372656c686d656e74696f6e736466726f6da1647370616e821108"
+    "04074ba16972656c6174696f6e7381a362746fa362696466432d31303432626e736363726d646b696e6468637573746f6d65726372656c686d656e74696f6e736466726f6da1647370616e8211082125faf4"
    ],
-   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue207\ue210\ue200\ue200\ue200\ue204\ued00\ue200\ue24b\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue984\ue4b3\ue47a\ue55f\uebab\ue62f\uec16\ueb72\ue856\uee61\ue946\ueb6f\ue8e7\ue581\uec36\ue474\ue8fa\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue837\ue465\ue8c6\uea6d\ue856\uf074\ue896\uf16e\ue936\ue666\ue926\uf16d\uec16\ue673\ue906\ue36e\uea21\ue308\ue001",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue240\ue94b\uec16\ueb72\ue856\uee61\ue946\ueb6f\ue8e7\ue581\uec36\ue474\ue8fa\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue837\ue465\ue8c6\uea6d\ue856\uf074\ue896\uf16e\ue936\ue666\ue926\uf16d\uec16\ue673\ue906\ue36e\uea21\ue308\ue412\ue7fa\uf140\ue001",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -2386,7 +2442,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a16972656c6174696f6e7381a362746fa362696466432d31303432626e736363726d646b696e6468637573746f6d65726372656c686d656e74696f6e736466726f6da1647370616e821108",
       "warnings": [],
       "data": {
@@ -2433,7 +2489,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "goal": "Prepare a proposal",
        "deadline": "2026-12-30",
@@ -2443,9 +2499,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00080100000000000039000000390000000000000000000000000f1e2d3c4b5a46789abcdef012345678b98e4acf54ad7724a364676f616c725072657061726520612070726f706f73616c66737461747573646f70656e68646561646c696e656a323032362d31322d3330"
+    "040839a364676f616c725072657061726520612070726f706f73616c66737461747573646f70656e68646561646c696e656a323032362d31322d3330e9f4447d"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue208\ue210\ue200\ue200\ue200\ue203\ueb00\ue200\ue239\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\ueb8e\ue6ac\uf154\uecd7\ue924\uec36\ue667\ue8f6\ue36c\ue925\ue272\ue857\ue261\ue926\ue720\ue812\ue270\ue926\uf170\ue8f7\ue561\ue8c6\ue873\ue946\ue374\ue957\ue564\ue8f7\ue265\ue8e6\uea64\ue856\ue364\ue8c6\ueb6e\ue856\uec32\ue503\ue436\ue4d3\ue332\ue4d3\ue530\ue001",
+   "string": "\ue000\ue011\ue240\uea39\uec36\ue667\ue8f6\ue36c\ue925\ue272\ue857\ue261\ue926\ue720\ue812\ue270\ue926\uf170\ue8f7\ue561\ue8c6\ue873\ue946\ue374\ue957\ue564\ue8f7\ue265\ue8e6\uea64\ue856\ue364\ue8c6\ueb6e\ue856\uec32\ue503\ue436\ue4d3\ue332\ue4d3\ue530\uf09f\ue644\ue9d0\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2461,7 +2517,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a364676f616c725072657061726520612070726f706f73616c66737461747573646f70656e68646561646c696e656a323032362d31322d3330",
       "warnings": [],
       "data": {
@@ -2495,7 +2551,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "kind": "meeting",
        "start": "2026-12-30T15:00:00+01:00",
@@ -2512,9 +2568,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d71b449b6a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+    "040972a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572550b0114"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue209\ue210\ue200\ue200\ue200\ue207\ue400\ue200\ue272\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uefe1\ue946\uef71\ued44\uebb6\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue001",
+   "string": "\ue000\ue011\ue240\ueb72\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue750\ued01\ue340\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2530,7 +2586,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -2571,7 +2627,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "items": [
         {
@@ -2607,9 +2663,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003c000a01000000000000bc000000bc0000000000000000000000000f1e2d3c4b5a46789abcdef012345678657f6a7ae28d24baa1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506"
+    "040abc01a1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506154ef521"
    ],
-   "string": "\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue20a\ue210\ue200\ue200\ue200\ue20b\uee00\ue200\ue2bc\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue986\ue77f\ue8a7\uece2\uead2\ue6ba\uec16\ue769\ue946\ue76d\ue938\ue5a2\ue846\ue661\ue946\ue3a4\ue827\ue67a\ue914\ue775\ue926\uf170\ue852\uf142\ue926\ue374\ue897\ue56c\ue817\ue861\ue846\ued69\ue8e6\ue667\ue8d6\ue765\ue946\ueb6e\ue876\ue773\ue946\ue372\ue947\uea19\ue523\ue232\ue562\uef31\ue522\uef33\ue505\ue631\ue553\uec30\ue503\uec30\ue502\ued30\ue513\uec30\ue506\uee70\ue817\ue474\ue896\ue569\ue906\ue36e\ue947\ue581\uec36\ue469\ue846\ue843\ue4d3\ue330\ue543\ue462\ue8e7\ue563\ue837\ue46d\ue846\ued69\ue8e6\ue668\ue837\ue773\ue946\uf16d\ue857\ue464\ue947\ueb70\ue850\ueba2\ue846\ue661\ue946\ue3a1\ue887\ue272\ue896\uf172\ue897\ue679\ue866\uf06f\ue926\uef61\ue8c6\ue674\ue997\ue265\ue24a\ue464\ue846\ue374\ue81a\ue366\ue936\uf175\ue926\ue565\ue847\ue773\ue857\ue464\ue947\ueb70\ue850\ue800\ue001",
+   "string": "\ue000\ue011\ue240\uecbc\ue21a\ue365\ue897\ue665\ue8d7\ue583\uec26\ue664\ue817\ue661\uec46\ue474\ue9a7\ue345\ue957\ue46f\ue906\ue72f\ue627\ue461\ue946\ueb73\ue8c6\ue376\ue816\ue66b\ue896\uf064\ue876\uef65\ue857\ue669\ue8e6\ue965\ue937\ue661\ue927\ue678\ue393\ue430\ue523\ue82d\ue513\ue42d\ue533\ue254\ue513\ue73a\ue503\ue23a\ue503\ue22b\ue503\ue33a\ue503\ue26c\ue906\ue372\ue946\ueb63\ue897\ue261\ue8e7\ue673\uea1a\ue562\ue896\ue666\ue632\uef31\ue503\ue632\ue826\uf073\ue836\ue572\ue8d6\ue66b\ue896\uf064\ue886\ue575\ue937\ue66f\ue8d6\ue772\ue847\ue679\ue906\ue709\uec26\ue664\ue817\ue661\uec16\uea70\ue926\ueb6f\ue926\ueb74\ue996\ue86e\ue8f7\ue46d\ue816\uee64\ue947\ueb70\ue850\ue6a2\ue846\ue661\ue946\ue3a1\ue867\ue56f\ue957\ue463\ue856\ue675\ue936\ue772\ue847\ue679\ue906\ue706\ue354\uf0f5\ue410\ue001",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -2625,7 +2681,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a1656974656d7383a26464617461a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572647479706509a26464617461a1687072696f72697479666e6f726d616c647479706504a26464617461a166736f757263656475736572647479706506",
       "warnings": [],
       "data": {
@@ -2669,13 +2725,14 @@
    "id": "N-01",
    "title": "No END",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f0\ue4ab\ueedd\ue983\uec43\uec00",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "truncated",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -2687,7 +2744,7 @@
    "id": "N-02",
    "title": "Cut inside the header",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200",
+   "string": "T\ue000\ue011\ue203",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -2705,7 +2762,7 @@
    "id": "N-03",
    "title": "Block shorter than the header, END present",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue001",
+   "string": "T\ue000\ue011\ue203\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -2723,7 +2780,45 @@
    "id": "N-04",
    "title": "One payload symbol missing",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\ue001",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f0\ue4ab\ueedd\ue983\uec43\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "truncated",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "truncated"
+  },
+  {
+   "id": "N-05",
+   "title": "Extra symbol before END",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f0\ue4ab\ueedd\ue983\uec43\uec00\ue200\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_length",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_length"
+  },
+  {
+   "id": "N-06",
+   "title": "No symbols between the selector and END",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -2738,46 +2833,10 @@
    "checks": "truncated"
   },
   {
-   "id": "N-05",
-   "title": "Extra symbol before END",
-   "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue200\ue001",
-   "expected": {
-    "base_text": "T",
-    "blocks": [
-     {
-      "status": "error",
-      "error": "bad_length",
-      "position": 1
-     }
-    ],
-    "stray_service": []
-   },
-   "checks": "bad_length"
-  },
-  {
-   "id": "N-06",
-   "title": "Wrong magic",
-   "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue780\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2dc\ueaae\uead1\uecbc\uef00\ue001",
-   "expected": {
-    "base_text": "T",
-    "blocks": [
-     {
-      "status": "error",
-      "error": "bad_magic",
-      "position": 1
-     }
-    ],
-    "stray_service": []
-   },
-   "checks": "bad_magic"
-  },
-  {
    "id": "N-07",
-   "title": "major_version = 2",
+   "title": "The version bit is 1",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue400\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2f8\ue9c0\uea5c\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue207\uf1ff\uf1f0\ue2d8\uee28\uf048\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -2793,15 +2852,16 @@
   },
   {
    "id": "N-08",
-   "title": "header_length = 64",
+   "title": "The length is not written in the shortest form",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue60f\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue226\ue8e2\uf15f\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f8\ue400\uecbc\ueffa\ueffc\ue50d\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_header",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -2811,105 +2871,111 @@
   },
   {
    "id": "N-09",
-   "title": "Wrong header_crc32",
+   "title": "Wrong checksum",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2de\uecdb\uf0ef\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f0\ue4ab\ueedd\uf0ad\uedee\uf100\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_header_crc",
+      "error": "bad_crc",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "bad_header_crc"
+   "checks": "bad_crc"
   },
   {
    "id": "N-10",
-   "title": "Damaged header symbol (field message_id)",
+   "title": "Damaged header symbol (field metadata_type)",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5b\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue203\uf1fe\uf1f0\ue4ab\ueedd\ue983\uec43\uec00\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_header_crc",
+      "error": "bad_crc",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "bad_header_crc"
+   "checks": "bad_crc"
   },
   {
    "id": "N-11",
-   "title": "alphabet_id does not match the selector",
+   "title": "A number longer than 4 bytes",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue280\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue23f\ue9e6\ue34c\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f8\ue480\uea08\ue200\uecbc\uef68\uefb5\ue271\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
-      "error": "alphabet_mismatch",
+      "error": "bad_header",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "alphabet_mismatch"
+   "checks": "bad_header"
   },
   {
    "id": "N-12",
-   "title": "reserved = 1",
+   "title": "A type below 63 written in the long form",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue210\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2aa\ue5e9\ueeea\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue203\uf100\ue5e0\ue4ab\ueedd\ue516\uf0ad\ue700\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
-      "error": "reserved_nonzero",
+      "error": "bad_header",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "reserved_nonzero"
+   "checks": "bad_header"
   },
   {
    "id": "N-13",
-   "title": "Bit 2 of flags is set",
+   "title": "The symbols end inside anchor_hash",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue600\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue212\uefab\uecc4\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue340\ue400\ue21a\uedcd\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
-      "error": "reserved_nonzero",
+      "error": "truncated",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "reserved_nonzero"
+   "checks": "truncated"
   },
   {
    "id": "N-14",
    "title": "payload_format = 3",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue230\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue23c\ue714\ue6ed\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue2c3\uf1ff\uf1f0\ue4ab\ueed1\ue223\ueee4\uf000\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "unsupported_format",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -2921,13 +2987,14 @@
    "id": "N-15",
    "title": "compression = 2",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue400\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2cc\ue2ee\ue3bd\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue223\uf1ff\uf1f0\ue4ab\ueed4\ue21c\ued51\ue500\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "unsupported_compression",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -2937,33 +3004,38 @@
   },
   {
    "id": "N-16",
-   "title": "payload_length = 0xFFFFFFFF",
+   "title": "The data is over the limit (16 bytes in this vector)",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue20f\uf1ff\uf1ff\uf100\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue28e\uecbe\ue87a\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f1\ue300\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue208\ue20d\ue879\uf000\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "too_large",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
+   "options": {
+    "limit_bytes": 16
+   },
    "checks": "too_large"
   },
   {
    "id": "N-17",
-   "title": "Lengths differ without compression",
+   "title": "The length in the header is less than the data",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue500\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue2c2\uef91\ued54\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f0\ue3ab\ueede\uf136\uef9e\ue79c\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_length",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -2975,13 +3047,14 @@
    "id": "N-18",
    "title": "Non-zero padding bits",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef01\ue001",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f0\ue3ab\ueca3\ue3f7\uee91\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_padding",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -2991,33 +3064,35 @@
   },
   {
    "id": "N-19",
-   "title": "Wrong payload_crc32",
+   "title": "Damaged payload symbol; the flag critical is still read",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue3bc\ue4ab\uea51\uecbc\uef00\ue001",
+   "string": "T\ue000\ue011\ue603\uf1ff\uf1f0\ue4ab\ueed8\ue588\uef14\ue500\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_payload_crc",
+      "error": "bad_crc",
+      "flags": 1,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "bad_payload_crc"
+   "checks": "bad_crc"
   },
   {
    "id": "N-20",
    "title": "A8 symbol inside an A12 block",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\ue141\ue001",
+   "string": "T\ue000\ue011\ue203\uf1ff\uf1f0\ue4ab\ueedd\ue983\uec43\ue141\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_symbol",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3029,7 +3104,7 @@
    "id": "N-21",
    "title": "Unknown selector U+E013",
    "mode": "decode_only",
-   "string": "T\ue000\ue013\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\uebff\uee9d\ue242\ue490\uee4b\uecbc\uef00\ue001",
+   "string": "T\ue000\ue013\ue203\uf1ff\uf1f0\ue4ab\ueedd\ue983\uec43\uec00\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3059,33 +3134,38 @@
   },
   {
    "id": "N-23",
-   "title": "Decompressed size is larger than payload_length",
+   "title": "zlib: the decompressed data is over the limit (1,000 bytes in this vector)",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue300\ue200\ue200\ue200\uec00\ue200\ue279\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98a\ue884\uee7c\ue87f\ue283\ue2da\ue989\ueeed\uee13\ue301\ue200\ue200\uee2a\ue24a\uf0b9\uf1ce\ue3a1\uf040\ue210\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue209\uef1a\uf09a\ue942\ue680\ue001",
+   "string": "T\ue000\ue011\ue213\uf1ff\uf1f7\ueb78\uebce\uefc1\ue510\ue300\ue200\ue2c2\uec04\ueceb\uebfc\uf01a\ue3e4\ue201\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\uebd1\uece9\uec74\ue448\uf1b2\ue27a\uf010\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_compression",
+      "error": "too_large",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "bad_compression"
+   "options": {
+    "limit_bytes": 1000
+   },
+   "checks": "too_large"
   },
   {
    "id": "N-24",
    "title": "Truncated CBOR",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\ueb00\ue200\ue209\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue981\ue5f3\ue5db\uecc2\ue7b8\ue37f\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue001",
+   "string": "T\ue000\ue011\ue240\ue309\uec16\ue774\ue8f7\ue269\ue836\ue46f\ued0b\ue420\ue2e0\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_payload",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3097,13 +3177,14 @@
    "id": "N-25",
    "title": "Repeated key in CBOR",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue201\ue500\ue200\ue213\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue988\uf076\ue6fb\uee22\ue45a\ue71d\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b6\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "string": "T\ue000\ue011\ue240\ue313\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b6\ue774\ue8f7\ue269\ue836\ue46f\ue8b7\ue243\uee14\ue400\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_payload",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3115,13 +3196,14 @@
    "id": "N-26",
    "title": "CBOR floating-point number",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue210\ue200\ue200\ue200\ue200\ue800\ue200\ue206\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98b\uf19a\uf1e5\ue377\ue7a6\ued6d\uec16\ue361\uf193\uf000\ue001",
+   "string": "T\ue000\ue011\ue243\uf1ff\uf1f0\ue8a1\ue816\ue3f9\ue5e0\ue240\ue4a7\uedbe\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_payload",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3133,7 +3215,7 @@
    "id": "N-27",
    "title": "Unregistered type",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue323\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue41b\ue5da\uea70\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "string": "T\ue000\ue011\ue243\uf101\ue430\ueca1\ue857\ue66f\ue906\ueb63\ue826\uf16b\ue503\ue688\ue6b0\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3149,7 +3231,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "unknown_type"
@@ -3168,7 +3250,7 @@
    "id": "N-28",
    "title": "Range outside the text",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue201\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue700\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue474\ue5f7\uefbd\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "string": "T\ue000\ue011\ue340\ue300\ue250\ue200\ue200\ue20a\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b9\ue9c9\ue7a7\ue200\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3184,7 +3266,7 @@
        "length": 5
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "invalid_anchor"
@@ -3201,9 +3283,9 @@
   },
   {
    "id": "N-29",
-   "title": "Range: overflow of start + length",
+   "title": "Range: the largest start and length",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue201\ue200\ue200\ue200\uec00\ue200\ue20a\uf1ff\uf1ff\uf1f0\ue200\ue200\ue400\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue45c\ueba2\ued47\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "string": "T\ue000\ue011\ue340\ue3ff\uf1ff\uf17f\uf1ff\uf1ff\ue9f0\ue200\ue200\ue20a\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b7\ue804\uea8c\uf000\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3215,11 +3297,11 @@
       "flags": 0,
       "anchor": {
        "type": 1,
-       "start": 4294967295,
-       "length": 2
+       "start": 268435455,
+       "length": 268435455
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "invalid_anchor"
@@ -3236,9 +3318,9 @@
   },
   {
    "id": "N-30",
-   "title": "anchor_type = 0 with a non-zero length",
+   "title": "Range of length 0",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue42e\uedbb\ue5a8\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "string": "T\ue000\ue011\ue340\ue300\ue200\ue200\ue200\ue20a\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8be\uef90\uea76\ue800\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3249,12 +3331,12 @@
       "compression": 0,
       "flags": 0,
       "anchor": {
-       "type": 0,
+       "type": 1,
        "start": 0,
-       "length": 1
+       "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "invalid_anchor"
@@ -3273,7 +3355,7 @@
    "id": "N-31",
    "title": "Text changed after the block was created",
    "mode": "decode_only",
-   "string": "The day after tomorrow\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue202\ue900\ue200\ue227\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue93a\uea88\ue42c\ueff8\ue809\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b6\ued61\ue8e6\ue568\ue8f7\ue45f\ue886\ue373\ue887\ue234\ue553\ue861\ue573\ue562\ue826\ue565\ue866\ue431\ue846\ue766\ue001",
+   "string": "The day after tomorrow\ue000\ue011\ue340\ue300\ue284\ue76a\ue93b\ued0a\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b3\ued57\ue85c\uef00\ue001",
    "expected": {
     "base_text": "The day after tomorrow",
     "blocks": [
@@ -3284,19 +3366,18 @@
       "compression": 0,
       "flags": 0,
       "anchor": {
-       "type": 0,
+       "type": 1,
        "start": 0,
-       "length": 0
+       "length": 8
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
-      "payload_hex": "a265746f706963626f6b6b616e63686f725f686173687034353661373362626365666231646566",
+      "message_id": null,
+      "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "anchor_changed"
       ],
       "data": {
-       "topic": "ok",
-       "anchor_hash": "456a73bbcefb1def"
+       "topic": "ok"
       },
       "position": 22
      }
@@ -3309,7 +3390,7 @@
    "id": "N-32",
    "title": "A damaged block does not affect the next one",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue400\ue200\ue202\ue200\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue414\uf0aa\ue238\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001Z",
+   "string": "T\ue000\ue011\ue203\ue000\ue011\ue248\ue301\ue2f1\uf02d\ue5c0\ueca1\ue857\ue66f\ue906\ueb63\ue826\uf16b\uee1c\ue3bd\ue2e0\ue001Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
@@ -3330,7 +3411,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "sequence_gap"
@@ -3349,7 +3430,7 @@
    "id": "N-33",
    "title": "The first block is missing",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue414\uf0aa\ue238\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "string": "T\ue000\ue011\ue248\ue301\ue2f1\uf02d\ue5c0\ueca1\ue857\ue66f\ue906\ueb63\ue826\uf16b\uee1c\ue3bd\ue2e0\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3365,7 +3446,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "sequence_gap"
@@ -3384,7 +3465,7 @@
    "id": "N-34",
    "title": "Blocks of two different messages (a quote)",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue48b\ue502\ue5a6\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\uec1b\ue4c3\uef4e\ue7f6\ue6a7\ued8c\uebd0\uf01f\ue4a3\ued4c\ue7d2\ue5c5\uf1ef\ue4aa\ue20b\ue535\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001",
+   "string": "T\ue000\ue011\ue248\ue300\ue2f1\uf02d\ue5c0\ueca1\ue857\ue66f\ue906\ueb63\ue826\uf16b\ue8fa\ueb2c\uebf0\ue001\ue000\ue011\ue248\ue300\uec1b\ue4c3\uef40\ueca1\ue857\ue66f\ue906\ueb63\ue826\uf16b\ue5a9\uee7a\ue570\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3400,7 +3481,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "mixed_message_id"
@@ -3422,7 +3503,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "a1b2c3d4e5f64a7b8c9d0e1f2a3b4c5d",
+      "message_id": "a1b2c3d4",
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "mixed_message_id"
@@ -3444,7 +3525,7 @@
    "options": {
     "max_blocks": 2
    },
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue27c\ue798\ue35e\ue001\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue201\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue2e3\uea30\ue4c0\ue001\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue202\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue980\ue200\ue200\ue298\uebd8\ue223\ue001",
+   "string": "T\ue000\ue011\ue20b\uf1ff\uf1f0\ue20f\ue3e2\uef3c\ue20b\ue3da\ue50d\uef00\ue001\ue000\ue011\ue20b\uf1ff\uf1f0\ue30f\ue3e2\uef3c\ue207\uec86\uf037\uea00\ue001\ue000\ue011\ue20b\uf1ff\uf1f0\ue40f\ue3e2\uef3c\ue20f\uee12\ueb1d\ue800\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3460,7 +3541,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "",
       "warnings": [
        "unknown_type"
@@ -3479,7 +3560,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "",
       "warnings": [
        "unknown_type"
@@ -3500,13 +3581,14 @@
    "id": "N-36",
    "title": "Extra byte after the zlib data",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue300\ue200\ue200\ue200\uec00\ue200\ue213\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue44f\uf1fc\ue9c5\ue989\uee5b\ueb85\uec92\ue7f9\ue299\uebc9\ue69f\ue2d0\ue219\ue520\ue662\ue200\ue001",
+   "string": "T\ue000\ue011\ue250\ue313\ue989\uee5b\ueb85\uec92\ue7f9\ue299\uebc9\ue69f\ue2d0\ue219\ue520\ue662\ue205\uebd0\ue21a\ue300\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_compression",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3518,13 +3600,14 @@
    "id": "N-37",
    "title": "CBOR integer −2^53, below the allowed range",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uee00\ue200\ue20c\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\uec10\uf062\ue7c3\ue8fe\ue3aa\uec16\ue361\ue5b0\ue21f\uf1ff\uf1ff\uf1ff\uf1ff\ue001",
+   "string": "T\ue000\ue011\ue240\ue30c\uec16\ue361\ue5b0\ue21f\uf1ff\uf1ff\uf1ff\uf1ff\uefbd\uf11e\ue630\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_payload",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3536,13 +3619,14 @@
    "id": "N-38",
    "title": "Invalid UTF-8 in JSON",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue220\ue200\ue200\ue200\ue200\uef00\ue200\ue20d\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98d\ue35d\ueac9\ue220\ue9dd\uee62\ue9b2\ue474\ue8f7\ue269\ue832\ue43a\ue42f\uf122\ue9d0\ue001",
+   "string": "T\ue000\ue011\ue280\ue30d\ue9b2\ue474\ue8f7\ue269\ue832\ue43a\ue42f\uf122\ue9d4\uf180\ued5b\ued00\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_payload",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3554,13 +3638,14 @@
    "id": "N-39",
    "title": "NaN in JSON",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue220\ue200\ue200\ue200\ue200\uef00\ue200\ue20d\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue989\uf068\ue957\uec44\ue2be\ue4e0\ue9b2\ue474\ue8f7\ue269\ue832\ue43a\ue6e6\ue34e\ue9d0\ue001",
+   "string": "T\ue000\ue011\ue280\ue30d\ue9b2\ue474\ue8f7\ue269\ue832\ue43a\ue6e6\ue34e\ue9d0\ue2b5\ue6c5\ue300\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_payload",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3572,13 +3657,14 @@
    "id": "N-40",
    "title": "Repeated key in CBOR, its length written in two forms",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue201\ue600\ue200\ue214\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98f\ue795\ued8e\ue3cf\ue972\uef4c\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b7\uea05\ue946\uf170\ue896\ue562\ue8f6\ued00\ue001",
+   "string": "T\ue000\ue011\ue240\ue314\uec26\ue774\ue8f7\ue269\ue836\ue46f\ue8b7\uea05\ue946\uf170\ue896\ue562\ue8f6\uedc6\uea9d\ue62c\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_payload",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3588,15 +3674,16 @@
   },
   {
    "id": "N-41",
-   "title": "Fragment table: the list ends before payload_length",
+   "title": "Fragment table: extra byte after the list",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue500\ue200\ue200\ue200\ued00\ue200\ue202\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\ue82b\uee33\ue658\ue40e\uf076\ued7e\ue200\ue001",
+   "string": "T\ue000\ue011\ue233\uf1ff\uf1f0\ue6b7\uf05a\uf100\ue260\ueaea\uee80\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_compression",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3606,15 +3693,16 @@
   },
   {
    "id": "N-42",
-   "title": "Fragment table: the last fragment goes beyond payload_length",
+   "title": "Fragment table: the last 4 bits are not zero",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue500\ue200\ue200\ue200\uec00\ue200\ue203\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\ue82b\uee33\ue6ee\ue426\ueb9a\ued7e\ue7af\ue001",
+   "string": "T\ue000\ue011\ue233\uf1ff\uf1f0\ue7b7\uf05a\uf102\uf016\uebdc\ueee2\uee00\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "bad_compression",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -3624,39 +3712,82 @@
   },
   {
    "id": "N-43",
-   "title": "Fragment table: extra byte after the list",
+   "title": "Fragment table: the decompressed data is over the limit (10 bytes in this vector)",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue500\ue200\ue200\ue200\ued00\ue200\ue204\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98e\ue82b\uee33\ue6ee\ue2f8\uee5c\ued7e\ue7af\ue200\ue001",
+   "string": "T\ue000\ue011\ue233\uf1ff\uf1f0\ue5b7\uf05a\uf12c\uf029\uf1da\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_compression",
+      "error": "too_large",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "bad_compression"
+   "options": {
+    "limit_bytes": 10
+   },
+   "checks": "too_large"
   },
   {
    "id": "N-44",
-   "title": "Fragment table: the last 4 bits are not zero",
+   "title": "Two blocks without message_id: each is a message of its own (a quote)",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue500\ue200\ue200\ue200\uee00\ue200\ue205\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\uf186\ue5d3\ue6bc\ue35d\ue8fc\ued7e\ue7af\ue22e\ue300\ue001",
+   "string": "T\ue000\ue011\ue240\ue30a\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b7\ue888\uece7\ued00\ue001\ue000\ue011\ue240\ue30a\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b7\ue888\uece7\ued00\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
-      "status": "error",
-      "error": "bad_compression",
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "mixed_message_id"
+      ],
+      "data": {
+       "topic": "ok"
+      },
+      "position": 1
+     },
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "a165746f706963626f6b",
+      "warnings": [
+       "mixed_message_id"
+      ],
+      "data": {
+       "topic": "ok"
+      },
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "bad_compression"
+   "checks": "mixed_message_id"
   },
   {
    "id": "B-01",
@@ -3678,7 +3809,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "kind": "meeting",
        "start": "2026-12-30T15:00:00+01:00",
@@ -3695,9 +3826,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501002800003c00090100000000000072000000720000000000000000000000000f1e2d3c4b5a46789abcdef012345678bde1746d50ba400ba462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572"
+    "040972a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572550b0114"
    ],
-   "string": "Tomorrow we meet Acme Ltd at 3 PM⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁······⡲···⡲············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⡐⢺⡀⠋⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲",
+   "string": "Tomorrow we meet Acme Ltd at 3 PM⡁⡔⡍⡅⠄⠉⡲⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲⡕⠋⠁⠔",
    "expected": {
     "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
     "blocks": [
@@ -3713,7 +3844,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -3754,15 +3885,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501002800003cffff0000000000000100000001000000000000000000000000000f1e2d3c4b5a46789abcdef01234567829058c737196f1a9000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"
+    "003fffff8002000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff9ea2e98a"
    ],
-   "string": "⡁⡔⡍⡅⠁·⠨··⠼⣿⣿······⠁···⠁·············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠩⠅⢌⡳⡱⢖⣱⢩·⠁⠂⠃⠄⠅⠆⠇⠈⠉⠊⠋⠌⠍⠎⠏⠐⠑⠒⠓⠔⠕⠖⠗⠘⠙⠚⠛⠜⠝⠞⠟⠠⠡⠢⠣⠤⠥⠦⠧⠨⠩⠪⠫⠬⠭⠮⠯⠰⠱⠲⠳⠴⠵⠶⠷⠸⠹⠺⠻⠼⠽⠾⠿⡀⡁⡂⡃⡄⡅⡆⡇⡈⡉⡊⡋⡌⡍⡎⡏⡐⡑⡒⡓⡔⡕⡖⡗⡘⡙⡚⡛⡜⡝⡞⡟⡠⡡⡢⡣⡤⡥⡦⡧⡨⡩⡪⡫⡬⡭⡮⡯⡰⡱⡲⡳⡴⡵⡶⡷⡸⡹⡺⡻⡼⡽⡾⡿⢀⢁⢂⢃⢄⢅⢆⢇⢈⢉⢊⢋⢌⢍⢎⢏⢐⢑⢒⢓⢔⢕⢖⢗⢘⢙⢚⢛⢜⢝⢞⢟⢠⢡⢢⢣⢤⢥⢦⢧⢨⢩⢪⢫⢬⢭⢮⢯⢰⢱⢲⢳⢴⢵⢶⢷⢸⢹⢺⢻⢼⢽⢾⢿⣀⣁⣂⣃⣄⣅⣆⣇⣈⣉⣊⣋⣌⣍⣎⣏⣐⣑⣒⣓⣔⣕⣖⣗⣘⣙⣚⣛⣜⣝⣞⣟⣠⣡⣢⣣⣤⣥⣦⣧⣨⣩⣪⣫⣬⣭⣮⣯⣰⣱⣲⣳⣴⣵⣶⣷⣸⣹⣺⣻⣼⣽⣾⣿",
+   "string": "⡁⡔⡍⡅·⠿⣿⣿⢀⠂·⠁⠂⠃⠄⠅⠆⠇⠈⠉⠊⠋⠌⠍⠎⠏⠐⠑⠒⠓⠔⠕⠖⠗⠘⠙⠚⠛⠜⠝⠞⠟⠠⠡⠢⠣⠤⠥⠦⠧⠨⠩⠪⠫⠬⠭⠮⠯⠰⠱⠲⠳⠴⠵⠶⠷⠸⠹⠺⠻⠼⠽⠾⠿⡀⡁⡂⡃⡄⡅⡆⡇⡈⡉⡊⡋⡌⡍⡎⡏⡐⡑⡒⡓⡔⡕⡖⡗⡘⡙⡚⡛⡜⡝⡞⡟⡠⡡⡢⡣⡤⡥⡦⡧⡨⡩⡪⡫⡬⡭⡮⡯⡰⡱⡲⡳⡴⡵⡶⡷⡸⡹⡺⡻⡼⡽⡾⡿⢀⢁⢂⢃⢄⢅⢆⢇⢈⢉⢊⢋⢌⢍⢎⢏⢐⢑⢒⢓⢔⢕⢖⢗⢘⢙⢚⢛⢜⢝⢞⢟⢠⢡⢢⢣⢤⢥⢦⢧⢨⢩⢪⢫⢬⢭⢮⢯⢰⢱⢲⢳⢴⢵⢶⢷⢸⢹⢺⢻⢼⢽⢾⢿⣀⣁⣂⣃⣄⣅⣆⣇⣈⣉⣊⣋⣌⣍⣎⣏⣐⣑⣒⣓⣔⣕⣖⣗⣘⣙⣚⣛⣜⣝⣞⣟⣠⣡⣢⣣⣤⣥⣦⣧⣨⣩⣪⣫⣬⣭⣮⣯⣰⣱⣲⣳⣴⣵⣶⣷⣸⣹⣺⣻⣼⣽⣾⣿⢞⢢⣩⢊",
    "expected": {
     "base_text": "",
     "blocks": [
@@ -3778,7 +3909,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
       "warnings": [
        "unknown_type"
@@ -3809,15 +3940,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "000100"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501002800003cffff0000000000000003000000030000000000000000000000000f1e2d3c4b5a46789abcdef012345678e65ae853aadbcabe000100"
+    "003fffff030001001e07f83d"
    ],
-   "string": "Before⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠃···⠃············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣦⡚⣨⡓⢪⣛⣊⢾·⠁··⠃After",
+   "string": "Before⡁⡔⡍⡅·⠿⣿⣿⠃·⠁·⠞⠇⣸⠽·⠃After",
    "expected": {
     "base_text": "Before·⠃After",
     "blocks": [
@@ -3833,7 +3964,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "000100",
       "warnings": [
        "unknown_type"
@@ -3846,7 +3977,7 @@
   },
   {
    "id": "B-04",
-   "title": "Letters ATME inside the payload",
+   "title": "Start of a block ⡁⡔⡍⡅ (letters ATME) inside the payload",
    "mode": "encode_decode",
    "input": {
     "alphabet": "B8",
@@ -3864,7 +3995,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "data": {
        "topic": "ATME and ATME"
       }
@@ -3872,9 +4003,9 @@
     ]
    },
    "frames_hex": [
-    "41544d4501002800003c00010100000000000015000000150000000000000000000000000f1e2d3c4b5a46789abcdef012345678311b7806bf6b4c53a165746f7069636d41544d4520616e642041544d45"
+    "040115a165746f7069636d41544d4520616e642041544d45c3d5bea7"
    ],
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠕···⠕············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠱⠛⡸⠆⢿⡫⡌⡓⢡⡥⡴⡯⡰⡩⡣⡭⡁⡔⡍⡅⠠⡡⡮⡤⠠⡁⡔⡍⡅",
+   "string": "T⡁⡔⡍⡅⠄⠁⠕⢡⡥⡴⡯⡰⡩⡣⡭⡁⡔⡍⡅⠠⡡⡮⡤⠠⡁⡔⡍⡅⣃⣕⢾⢧",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3890,7 +4021,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165746f7069636d41544d4520616e642041544d45",
       "warnings": [],
       "data": {
@@ -3922,15 +4053,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "01"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501002800003cffff0000000000000001000000010000000000000000000000000f1e2d3c4b5a46789abcdef012345678a505df1b1bee34ef01"
+    "003fffff01019c32bd3f"
    ],
-   "string": "x\ue002⡁⡔⡍⡅\ue002\ue002\ue002⡁⡔⡍⡅y⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠁···⠁············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢥⠅⣟⠛⠛⣮⠴⣯⠁",
+   "string": "x\ue002⡁⡔⡍⡅\ue002\ue002\ue002⡁⡔⡍⡅y⡁⡔⡍⡅·⠿⣿⣿⠁⠁⢜⠲⢽⠿",
    "expected": {
     "base_text": "x⡁⡔⡍⡅\ue002⡁⡔⡍⡅y",
     "blocks": [
@@ -3946,7 +4077,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "01",
       "warnings": [
        "unknown_type"
@@ -3977,15 +4108,15 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "01"
      }
     ]
    },
    "frames_hex": [
-    "41544d4501000c00003cffff0000000000000001000000010000000000000000000000000f1e2d3c4b5a46789abcdef012345678a505df1b3ae03d5201"
+    "003fffff01019c32bd3f"
    ],
-   "string": "\ue002⡁⡔⡍⡅\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5cf\uf1ff\ue200\ue200\ue200\ue200\ue200\ue300\ue200\ue201\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue98a\ue705\ueff1\ued3a\uf003\uef52\ue210\ue001",
+   "string": "\ue002⡁⡔⡍⡅\ue000\ue011\ue203\uf1ff\uf1f0\ue301\uebc3\ue4bd\ue5f0\ue001",
    "expected": {
     "base_text": "⡁⡔⡍⡅",
     "blocks": [
@@ -4001,7 +4132,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "01",
       "warnings": [
        "unknown_type"
@@ -4016,7 +4147,7 @@
    "id": "B-07",
    "title": "A12 and B8 blocks in a row",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue615\ue64d\ue650\ue300\ue2c0\ue200\ue5c0\ue201\ue210\ue200\ue200\ue200\ue200\uec00\ue200\ue20a\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue200\ue2f1\uf02d\ue5c4\ued5a\ue667\uea9a\uedcd\uf0f0\ue323\ue656\ue982\ue5c5\uf1ef\ue48b\ue502\ue5a6\uec16\ue774\ue8f7\ue269\ue836\ue46f\ue8b0\ue001⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "string": "T\ue000\ue011\ue248\ue300\ue2f1\uf02d\ue5c0\ueca1\ue857\ue66f\ue906\ueb63\ue826\uf16b\ue8fa\ueb2c\uebf0\ue001⡁⡔⡍⡅⠄⢁⠁⠏⠞⠭⠼⠊⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⣁⣁⢽⠎Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
@@ -4032,7 +4163,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a165746f706963626f6b",
       "warnings": [],
       "data": {
@@ -4052,7 +4183,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a165746f706963626f6b",
       "warnings": [],
       "data": {
@@ -4069,7 +4200,7 @@
    "id": "B-08",
    "title": "Line breaks and spaces inside the block",
    "mode": "decode_only",
-   "string": "T\n⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊\r\n···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴ ⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫\nZ",
+   "string": "T\n⡁⡔⡍⡅⠄\r\n⠁⠊⢡⡥ ⡴⡯⡰⡩⡣⡢⡯⡫⡶⢈⢮⡻\nZ",
    "expected": {
     "base_text": "T\n\nZ",
     "blocks": [
@@ -4085,7 +4216,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165746f706963626f6b",
       "warnings": [],
       "data": {
@@ -4102,13 +4233,14 @@
    "id": "B-09",
    "title": "Cut inside the header",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼",
+   "string": "T⡁⡔⡍⡅⠄⠁",
    "expected": {
     "base_text": "T",
     "blocks": [
      {
       "status": "error",
       "error": "truncated",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -4118,15 +4250,16 @@
   },
   {
    "id": "B-10",
-   "title": "Cut inside the payload",
+   "title": "Cut inside the checksum",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯Z",
+   "string": "T⡁⡔⡍⡅⠄⠁⠊⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⡶⢈⢮Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
      {
       "status": "error",
       "error": "truncated",
+      "flags": 0,
       "position": 1
      }
     ],
@@ -4138,49 +4271,52 @@
    "id": "B-11",
    "title": "Damaged header sign",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡊⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "string": "T⡁⡔⡍⡅⠄⠃⠊⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⡶⢈⢮⡻Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_header_crc",
+      "error": "bad_crc",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "bad_header_crc"
+   "checks": "bad_crc"
   },
   {
    "id": "B-12",
    "title": "Damaged payload sign",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡪Z",
+   "string": "T⡁⡔⡍⡅⠄⠁⠊⢡⡥⡵⡯⡰⡩⡣⡢⡯⡫⡶⢈⢮⡻Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_payload_crc",
+      "error": "bad_crc",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "bad_payload_crc"
+   "checks": "bad_crc"
   },
   {
    "id": "B-13",
-   "title": "Cut header, directly followed by an intact block",
+   "title": "Block cut inside the payload, directly followed by an intact block",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊······⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "string": "T⡁⡔⡍⡅⠄⠁⠊⢡⡥⡴⡯⡰⡁⡔⡍⡅⠄⢁⠁⠏⠞⠭⠼⠊⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⣁⣁⢽⠎Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_header_crc",
+      "error": "bad_crc",
+      "flags": 0,
       "position": 1
      },
      {
@@ -4195,7 +4331,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "sequence_gap"
@@ -4208,19 +4344,20 @@
     ],
     "stray_service": []
    },
-   "checks": "bad_header_crc"
+   "checks": "bad_crc"
   },
   {
    "id": "B-14",
    "title": "Lost payload sign, directly followed by an intact block",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁······⡲···⡲············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⡐⢺⡀⠋⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⠵⣤⢩⢅⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "string": "T⡁⡔⡍⡅⠄⠉⡲⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲⡕⠋⠁⠔⡁⡔⡍⡅⠄⢁⠁⠏⠞⠭⠼⠊⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⣁⣁⢽⠎Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
      {
       "status": "error",
-      "error": "bad_payload_crc",
+      "error": "bad_crc",
+      "flags": 0,
       "position": 1
      },
      {
@@ -4235,7 +4372,7 @@
        "length": 0
       },
       "sequence_no": 1,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": "0f1e2d3c",
       "payload_hex": "a165746f706963626f6b",
       "warnings": [
        "sequence_gap"
@@ -4248,37 +4385,39 @@
     ],
     "stray_service": []
    },
-   "checks": "bad_payload_crc"
+   "checks": "bad_crc"
   },
   {
    "id": "B-15",
-   "title": "alphabet_id = 0x0C in a Braille block",
+   "title": "The length became smaller: the whole row of signs belongs to the block",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁·⠌··⠼⣿⣿·······⠂···⠂············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣩⣿⣉⣐⡂⠩⠌⡋⢫⣍Z",
+   "string": "T⡁⡔⡍⡅⠄⠁⠈⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⡶⢈⢮⡻Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
      {
       "status": "error",
-      "error": "alphabet_mismatch",
+      "error": "bad_crc",
+      "flags": 0,
       "position": 1
      }
     ],
     "stray_service": []
    },
-   "checks": "alphabet_mismatch"
+   "checks": "bad_crc"
   },
   {
    "id": "B-16",
    "title": "The channel removed every “·”",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁⠨⠼⠁⠁⠊⠊⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫Z",
+   "string": "T⡁⡔⡍⡅⡀⠿⣿⣿⠄⠁⠂⠈⣈⠚⡟Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
      {
       "status": "error",
       "error": "truncated",
+      "flags": 1,
       "position": 1
      }
     ],
@@ -4290,9 +4429,9 @@
    "id": "B-17",
    "title": "Damaged start of the block: it stays in the text",
    "mode": "decode_only",
-   "string": "T⡀⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
+   "string": "T⡀⡔⡍⡅⠄⠁⠊⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⡶⢈⢮⡻",
    "expected": {
-    "base_text": "T⡀⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
+    "base_text": "T⡀⡔⡍⡅⠄⠁⠊⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⡶⢈⢮⡻",
     "blocks": [],
     "stray_service": []
    },
@@ -4305,7 +4444,7 @@
    "options": {
     "max_blocks": 1
    },
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠂···⠂···········⠁⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣩⣿⣉⣐⣼⣽⢆⡨⢫⣍⡁⡔⡍⡅⠁·⠨··⠼⣿⣿·······⠂···⠂···········⠂⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⣩⣿⣉⣐⢇⣣⠄⢋⢫⣍Z",
+   "string": "T⡁⡔⡍⡅⠄⠁⠊⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫⡶⢈⢮⡻⡁⡔⡍⡅·⢿⣿⣿⠁⠏⠞⠭⠼⠂⢫⣍⠴⢞⠧⠄⡁⡔⡍⡅·⢿⣿⣿⠂⠏⠞⠭⠼⠂⢫⣍⢺⠑⠠⣧Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
@@ -4321,7 +4460,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a165746f706963626f6b",
       "warnings": [],
       "data": {
@@ -4343,13 +4482,14 @@
    "id": "B-19",
    "title": "U+2800 instead of “·”: not in the alphabet, the block is cut",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁⠀⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
+   "string": "T⡁⡔⡍⡅⡀⠿⣿⣿⠄⠀⠁·⠂⠈⣈⠚⡟",
    "expected": {
-    "base_text": "T⠀⠨··⠼·⠁⠁······⠊···⠊············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⠣⣅⣾⣲⢪⠾⠪⠛⢡⡥⡴⡯⡰⡩⡣⡢⡯⡫",
+    "base_text": "T⠀⠁·⠂⠈⣈⠚⡟",
     "blocks": [
      {
       "status": "error",
       "error": "truncated",
+      "flags": 1,
       "position": 1
      }
     ],
@@ -4361,7 +4501,7 @@
    "id": "B-20",
    "title": "Fragment table in a Braille block",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁⠃·····⡲···⠻············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⠒⡗⡈⡦⠊⡌⡉⠇⠚⣸⠄⠮⣻⣹⣰⡳⣡⡐⡡⣊⠽⡫⣒⢏⣳⢣⠊⠘⢥⡊⠞⢬⢉⢉⣣⣠⢁⠊⠼⡃⠆⡠⡃⠂⣚⠑⢦⡼⡄⣅⢠⡲⠆⣜⢣⠆⢌⡺⣷⢮⢨⠇⠠Z",
+   "string": "T⡁⡔⡍⡅⠇⠉⠻⠊⡌⡉⠇⠚⣸⠄⠮⣻⣹⣰⡳⣡⡐⡡⣊⠽⡫⣒⢏⣳⢣⠊⠘⢥⡊⠞⢬⢉⢉⣣⣠⢁⠊⠼⡃⠆⡠⡃⠂⣚⠑⢦⡼⡄⣅⢠⡲⠆⣜⢣⠆⢌⡺⣷⢮⢨⠇⠠⣒⢻⡎⠧Z",
    "expected": {
     "base_text": "TZ",
     "blocks": [
@@ -4377,7 +4517,7 @@
        "length": 0
       },
       "sequence_no": 0,
-      "message_id": "0f1e2d3c4b5a46789abcdef012345678",
+      "message_id": null,
       "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
       "warnings": [],
       "data": {
@@ -4398,249 +4538,348 @@
     "stray_service": []
    },
    "checks": "ok"
+  },
+  {
+   "id": "B-21",
+   "title": "“·” and Braille text after a block with an unknown compression stay in the text",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠂⠿⣿⣿⠂⢫⣍⡀⠜⢵⠓·⠃Z",
+   "expected": {
+    "base_text": "T·⠃Z",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "unsupported_compression",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "unsupported_compression"
   }
  ],
  "length_matrix": {
-  "rule": "payload[i] = (i*31+7) mod 256; metadata_type 0xFFFF, raw, compression 0, anchor 0/0/0, sequence_no 0, message_id 0f1e2d3c4b5a46789abcdef012345678",
+  "rule": "payload[i] = (i*31+7) mod 256; metadata_type 0xFFFF, raw, compression 0, flags 0, anchor 0, a single block",
   "rows": [
    {
     "payload_length": 0,
     "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "A8": {
-     "code_points": 63,
-     "string_utf8_sha256": "cbb9517ae25c22f7a7d8305b7acead3e4e12700060cffadaf24918a6472d7c1b"
+     "code_points": 12,
+     "string_utf8_sha256": "8b5f4cb714f82dbc5215e0810860c4c55ec76ccd2389469e497e19b1d99b7956"
     },
     "A12": {
-     "code_points": 43,
-     "string_utf8_sha256": "b31eb60e42a1dde2be3d9f0d91d5d72670a4319f47f26556715c1de9d0147825"
+     "code_points": 9,
+     "string_utf8_sha256": "6ad7016070029cd26409a24bf8659256d2b3a8aa55fc38baa602808e2ab068e7"
     },
     "A15": {
-     "code_points": 35,
-     "string_utf8_sha256": "bc6ee214a57177a1b19b701d3a1fe4b08b0b964fac0ff7f4dca094adfd75c97b"
+     "code_points": 8,
+     "string_utf8_sha256": "a5c00b67092fae414f5071ba791276a096ad37f827848949199682e4b747d685"
     },
     "B8": {
-     "code_points": 60,
-     "string_utf8_sha256": "4b29cda3874ac10fb93b5a6f5749f36448f56e26a4574035934d1f9d3873c0b7"
+     "code_points": 13,
+     "string_utf8_sha256": "1d1915ffac1aafccf737ff0b65fc3105920c1f82570cffa92dd867cdad108982"
     }
    },
    {
     "payload_length": 1,
     "payload_sha256": "ca358758f6d27e6cf45272937977a748fd88391db679ceda7dc7bf1f005ee879",
     "A8": {
-     "code_points": 64,
-     "string_utf8_sha256": "26fd7fc4a745f11b642ad42308cf33ca74521ef819ae390173572aa81837fb9c"
+     "code_points": 13,
+     "string_utf8_sha256": "67dd3ba37c646f1e4b48df7514eb4266db633a219507d1c3307eaca4353cd32d"
     },
     "A12": {
-     "code_points": 44,
-     "string_utf8_sha256": "14ee9412aa2f7ba88c1acfe78ed1d7ce4912b4ed249d404387353b54d269d911"
+     "code_points": 10,
+     "string_utf8_sha256": "5d5b1dba847ff2020252bd25f2bc1662581ce3b4f4f3adbe872bc6d95f8ed9b1"
     },
     "A15": {
-     "code_points": 36,
-     "string_utf8_sha256": "845f1d3e550bd797ecdef983288940447cda5cfff65f92d34862028d0decb957"
+     "code_points": 9,
+     "string_utf8_sha256": "1a71e02ce142b5a76135d3dcfa51c5ec76993682b8557e6550bec1617d695031"
     },
     "B8": {
-     "code_points": 61,
-     "string_utf8_sha256": "bb1820b2a0c9c95a032af67ad34bba5ac48e55ac9c418626a1b3d150e9431e80"
+     "code_points": 14,
+     "string_utf8_sha256": "818b0ae511517e87ec7274a6d9f574973c8745215a5758aea8855387f6916556"
     }
    },
    {
     "payload_length": 2,
     "payload_sha256": "140d811b81973993df99b8b1742b383ab83f6f52bf7af850812e7bba02ff11da",
     "A8": {
-     "code_points": 65,
-     "string_utf8_sha256": "e0ee2df3e05f594e59b3d635391c2db0b084661450136e22c83dffed379d57d2"
+     "code_points": 14,
+     "string_utf8_sha256": "1d0a4d3af65aac611ed6b2f5f46897dd1aa08485a296119ff4714aebcdd976b2"
     },
     "A12": {
-     "code_points": 45,
-     "string_utf8_sha256": "70c32c9b58d9a5d4f8de78ce6f2b506b5c0edb068211f555e407f16e8287da4e"
+     "code_points": 11,
+     "string_utf8_sha256": "e5e2dbd5864b79d9b5914ba14b9401bfe9c4d0118462673b71e0ec4cd402f12b"
     },
     "A15": {
-     "code_points": 37,
-     "string_utf8_sha256": "3842ad187c916ffe41bb0bb864b2e2bc993ddb939224dbfca87f6dd928e3ac56"
+     "code_points": 9,
+     "string_utf8_sha256": "a1fbd93558e3a25440c23d7a13b6396fde692b67a1ecf08237ca1f53a1073b48"
     },
     "B8": {
-     "code_points": 62,
-     "string_utf8_sha256": "0b21924b8bc3513e88f2ff09823bf391ac8838c7245e8dcb2d78adf67afceec0"
+     "code_points": 15,
+     "string_utf8_sha256": "1d59cc1498b7f669af701bccb860c0a4a68a46267cbf24cda0150b3421541c84"
     }
    },
    {
     "payload_length": 3,
     "payload_sha256": "647674a296197442f518bcca323ec605dd8d098b2d4f22ee1fdcdd2bb753a189",
     "A8": {
-     "code_points": 66,
-     "string_utf8_sha256": "79ccec503a4802a5cc914ccd594bb4134cb0ee260a1091ffab872aec8c9dbd0f"
+     "code_points": 15,
+     "string_utf8_sha256": "d470c2fae23b0040fa8ce24538e8760316e846d2b04e2eb7f3361907caccee27"
     },
     "A12": {
-     "code_points": 45,
-     "string_utf8_sha256": "5eab71718ff00bf23ca329e971441e6d74adf5867159666e3d2acadc761a6ed7"
+     "code_points": 11,
+     "string_utf8_sha256": "7b425bbce9b10769bcb8f5c550acc37e3cb4541c26e516ce16c55355ebfada33"
     },
     "A15": {
-     "code_points": 37,
-     "string_utf8_sha256": "1dc8b8448cb155b7a335289978dfc626e235279a4f8e577d75e823bc0e95e355"
+     "code_points": 10,
+     "string_utf8_sha256": "304baa6e1b3e46cdb9e73fda26f08a57b6675f4587a21fdeeec5838a6c0a400c"
     },
     "B8": {
-     "code_points": 63,
-     "string_utf8_sha256": "193e34355354fe46da12cde8c3d10374746f7ceeb5bd681636437cc30f4db2b5"
+     "code_points": 16,
+     "string_utf8_sha256": "c76d08eba3fbfd3b03d8a5ca991222db9a920d6be3e64e5707f150888d211ab5"
     }
    },
    {
     "payload_length": 7,
     "payload_sha256": "13ce3403bf0ec804d44556f2fce6a75e4117680fb8791e7bc631bb7ef0d13550",
     "A8": {
-     "code_points": 70,
-     "string_utf8_sha256": "5236f29702a02ed972f08c168fc5f8383e19abd4351ab24b9c068174241b780a"
+     "code_points": 19,
+     "string_utf8_sha256": "f6287a6d11c216c9f12d0181b4c7b3dfd6b0ba7e422665ca1b1aae8bc6271a5a"
     },
     "A12": {
-     "code_points": 48,
-     "string_utf8_sha256": "1b0c07bb34a1e7f211001a0a1e494a52f7f68f65d693b7f523f996543b0076aa"
+     "code_points": 14,
+     "string_utf8_sha256": "025743ba679308153286e9ff49b1323f7556a9cac9d14e4b18eca8cac80500f0"
     },
     "A15": {
-     "code_points": 39,
-     "string_utf8_sha256": "ad960a960c78d141e8d4e1ac5bed766f265cfc9ac3f5d9bfed99074d7dd0ec5f"
+     "code_points": 12,
+     "string_utf8_sha256": "c8bc5d3d69c53ba9e880a9a9ca762f55b0e9756da2ebb516a4d829c91f0b936f"
     },
     "B8": {
-     "code_points": 67,
-     "string_utf8_sha256": "deb4efd565383570f03ca70209697c6831e26617e4ba874a09677d2d8a41f34e"
+     "code_points": 20,
+     "string_utf8_sha256": "e261fef3e2fd061c735362aa44d0198e4e6cb882eade32d8c2d16e872ddf45e4"
     }
    },
    {
     "payload_length": 8,
     "payload_sha256": "4fb900ca3f5832fcc475b79bf07217bf0edfe9d39ea10f5cf624246ff68b47de",
     "A8": {
-     "code_points": 71,
-     "string_utf8_sha256": "560c8c421bff6a75e19e9b371ddd295fd623b6a4debe44c5564545e44e026314"
+     "code_points": 20,
+     "string_utf8_sha256": "33bab3d92467c3dfa26bdad87e377f5db0de8ecd528d745444cac0ee8f57ce9d"
     },
     "A12": {
-     "code_points": 49,
-     "string_utf8_sha256": "9a9be6d166172e79f09393ac1cd05ad555f298db65e0d7fc9d1b1d3451c4d8c1"
+     "code_points": 15,
+     "string_utf8_sha256": "07a6d622da7721096404a2bdbb2a101750a183478d2f11ce7dead9cd7f11b9fb"
     },
     "A15": {
-     "code_points": 40,
-     "string_utf8_sha256": "b09f918bef6a87ed521b73ffff18ae39fa433982a98758c548c06d6740792a77"
+     "code_points": 13,
+     "string_utf8_sha256": "e356cc3ee009726b2af0e9cbc702ebed5a4a8c98776bfb96d041dd39f73d6f85"
     },
     "B8": {
-     "code_points": 68,
-     "string_utf8_sha256": "4e3f20bac4f74f77e2d68ba506c64b706973c85f09b38c225c29c26275f1217f"
+     "code_points": 21,
+     "string_utf8_sha256": "23cbdab5bd0a87e79cfbddcbdb461f0d5acf36cf31a8d6a27ec450dee3897927"
     }
    },
    {
     "payload_length": 15,
     "payload_sha256": "45d2755c5c700f214e3422972d36e5de4416645f498926ac719fae09605c09f4",
     "A8": {
-     "code_points": 78,
-     "string_utf8_sha256": "65843339a30787b2d5c5e9992534d02e61c3b3ad66afac3c32bf6f41204af663"
+     "code_points": 27,
+     "string_utf8_sha256": "3a1e2d2e8b465b93fdb6c3077b3e3ecaf178653bf2f3a0368b215dd3be10ca3a"
     },
     "A12": {
-     "code_points": 53,
-     "string_utf8_sha256": "f23828b2f3398389c7f458b7c24eeea6cb95b56286fa2218dc4582a9bd79d29e"
+     "code_points": 19,
+     "string_utf8_sha256": "0a7b310719dd73545a03edc4cec6918e537a7f55894a01b075451b141a605d52"
     },
     "A15": {
-     "code_points": 43,
-     "string_utf8_sha256": "3b6ac316cfcb05230ca04ad9767ec50e821d02bb7879848a0e63fea93adcbefc"
+     "code_points": 16,
+     "string_utf8_sha256": "ed0c12f3adfdfc81578c50bfd7ada8b6d6c30aa04676694c315acbda516aa0dc"
     },
     "B8": {
-     "code_points": 75,
-     "string_utf8_sha256": "c47f21a5f62aac0a50f9ad23fb1552b168b7a9d729ea20f17112cd8f4b43d6a8"
+     "code_points": 28,
+     "string_utf8_sha256": "0f4e252e76b9c93e7c0ecca840bf74d1b136e5da7f3291c0c208b64e8b43979f"
     }
    },
    {
     "payload_length": 16,
     "payload_sha256": "f087c7ff57988205ab8885ecbfca8a77c96e91b213bdaba91143fbcd62997713",
     "A8": {
-     "code_points": 79,
-     "string_utf8_sha256": "4859606ccea76620e25e5fc60fd066138d420f52d3a3f2befe4d51aa6cc6a486"
+     "code_points": 28,
+     "string_utf8_sha256": "65c881f3ff9cd55644fca6d07b79380b5ec482cf3716356a313c760227077ebe"
     },
     "A12": {
-     "code_points": 54,
-     "string_utf8_sha256": "286a227b3fd00062d34e4d276b1299ecbbd72578593a641601f3f642449081a0"
+     "code_points": 20,
+     "string_utf8_sha256": "5d83ec6be0d0963c8f5ff895bd129f360c8586c067495298ef23e88cd9e2f02a"
     },
     "A15": {
-     "code_points": 44,
-     "string_utf8_sha256": "fdefc53d0953ce6deca6fafc75abcdc72504ad37241dad773df31a1d533c93d6"
+     "code_points": 17,
+     "string_utf8_sha256": "ca564108383dd476a2e9119604d51cdf12b2896d0e1c48bf168a8a91fabcb838"
     },
     "B8": {
+     "code_points": 29,
+     "string_utf8_sha256": "08c06ec12f84d9dfbf004e7233b9634c171317f87a0e0aa307a259986ddb8e98"
+    }
+   },
+   {
+    "payload_length": 127,
+    "payload_sha256": "192409cd280e14b743642ad1343fbd3e82d9305de72c078117745a679210cc3d",
+    "A8": {
+     "code_points": 139,
+     "string_utf8_sha256": "d8ccc3587c3840687497fd1b310a883dc7fc27641fd822ce0119f136102bbd69"
+    },
+    "A12": {
+     "code_points": 94,
+     "string_utf8_sha256": "6ef53ae98165d37057e7c72c377682b2970de882b9118e73530cb271923dd505"
+    },
+    "A15": {
      "code_points": 76,
-     "string_utf8_sha256": "2135bcdeea0e9211407002f9cedbb2ef4c888197f48f7365c42a0244b3cf8b5a"
+     "string_utf8_sha256": "37c26b26f2f5efb4c11d7d8470aa486055002c4a4ffbe6b3848a00f4d317f5f2"
+    },
+    "B8": {
+     "code_points": 140,
+     "string_utf8_sha256": "672eee0a5a27aeeb22ed9f92b198087c026a63f77024b7c42d19189ab594303e"
+    }
+   },
+   {
+    "payload_length": 128,
+    "payload_sha256": "cc548ca2dec1f6fe4f58b2e27aa9c7521607df1130d140b55a4dad0665302356",
+    "A8": {
+     "code_points": 141,
+     "string_utf8_sha256": "ff2e476c163fa620378bdd55c101988cd4d54d1a76ed950bc161177b72804dee"
+    },
+    "A12": {
+     "code_points": 95,
+     "string_utf8_sha256": "e6350e39629563aac2c39526bf6651e9360905ba5963e94996c27dfaaedc55f4"
+    },
+    "A15": {
+     "code_points": 77,
+     "string_utf8_sha256": "0b63420547a5cf3c4810edf5f44ac4752210ebfa641f2018f0419cfb6cf37ba0"
+    },
+    "B8": {
+     "code_points": 142,
+     "string_utf8_sha256": "b08bf160424ab89f3118c3bacf49bd3631af7e8842ff7e4c4fb0bb124329f202"
     }
    },
    {
     "payload_length": 255,
     "payload_sha256": "c9241bc45a34a7e4028b10346f6edc6336c11c4e2484dff4e4cff74a003b6da1",
     "A8": {
-     "code_points": 318,
-     "string_utf8_sha256": "a4bb1a8a8321f6a5bc898bcf7c06757db5e1bad6a4ec6c5608bc54386d2732c0"
+     "code_points": 268,
+     "string_utf8_sha256": "e95220bec2f315a5c2c1fe62e0df4da8a8bc8380769daaeb31059657558c7a6c"
     },
     "A12": {
-     "code_points": 213,
-     "string_utf8_sha256": "cd3fb9a88d187318002e496853854dcd4230c10461aec33184ab5ee78ec8bf6a"
+     "code_points": 180,
+     "string_utf8_sha256": "4004e094281d28747e50d3e5858c0de1881ef69ffdac7d2ff3dda037374877cb"
     },
     "A15": {
-     "code_points": 171,
-     "string_utf8_sha256": "5a592620a6842bc78775da1b8eb3dd14d1237e49800c453298f22d60a982aedc"
+     "code_points": 145,
+     "string_utf8_sha256": "51186f8a08121341e1670bd78a4741d3ce66b1f7624f6bff329e095d85352fdb"
     },
     "B8": {
-     "code_points": 315,
-     "string_utf8_sha256": "fa075f6e48ca3b1ae97c6595db7a48336477b29eb9e98a05d045e4b1c92e34f7"
+     "code_points": 269,
+     "string_utf8_sha256": "648138b6a1b629fd2fb1c68a75aff5f9cc858f607434a20e04740bd46d6db230"
     }
    },
    {
     "payload_length": 256,
     "payload_sha256": "c8c6e02d597fa6c407a5fec30c981c7bbad08972240eea89841b8f37e2fbf32c",
     "A8": {
-     "code_points": 319,
-     "string_utf8_sha256": "bf9eaf4932e08e0da550b950bfa6737c5ac448d23e693a953c63aba19c11b546"
+     "code_points": 269,
+     "string_utf8_sha256": "6a995f22ef93e2d30b7c6ed571cc674afa54bb56feaf4b480c581d6f4dd33923"
     },
     "A12": {
-     "code_points": 214,
-     "string_utf8_sha256": "bdb60810eb147c4f524ec28972308ceae073c490d9167d50cc6260e448e3350f"
+     "code_points": 181,
+     "string_utf8_sha256": "87e11d861163c2c6ab1c7452fc2add169eaf21883e380bf7137b3266c7c00e51"
     },
     "A15": {
-     "code_points": 172,
-     "string_utf8_sha256": "6eff74ac7314a8dfca027093bcf8567763b4b48d1696635eaca2164cf845b9e1"
+     "code_points": 145,
+     "string_utf8_sha256": "4c55e9b0c23a1bbb3aa0e81b9f667fd914e8e09eb7d39dae5a1d9dd91a458a12"
     },
     "B8": {
-     "code_points": 316,
-     "string_utf8_sha256": "f3692c42be9591094a84471ae99014c4f02fca9da4b4a4ad83d1fcce8c4746c8"
+     "code_points": 270,
+     "string_utf8_sha256": "51ba926fe77a2baf9e54bdc84448aed2efc6ef83dda0e904a512e902cbde09ae"
     }
    },
    {
     "payload_length": 1024,
     "payload_sha256": "8d7e566766f6bd1bb4cac87cadfde681197f9243f4d2692a0fd12674092212a7",
     "A8": {
-     "code_points": 1087,
-     "string_utf8_sha256": "e7723f5349f9e04dd54f081474df08499d30b089d435476104b78d610ca6d99b"
+     "code_points": 1037,
+     "string_utf8_sha256": "76ebb82ec44fcddf2a6de9f7f0a43a46a4f7181eb45416bd0377f75627ad515b"
     },
     "A12": {
-     "code_points": 726,
-     "string_utf8_sha256": "c2802cbd014c4cf58ea5cfb0349c6ef534cb84c3cf8c66b8f1b04b27cd458687"
+     "code_points": 693,
+     "string_utf8_sha256": "e54a4603efefb4da862d9b9645d58d24628e17f48d1ba432a2a159874b9288f2"
     },
     "A15": {
-     "code_points": 582,
-     "string_utf8_sha256": "7366944df4f356cc2abb5e8845dc47d46b37c183179e98197eca72c06abed6aa"
+     "code_points": 555,
+     "string_utf8_sha256": "495a42230b2256d50e811f39aa73f969616f08f26957635fb45ef1701a255e09"
     },
     "B8": {
-     "code_points": 1084,
-     "string_utf8_sha256": "3ee53a1c2c475e03c9e9ca1afe86e724a771ef7210b9f7bb7c7f6e5716ad1f9d"
+     "code_points": 1038,
+     "string_utf8_sha256": "0d8da173a116399a0442ce3ffbf965581e7f07c57a8d0e46b7c6c29039144147"
+    }
+   },
+   {
+    "payload_length": 16383,
+    "payload_sha256": "4ec02ea4d34056322abca5e9c6ae6ee3c9cfe8a87e5fa40d74ec98e23ca8fd73",
+    "A8": {
+     "code_points": 16396,
+     "string_utf8_sha256": "90b700925800da916e79ce89c4b7f30eb33ce83b7c9b51994a4706a043b85fae"
+    },
+    "A12": {
+     "code_points": 10932,
+     "string_utf8_sha256": "f619a65997721620ae6b6c1ba564b7f8f859f609dff869b0bd56211b80d9deae"
+    },
+    "A15": {
+     "code_points": 8746,
+     "string_utf8_sha256": "1e059fcea9008cf8417cb6c02e2fa90c272973e6f12cc72aa891bf926fc3175e"
+    },
+    "B8": {
+     "code_points": 16397,
+     "string_utf8_sha256": "58c794e96cee3a5302f3c6b577c6b753fcb83df315423277b47dbe34b905edeb"
+    }
+   },
+   {
+    "payload_length": 16384,
+    "payload_sha256": "9038ac64e659335ccbfdd3f684f35a26a2c9e580d9af6b4807af3adbe2c257e3",
+    "A8": {
+     "code_points": 16398,
+     "string_utf8_sha256": "3e5a04db2e10a4184a8563b194dc549af54ce720c3527f9c438a36965ad421f4"
+    },
+    "A12": {
+     "code_points": 10933,
+     "string_utf8_sha256": "adf8f8925b033efbf3fd3f11ba76838cc6d5c74d271876611f065c26d57042f2"
+    },
+    "A15": {
+     "code_points": 8747,
+     "string_utf8_sha256": "2c841a8374a67448f906deb8002f4ca20b4e581b43cae7c45047b867663d7ae6"
+    },
+    "B8": {
+     "code_points": 16399,
+     "string_utf8_sha256": "a2a3dc7b9e473db9380d916ef92bd171e0c5b7cfa54699d80864aeb5d56a7657"
     }
    },
    {
     "payload_length": 1048576,
     "payload_sha256": "06b7bbfb7824aa03382051691630eb26de85102d1b08a81e907ec0744cd8a286",
     "A8": {
-     "code_points": 1048639,
-     "string_utf8_sha256": "3411e41f0c6ac792f60ffc7a6569be0bd53c3a5da92d14b5ec4fdc58ff9171a0"
+     "code_points": 1048590,
+     "string_utf8_sha256": "4cab0143ec2d9564c37f7ac512298526cbce4f959fca62436599594318e573fa"
     },
     "A12": {
-     "code_points": 699094,
-     "string_utf8_sha256": "7b5505969ae718c8eadbe68ecc1399f7b38022555fad865c3cb6d910080e3a2b"
+     "code_points": 699061,
+     "string_utf8_sha256": "e1ab24d3f84ae69290ac200f0c1fbdccce870c1171d32bddf57b31ee91e69183"
     },
     "A15": {
-     "code_points": 559276,
-     "string_utf8_sha256": "ca77b7e9427469240f2509910e6303a521d3257213abfe968e7c95c5fd6de35c"
+     "code_points": 559250,
+     "string_utf8_sha256": "cf8f1d1a408dd8e2204691b2c98c04863e4bdee40c5220e1d01f024384e83b06"
     },
     "B8": {
-     "code_points": 1048636,
-     "string_utf8_sha256": "5298311a6aa02fb12271fc9ddce67b667082883cd529e38f85f0a0bb0e9f0ceb"
+     "code_points": 1048591,
+     "string_utf8_sha256": "494ae939996b30ae0dd6d1dd9351b6275970fb108126650eb57762f81a5ffec7"
     }
    }
   ]

@@ -8,19 +8,15 @@ const ERRORS = {
   unsupported_alphabet: 'The alphabet of the block is not supported.',
   truncated: 'The block is cut: symbols are missing.',
   bad_symbol: 'The block has a symbol from another alphabet.',
-  bad_magic: 'This is not an ATME frame: wrong start.',
   unsupported_version: 'This version of the format is not supported.',
-  bad_header: 'Wrong header length.',
-  bad_header_crc: 'The header is damaged: its checksum does not match.',
-  alphabet_mismatch: 'The alphabet in the header is not the alphabet of the block.',
-  reserved_nonzero: 'Reserved header fields are not zero.',
+  bad_header: 'A number in the header is written incorrectly.',
+  bad_length: 'The block length does not match the header.',
+  bad_padding: 'Wrong padding bits.',
+  bad_crc: 'The block is damaged: its checksum does not match.',
   unsupported_format: 'The data format is not supported (this library reads raw and CBOR).',
   unsupported_compression: 'This kind of compression is not supported (this library reads only the fragment table).',
   too_large: 'The data is larger than allowed.',
-  bad_length: 'The block length does not match the header.',
-  bad_padding: 'Wrong padding bits.',
   bad_compression: 'The compressed data is damaged.',
-  bad_payload_crc: 'The data is damaged: its checksum does not match.',
   bad_payload: 'The data is not valid CBOR.',
 };
 const WARNINGS = {
@@ -40,7 +36,7 @@ const ENCODE_ERRORS = {
 const ANCHORS = ['the whole text', 'a fragment', 'paragraphs', 'an external object'];
 
 // Vector B-01 of docs/atme1-test-vectors.json: an event in Braille signs.
-const BRAILLE_EXAMPLE = 'Tomorrow we meet Acme Ltd at 3 PM⡁⡔⡍⡅⠁·⠨··⠼·⠉⠁······⡲···⡲············⠏⠞⠭⠼⡋⡚⡆⡸⢚⢼⣞⣰⠒⠴⡖⡸⢽⣡⡴⡭⡐⢺⡀⠋⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲';
+const BRAILLE_EXAMPLE = 'Tomorrow we meet Acme Ltd at 3 PM⡁⡔⡍⡅⠄⠉⡲⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲⡕⠋⠁⠔';
 
 function element(tag, text, className) {
   const e = document.createElement(tag);
@@ -162,8 +158,7 @@ function describeBlock(b, baseText) {
   entry.append(facts([
     ['Applies to', usable ? (ANCHORS[b.anchor.type] + (fragment === null ? '' : `: “${fragment}”`)) : 'nothing: the anchor cannot be trusted'],
     ['Place in the text', b.position],
-    ['Block number', b.sequenceNo],
-    ['message_id', b.messageId],
+    ...(b.messageId === null ? [] : [['Block number', b.sequenceNo], ['message_id', b.messageId]]),
     ['Compression', b.compression === ATME.COMPRESSION.table ? 'fragment table' : 'none'],
     ['Block length', plural(symbols, 'symbol')],
     ...(flags.length ? [['Flags', flags.join(', ')]] : []),
@@ -214,7 +209,8 @@ function damageString() {
   const input = $('string').value;
   const block = ATME.decode(input).blocks.at(-1);
   const places = [];
-  for (let i = block.source.start + 4; i < block.source.end; i++) {      // the first symbols mark the start of the block
+  const first = block.source.start + (input.charCodeAt(block.source.start) === 0xE000 ? 2 : 4);      // after the start of the block
+  for (let i = first; i < block.source.end; i++) {
     const c = input.charCodeAt(i);
     if (c >= 0xE200 && c <= 0xF1FF || c >= 0x2802 && c <= 0x28FF) places.push(i);
   }

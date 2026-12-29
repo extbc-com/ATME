@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { crc32 } from 'node:zlib';
 
-export const MESSAGE_ID = '0f1e2d3c4b5a46789abcdef012345678';
+export const MESSAGE_ID = '0f1e2d3c';
 export const MAGIC = '\u2841\u2854\u284D\u2845';
 
 const json = (name: string) => JSON.parse(readFileSync(new URL(`../../docs/${name}`, import.meta.url), 'utf8'));
@@ -11,38 +11,57 @@ export const registryFile = json('atme1-registry.json');
 export const fragmentsFile = json('atme1-fragments-en.json');
 
 export interface FrameFields {
-  alphabet?: number; type?: number; format?: number; compression?: number; flags?: number;
-  anchor?: [number, number, number]; sequenceNo?: number; messageId?: string;
+  type?: number; format?: number; compression?: number; flags?: number;
+  anchor?: [type: number, start: number, length: number];
+  /** anchor_hash, 8 hex digits. */
+  hash?: string;
+  /** Given: the block is one of several in its message. */
+  sequenceNo?: number; messageId?: string;
   /** Payload after compression. */
   encoded?: Uint8Array;
 }
 
-export function frame(payload: Uint8Array, f: FrameFields = {}): Buffer {
-  const [anchorType, start, length] = f.anchor ?? [0, 0, 0];
-  const h = Buffer.alloc(60), encoded = f.encoded ?? payload;
-  h.write('ATME', 0, 'latin1');
-  h.set([1, 0, f.alphabet ?? 0x0C, f.flags ?? 0, 0, 60], 4);
-  h.writeUInt16BE(f.type ?? 1, 10);
-  h.set([f.format ?? 1, f.compression ?? 0, anchorType, 0], 12);
-  [payload.length, encoded.length, start, length, f.sequenceNo ?? 0].forEach((x, i) => h.writeUInt32BE(x, 16 + 4 * i));
-  h.write(f.messageId ?? MESSAGE_ID, 36, 'hex');
-  h.writeUInt32BE(crc32(payload), 52);
-  h.writeUInt32BE(crc32(h.subarray(0, 56)), 56);
-  return Buffer.concat([h, encoded]);
+const number = (n: number): number[] => n < 128 ? [n] : [n % 128 + 128, ...number(Math.floor(n / 128))];
+
+export function header(length: number, f: FrameFields = {}): Buffer {
+  const { type = 1, format = 1, compression = 0, flags = 0, anchor: [anchorType, start, count] = [0, 0, 0], hash = '00000000' } = f;
+  const several = f.sequenceNo !== undefined || f.messageId !== undefined;
+  return Buffer.from([
+    flags * 64 + anchorType * 16 + format * 4 + compression, (several ? 128 : 0) + Math.min(type, 63),
+    ...(type >= 63 ? [type >> 8, type & 255] : []),
+    ...(anchorType === 1 || anchorType === 2 ? [...number(start), ...number(count), ...Buffer.from(hash, 'hex')] : []),
+    ...(several ? [...number(f.sequenceNo ?? 0), ...Buffer.from(f.messageId ?? MESSAGE_ID, 'hex')] : []),
+    ...number(length),
+  ]);
 }
 
-export function a12(payload: Uint8Array, f: FrameFields = {}): string {
-  const hex = frame(payload, { ...f, alphabet: f.alphabet ?? 0x0C }).toString('hex');
+/** Adds the checksum. */
+export function seal(body: Uint8Array): Buffer {
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(body));
+  return Buffer.concat([body, crc]);
+}
+
+export function frame(payload: Uint8Array, f: FrameFields = {}): Buffer {
+  const encoded = f.encoded ?? payload;
+  return seal(Buffer.concat([header(encoded.length, f), encoded]));
+}
+
+export function a12Symbols(bytes: Uint8Array): string {
+  const hex = Buffer.from(bytes).toString('hex');
   let s = '\uE000\uE011';
   for (let i = 0; i < hex.length; i += 3) s += String.fromCharCode(0xE200 + parseInt(hex.slice(i, i + 3).padEnd(3, '0'), 16));
   return s + '\uE001';
 }
 
-export function b8(payload: Uint8Array, f: FrameFields = {}): string {
-  let s = '';
-  for (const x of frame(payload, { ...f, alphabet: f.alphabet ?? 0x28 })) s += x ? String.fromCharCode(0x2800 + x) : '\u00B7';
+export function b8Symbols(bytes: Uint8Array): string {
+  let s = MAGIC;
+  for (const x of bytes) s += x ? String.fromCharCode(0x2800 + x) : '\u00B7';
   return s;
 }
+
+export const a12 = (payload: Uint8Array, f?: FrameFields) => a12Symbols(frame(payload, f));
+export const b8 = (payload: Uint8Array, f?: FrameFields) => b8Symbols(frame(payload, f));
 
 /** Deterministic generator (mulberry32): a failed fuzz case can be repeated. */
 export function random(seed: number) {

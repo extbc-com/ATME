@@ -1,99 +1,134 @@
-// The binary frame: a 60-byte header and the payload (4).
+// The binary frame: a header of variable length, the payload and a checksum (4). It is the same in all alphabets.
 import { crc32 } from './checksum.ts';
 import { decodeCbor } from './cbor.ts';
 import { decompress } from './fragments.ts';
-import { AtmeError, COMPRESSION, FLAG_CRITICAL, FLAG_SENSITIVE, FORMAT, type Anchor, type JsonValue } from './types.ts';
+import { ANCHOR, AtmeError, COMPRESSION, FLAG_CRITICAL, FLAG_SENSITIVE, FORMAT, type Anchor, type JsonValue } from './types.ts';
 
-export const HEADER_LENGTH = 60;
 /** Limit of the format (4.3). */
 export const MAX_PAYLOAD_LENGTH = 16 << 20;
 export const KNOWN_FLAGS = FLAG_CRITICAL | FLAG_SENSITIVE;
 
-const MAGIC = 0x41544D45;
-const MAJOR_VERSION = 1;
+const SEVERAL_BLOCKS = 0x80, OTHER_VERSION = 0x40;     // bits of the second byte
+const LONG_TYPE = 63;                                  // types from 63 up take two more bytes
+const HASH_LENGTH = 4, MESSAGE_ID_LENGTH = 4, CRC_LENGTH = 4;
+const MAX_NUMBER_LENGTH = 4;
 
-export interface FrameInfo {
-  alphabetId: number;
+export interface HeaderFields {
   flags: number;
   metadataType: number;
   payloadFormat: number;
   compression: number;
   anchor: Anchor;
+  /** 8 hex digits for a range and for paragraphs, otherwise null. */
+  anchorHash: string | null;
   sequenceNo: number;
-  /** 32 hex digits. */
-  messageId: string;
+  /** 8 hex digits if the message has several blocks, otherwise null. */
+  messageId: string | null;
 }
 
-export interface Header extends FrameInfo {
-  reserved: number;
-  payloadLength: number;
-  encodedPayloadLength: number;
-  payloadCrc: number;
+export interface Header extends HeaderFields {
+  /** Where the payload starts in the frame. */
+  payloadStart: number;
+  /** Length of the frame, with the checksum. */
+  end: number;
 }
 
-const viewOf = (b: Uint8Array) => new DataView(b.buffer, b.byteOffset, b.byteLength);
+const hasFragment = ({ type }: Anchor) => type === ANCHOR.range || type === ANCHOR.paragraphs;
+const toHex = (bytes: Uint8Array) => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+const fromHex = (hex: string) => hex.match(/../g)!.map(x => parseInt(x, 16));
+
+/** 7 bits per byte, low bits first; the high bit means that another byte follows. */
+function numberBytes(n: number): number[] {
+  const out: number[] = [];
+  for (; n > 127; n >>>= 7) out.push(n & 127 | 128);
+  return [...out, n];
+}
 
 /** encoded: the payload after compression; the payload itself if there is none. */
-export function writeFrame(info: FrameInfo, payload: Uint8Array, encoded: Uint8Array): Uint8Array {
-  const frame = new Uint8Array(HEADER_LENGTH + encoded.length);
-  const view = viewOf(frame);
-  view.setUint32(0, MAGIC);
-  frame[4] = MAJOR_VERSION;
-  frame[6] = info.alphabetId;
-  frame[7] = info.flags;
-  view.setUint16(8, HEADER_LENGTH);
-  view.setUint16(10, info.metadataType);
-  frame[12] = info.payloadFormat;
-  frame[13] = info.compression;
-  frame[14] = info.anchor.type;
-  view.setUint32(16, payload.length);
-  view.setUint32(20, encoded.length);
-  view.setUint32(24, info.anchor.start);
-  view.setUint32(28, info.anchor.length);
-  view.setUint32(32, info.sequenceNo);
-  for (let i = 0; i < 16; i++) frame[36 + i] = parseInt(info.messageId.slice(2 * i, 2 * i + 2), 16);
-  view.setUint32(52, crc32(payload));
-  view.setUint32(56, crc32(frame.subarray(0, 56)));
-  frame.set(encoded, HEADER_LENGTH);
+export function writeFrame(h: HeaderFields, encoded: Uint8Array): Uint8Array {
+  const header = [
+    h.flags << 6 | h.anchor.type << 4 | h.payloadFormat << 2 | h.compression,
+    (h.messageId === null ? 0 : SEVERAL_BLOCKS) | Math.min(h.metadataType, LONG_TYPE),
+  ];
+  if (h.metadataType >= LONG_TYPE) header.push(h.metadataType >> 8, h.metadataType & 255);
+  if (hasFragment(h.anchor)) header.push(...numberBytes(h.anchor.start), ...numberBytes(h.anchor.length), ...fromHex(h.anchorHash!));
+  if (h.messageId !== null) header.push(...numberBytes(h.sequenceNo), ...fromHex(h.messageId));
+  header.push(...numberBytes(encoded.length));
+
+  const end = header.length + encoded.length, frame = new Uint8Array(end + CRC_LENGTH);
+  frame.set(header);
+  frame.set(encoded, header.length);
+  new DataView(frame.buffer).setUint32(end, crc32(frame.subarray(0, end)));
   return frame;
 }
 
-/** Checks 6–9 of table 7.3. After them the fields can be trusted not to be damaged. */
+/** Checks 5–7 of table 7.3. The fields are read in order, and the first problem stops the reading. */
 export function readHeader(bytes: Uint8Array): Header {
-  const view = viewOf(bytes);
-  if (view.getUint32(0) !== MAGIC) throw new AtmeError('bad_magic');
-  if (bytes[4] !== MAJOR_VERSION) throw new AtmeError('unsupported_version');
-  if (view.getUint16(8) !== HEADER_LENGTH) throw new AtmeError('bad_header');
-  if (view.getUint32(56) !== crc32(bytes.subarray(0, 56))) throw new AtmeError('bad_header_crc');
+  let at = 0;
+  const take = (length: number) => {
+    if (at + length > bytes.length) throw new AtmeError('truncated');
+    return bytes.subarray(at, at += length);
+  };
+  const readNumber = () => {
+    let n = 0;
+    for (let k = 0; k < MAX_NUMBER_LENGTH; k++) {
+      const [b] = take(1);
+      n |= (b & 127) << 7 * k;
+      if (b > 127) continue;
+      if (k > 0 && b === 0) break;                     // not the shortest form
+      return n;
+    }
+    throw new AtmeError('bad_header');
+  };
+
+  const [first, second] = take(2);
+  if (second & OTHER_VERSION) throw new AtmeError('unsupported_version');
+
+  let metadataType = second & 63;
+  if (metadataType === LONG_TYPE) {
+    const [high, low] = take(2);
+    metadataType = high << 8 | low;
+    if (metadataType < LONG_TYPE) throw new AtmeError('bad_header');
+  }
+
+  const anchor: Anchor = { type: first >> 4 & 3, start: 0, length: 0 };
+  let anchorHash: string | null = null;
+  if (hasFragment(anchor)) {
+    anchor.start = readNumber();
+    anchor.length = readNumber();
+    anchorHash = toHex(take(HASH_LENGTH));
+  }
+
+  let sequenceNo = 0, messageId: string | null = null;
+  if (second & SEVERAL_BLOCKS) {
+    sequenceNo = readNumber();
+    messageId = toHex(take(MESSAGE_ID_LENGTH));
+  }
+
+  const length = readNumber();
   return {
-    alphabetId: bytes[6],
-    flags: bytes[7],
-    metadataType: view.getUint16(10),
-    payloadFormat: bytes[12],
-    compression: bytes[13],
-    anchor: { type: bytes[14], start: view.getUint32(24), length: view.getUint32(28) },
-    reserved: bytes[15],
-    payloadLength: view.getUint32(16),
-    encodedPayloadLength: view.getUint32(20),
-    sequenceNo: view.getUint32(32),
-    messageId: Array.from(bytes.subarray(36, 52), b => b.toString(16).padStart(2, '0')).join(''),
-    payloadCrc: view.getUint32(52),
+    flags: first >> 6, metadataType, payloadFormat: first >> 2 & 3, compression: first & 3, anchor, anchorHash, sequenceNo, messageId,
+    payloadStart: at, end: at + length + CRC_LENGTH,
   };
 }
 
-/** Checks 10–15. Nothing is allocated for the payload before they pass. */
-export function checkHeader(h: Header, alphabetId: number, maxPayloadLength: number): void {
-  if (h.alphabetId !== alphabetId) throw new AtmeError('alphabet_mismatch');
-  if (h.reserved !== 0 || h.flags & ~KNOWN_FLAGS) throw new AtmeError('reserved_nonzero');
-  if (h.payloadFormat !== FORMAT.raw && h.payloadFormat !== FORMAT.cbor) throw new AtmeError('unsupported_format');
-  if (h.compression !== COMPRESSION.none && h.compression !== COMPRESSION.table) throw new AtmeError('unsupported_compression');
-  if (Math.max(h.payloadLength, h.encodedPayloadLength) > maxPayloadLength) throw new AtmeError('too_large');
-  if (h.compression === COMPRESSION.none && h.payloadLength !== h.encodedPayloadLength) throw new AtmeError('bad_length');
+/** Flags of a block that could not be read. They come from its first two bytes and are not checked by the checksum (4.2). */
+export function readFlags(bytes: Uint8Array): number | undefined {
+  return bytes.length < 2 || bytes[1] & OTHER_VERSION ? undefined : bytes[0] >> 6;
 }
 
-/** Checks 19–21. */
-export function readPayload(h: Header, encoded: Uint8Array): { payload: Uint8Array; data?: JsonValue } {
-  const payload = h.compression === COMPRESSION.table ? decompress(encoded, h.payloadLength) : encoded;
-  if (crc32(payload) !== h.payloadCrc) throw new AtmeError('bad_payload_crc');
+/** Check 11. bytes: at least header.end of them. */
+export function checkCrc(bytes: Uint8Array, { end }: Header): void {
+  const at = end - CRC_LENGTH;
+  if (new DataView(bytes.buffer, bytes.byteOffset).getUint32(at) !== crc32(bytes.subarray(0, at))) throw new AtmeError('bad_crc');
+}
+
+/** Checks 12–16. */
+export function readPayload(bytes: Uint8Array, h: Header, maxPayloadLength: number): { payload: Uint8Array; data?: JsonValue } {
+  const encoded = bytes.slice(h.payloadStart, h.end - CRC_LENGTH);
+  if (h.payloadFormat !== FORMAT.raw && h.payloadFormat !== FORMAT.cbor) throw new AtmeError('unsupported_format');
+  if (h.compression !== COMPRESSION.none && h.compression !== COMPRESSION.table) throw new AtmeError('unsupported_compression');
+  if (encoded.length > maxPayloadLength) throw new AtmeError('too_large');
+  const payload = h.compression === COMPRESSION.table ? decompress(encoded, maxPayloadLength) : encoded;
   return h.payloadFormat === FORMAT.cbor ? { payload, data: decodeCbor(payload) } : { payload };
 }

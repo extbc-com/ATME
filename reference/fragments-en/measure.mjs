@@ -7,7 +7,8 @@ const c = read('corpus/texts.json'), R = read('../../docs/atme1-registry.json');
 let trips = 0;
 const frag = b => { const p = compress(b); assert.deepEqual(Buffer.from(decompress(p, b.length)), Buffer.from(b)); trips++; return p.length; };
 const zl = b => z.deflateSync(b, { level: 9 }).length, br = b => z.brotliCompressSync(b, { params: { [z.constants.BROTLI_PARAM_QUALITY]: 11, [z.constants.BROTLI_PARAM_MODE]: 1, [z.constants.BROTLI_PARAM_SIZE_HINT]: b.length } }).length;
-const sym = n => 43 + Math.ceil(n * 8 / 12), med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
+const sym = n => 3 + Math.ceil((2 + (n < 128 ? 1 : n < 16384 ? 2 : 3) + n + 4) * 8 / 12),   // framing, header, checksum
+   med = a => [...a].sort((x, y) => x - y)[a.length >> 1];
 const cut = (docs, n) => { const all = docs.join(' '), o = []; for (let i = 0; i + n <= all.length && o.length < 700; i += n) o.push(all.slice(i, i + n)); return o; };
 const rows = [];
 for (const [name, docs] of [['short phrases', c.test_short], ['mail, reviews', c.test_mail], ['specification', c.test_spec]]) for (const n of [33, 60, 100, 250, 500, 1000, 3000]) {

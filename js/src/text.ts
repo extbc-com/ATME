@@ -45,4 +45,5 @@ export function anchorText(text: string, { type, start, length }: Anchor): strin
   }
 }
 
-export const anchorHash = (fragment: string) => sha256Hex(new TextEncoder().encode(fragment)).slice(0, 16);
+/** First 4 bytes of the SHA-256, as hex digits (3.7). */
+export const anchorHash = (fragment: string) => sha256Hex(new TextEncoder().encode(fragment)).slice(0, 8);

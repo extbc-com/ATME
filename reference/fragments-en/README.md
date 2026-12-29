@@ -12,24 +12,24 @@ The table contains:
 
 ## Results
 
-Length of a whole block in symbols, median. 43 of them are the header and the framing. The texts were not used to build the table.
+Length of a whole block in symbols, median. About 8 of them are the header, the checksum and the framing. The texts were not used to build the table.
 
 | Text | Characters | No compression | zlib | Brotli | Table | Saved |
 |---|---|---|---|---|---|---|
-| Short phrases | 33 | 65 | 71 | 67 | 51 | 22% |
-| E-mail, reviews, answers | 60 | 83 | 86 | 80 | 61 | 27% |
-| | 100 | 110 | 103 | 93 | 73 | 34% |
-| | 250 | 210 | 161 | 137 | 113 | 46% |
-| | 1,000 | 710 | 421 | 341 | 329 | 54% |
-| | 3,000 | 2,043 | 1,070 | 853 | 913 | 55% |
-| ATME specification | 250 | 210 | 163 | 140 | 127 | 40% |
+| Short phrases | 33 | 30 | 35 | 32 | 16 | 47% |
+| E-mail, reviews, answers | 60 | 48 | 51 | 45 | 26 | 46% |
+| | 100 | 75 | 68 | 58 | 38 | 49% |
+| | 250 | 175 | 126 | 103 | 78 | 55% |
+| | 1,000 | 675 | 386 | 306 | 295 | 56% |
+| | 3,000 | 2,009 | 1,035 | 818 | 878 | 56% |
+| ATME specification | 250 | 175 | 128 | 103 | 89 | 49% |
 
 Metadata in CBOR, sum of all blocks:
 
 | Data | No compression | zlib | Brotli | Table | Saved |
 |---|---|---|---|---|---|
-| 10 examples of the registry | 964 | 972 | 903 | 712 | 26% |
-| 20 invented records (`records.mjs`) | 2,231 | 2,170 | 1,939 | 1,534 | 31% |
+| 10 examples of the registry | 611 | 617 | 550 | 358 | 41% |
+| 20 invented records (`records.mjs`) | 1,525 | 1,464 | 1,233 | 823 | 46% |
 
 The short phrases and the e-mail texts come from the same collections as the training texts, so their results are the most favourable. The specification and the invented records are independent.
 

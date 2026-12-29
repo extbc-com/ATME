@@ -25,7 +25,7 @@ const string = encode('Tomorrow we meet Acme Ltd at 3 PM', [
 
 const { baseText, blocks, strayService } = decode(string);
 for (const b of blocks) {
-  if (b.status === 'error') console.log(b.error);                  // 'truncated', 'bad_header_crc', …
+  if (b.status === 'error') console.log(b.error);                  // 'truncated', 'bad_crc', …
   else console.log(b.metadataType, b.data, b.warnings);
 }
 ```
@@ -34,12 +34,16 @@ Without a bundler, load `dist/atme.global.js` with an ordinary `<script>` tag: t
 
 | Function | What it does |
 |---|---|
-| `encode(text, blocks, options?)` | Adds A12 blocks to the text. Numbers them, checks the data against the schema, writes `anchor_hash` for a fragment and for paragraphs. Throws `AtmeError` with a `code` field if the input breaks the specification |
+| `encode(text, blocks, options?)` | Adds A12 blocks to the text. Checks the data against the schema, writes a hash of the fragment or paragraphs into the header, numbers the blocks if there are several. Throws `AtmeError` with a `code` field if the input breaks the specification |
 | `decode(string, options?)` | Returns the base text, blocks, errors and warnings (specification, 7.3–7.5). Does not throw on damaged strings |
 | `validateMetadata(type, data)` | The `schema_violation` check (specification, 7.4). An empty list means that the type is known and the data is valid. Items of a `bundle` are checked against their own schemas |
-| `unusableCriticalBlocks(result)` | `critical` blocks that cannot be used (specification, 4.2). If the list is not empty, do not process the message automatically |
+| `unusableCriticalBlocks(result)` | `critical` blocks that cannot be used, including damaged blocks that look critical (specification, 4.2). If the list is not empty, do not process the message automatically |
 | `anchorText(text, anchor)` | The fragment the anchor points to, or `null` |
 | `codePointIndex(text, offset)` | Converts a JavaScript offset (UTF-16) to code points. Needed for `anchor` and `position` if the text has emoji |
+
+### Several blocks
+
+If a string has several blocks, `encode` gives them numbers and one `messageId`, 4 random bytes written as 8 hexadecimal digits. The decoder uses them to notice lost blocks and quotes from other messages. To set the value yourself, pass `{ messageId: '0f1e2d3c' }`. A single block has no such field: its `messageId` is `null`, and the same input always gives the same string.
 
 ### Shorter blocks
 
@@ -47,7 +51,7 @@ Without a bundler, load `dist/atme.global.js` with an ordinary `<script>` tag: t
 const string = encode(text, blocks, { compress: true });
 ```
 
-With `compress`, every block that gets shorter is written with the table of English fragments (specification, 8.3). It helps most with English text: a block with 250 characters becomes 40–46% shorter. Data that would not get shorter is written as usual, so the option never makes a block longer. The decoder of this library always reads such blocks. Compression is optional in the format, and a decoder without it answers `unsupported_compression`, so the option is off by default.
+With `compress`, every block that gets shorter is written with the table of English fragments (specification, 8.3). It helps most with English text: a block with 250 characters becomes about half as long. Data that would not get shorter is written as usual, so the option never makes a block longer. The decoder of this library always reads such blocks. Compression is optional in the format, and a decoder without it answers `unsupported_compression`, so the option is off by default.
 
 `source.start` and `source.end` of a block are its place in the original string, in UTF-16 units. An application can use them to collapse the block or hide it from a screen reader.
 
@@ -69,7 +73,7 @@ Optional features are not implemented, and the decoder answers them with an erro
 You need a Node.js version that runs TypeScript without a build.
 
 ```
-npm test                                  types, vectors, schemas, 130,000 damaged strings
+npm test                                  types, vectors, schemas, 150,000 damaged strings
 python ../reference/fuzz.py 20000 1       prepare strings for comparison with the reference
 npm run crosscheck                        compare the decoder and the encoder with the reference
 npm run registry                          update the built-in registry from docs/atme1-registry.json

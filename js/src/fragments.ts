@@ -3,7 +3,6 @@ import { fragments } from './fragments.data.ts';
 import { AtmeError } from './types.ts';
 
 const SINGLE_BYTES = 256;              // entries 0–255 are the bytes themselves
-const LONGEST = Math.max(...fragments.map(f => f.length));
 
 /** Prefix tree of the table. Key of next: node * 256 + byte. Node 0 is the root. */
 interface Tree { next: Map<number, number>; entry: Map<number, number> }
@@ -59,24 +58,26 @@ export function compress(bytes: Uint8Array): Uint8Array {
   return out;
 }
 
-/** length: payload_length from the header. Any list that gives exactly this many bytes is accepted. */
-export function decompress(encoded: Uint8Array, length: number): Uint8Array {
-  const bad = () => new AtmeError('bad_compression');
-  const numbers = Math.floor(encoded.length * 2 / 3);
-  if (length > numbers * LONGEST) throw bad();                    // before the memory is allocated
-  const out = new Uint8Array(length);
-  let at = 0, k = 0;
-  while (at < length) {
-    if (k === numbers) throw bad();
-    const p = k * 3 >> 1, e = k++ % 2 ? (encoded[p] & 15) << 8 | encoded[p + 1] : encoded[p] << 4 | encoded[p + 1] >> 4;
-    if (e < SINGLE_BYTES) {
-      out[at++] = e;
-      continue;
-    }
-    const text = fragments[e - SINGLE_BYTES];
-    if (at + text.length > length) throw bad();
-    for (let i = 0; i < text.length; i++) out[at++] = text.charCodeAt(i);
+/** Accepts any list, not only the shortest one. limit: bytes. */
+export function decompress(encoded: Uint8Array, limit: number): Uint8Array {
+  const count = Math.floor(encoded.length * 2 / 3);
+  const numberAt = (k: number) => {
+    const p = k * 3 >> 1;
+    return k % 2 ? (encoded[p] & 15) << 8 | encoded[p + 1] : encoded[p] << 4 | encoded[p + 1] >> 4;
+  };
+  let length = 0;
+  for (let k = 0; k < count; k++) {
+    const e = numberAt(k);
+    length += e < SINGLE_BYTES ? 1 : fragments[e - SINGLE_BYTES].length;
+    if (length > limit) throw new AtmeError('too_large');         // before the memory is allocated
   }
-  if (encoded.length !== Math.ceil(k * 1.5) || k % 2 && encoded[encoded.length - 1] & 15) throw bad();
+  if (encoded.length !== Math.ceil(count * 1.5) || count % 2 && encoded[encoded.length - 1] & 15) throw new AtmeError('bad_compression');
+
+  const out = new Uint8Array(length);
+  for (let k = 0, at = 0; k < count; k++) {
+    const e = numberAt(k);
+    if (e < SINGLE_BYTES) out[at++] = e;
+    else for (let i = 0, text = fragments[e - SINGLE_BYTES]; i < text.length; i++) out[at++] = text.charCodeAt(i);
+  }
   return out;
 }
