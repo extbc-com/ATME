@@ -14,7 +14,7 @@ const ERRORS = {
   bad_padding: 'Wrong padding bits.',
   bad_crc: 'The block is damaged: its checksum does not match.',
   unsupported_format: 'The data format is not supported (this library reads raw and CBOR).',
-  unsupported_compression: 'This kind of compression is not supported (this library reads only the fragment table).',
+  unsupported_compression: 'This kind of compression is not supported (this library reads character pairs and the fragment table).',
   too_large: 'The data is larger than allowed.',
   bad_compression: 'The compressed data is damaged.',
   bad_payload: 'The data is not valid CBOR.',
@@ -27,13 +27,14 @@ const WARNINGS = {
   mixed_message_id: 'The string has blocks of different messages, probably a quote.',
 };
 const ENCODE_ERRORS = {
-  invalid_anchor: 'The fragment or the paragraphs go beyond the text.',
   invalid_text: 'The text has a broken Unicode character.',
   schema_violation: 'The data does not fit the type.',
   bad_payload: 'This data cannot be written.',
   too_large: 'The data is larger than 16 MiB.',
 };
 const ANCHORS = ['the whole text', 'a fragment', 'paragraphs', 'an external object'];
+const COMPRESSIONS = { 0: 'none', 2: 'character pairs', 3: 'table of English fragments' };
+const TEXT = 11;                                 // the registry type of Meta text
 
 // Vector B-01 of docs/atme1-test-vectors.json: an event in Braille signs.
 const BRAILLE_EXAMPLE = 'Tomorrow we meet Acme Ltd at 3 PM⡁⡔⡍⡅⠄⠉⡲⢤⡢⡴⡺⡱⡅⡵⡲⡯⡰⡥⠯⡂⡲⡡⡴⡩⡳⡬⡡⡶⡡⡤⡫⡩⡮⡤⡧⡭⡥⡥⡴⡩⡮⡧⡥⡳⡴⡡⡲⡴⡸⠙⠲⠰⠲⠶⠭⠱⠲⠭⠳⠰⡔⠱⠵⠺⠰⠰⠺⠰⠰⠫⠰⠱⠺⠰⠰⡬⡰⡡⡲⡴⡩⡣⡩⡰⡡⡮⡴⡳⢁⢣⡢⡩⡤⡦⡃⠭⠱⠰⠴⠲⡢⡮⡳⡣⡣⡲⡭⡤⡫⡩⡮⡤⡨⡣⡵⡳⡴⡯⡭⡥⡲⡕⠋⠁⠔';
@@ -61,40 +62,38 @@ function onTypeChange() {
   if ($('data').value === shownExample) showExample();      // keep what the user has typed
 }
 
-function onAnchorChange() {
-  const type = Number($('form').elements.anchor.value);
-  $('range').hidden = type !== 1 && type !== 2;
-  $('selection').hidden = type !== 1;
-  $('start-label').textContent = type === 2 ? 'First paragraph, from zero' : 'Start, from zero';
-  $('length-label').textContent = type === 2 ? 'Number of paragraphs' : 'Length';
+const encodesText = () => $('form').elements.content.value === 'text';
+
+function onContentChange() {
+  $('text-panel').hidden = !encodesText();
+  $('data-panel').hidden = encodesText();
 }
 
-function takeSelection() {
-  const { value, selectionStart, selectionEnd } = $('text');
-  const start = ATME.codePointIndex(value, selectionStart);
-  $('start').value = start;
-  $('length').value = ATME.codePointIndex(value, selectionEnd) - start;
+/** Metadata type and data of the block, or undefined after an error message. */
+function readContent() {
+  if (encodesText()) {
+    if (!$('meta').value) return showEncodeError('Meta text is empty. Write the text to encode.', true);
+    return { metadataType: TEXT, data: $('meta').value };
+  }
+  try {
+    return { metadataType: Number($('type').value), data: JSON.parse($('data').value) };
+  } catch (e) {
+    return showEncodeError(`This is not JSON: ${e.message}`, true);
+  }
 }
 
 function encodeForm(event) {
   event?.preventDefault();
   $('encode-error').textContent = '';
-  $('data').removeAttribute('aria-invalid');
+  for (const id of ['meta', 'data']) $(id).removeAttribute('aria-invalid');
 
-  let data;
-  try {
-    data = JSON.parse($('data').value);
-  } catch (e) {
-    return showEncodeError(`This is not JSON: ${e.message}`, true);
-  }
-  const type = Number($('form').elements.anchor.value), withRange = type === 1 || type === 2;
+  const content = readContent();
+  if (!content) return;
   try {
     $('string').value = ATME.encode($('text').value, [{
-      metadataType: Number($('type').value),
-      data,
-      anchor: { type, start: withRange ? Number($('start').value) : 0, length: withRange ? Number($('length').value) : 0 },
+      ...content,
       flags: ($('critical').checked ? ATME.FLAG_CRITICAL : 0) | ($('sensitive').checked ? ATME.FLAG_SENSITIVE : 0),
-    }], { compress: $('compress').checked });
+    }], { compress: $('form').elements.compress.value || undefined });
   } catch (e) {
     if (!(e instanceof ATME.AtmeError)) throw e;
     return showEncodeError(`${ENCODE_ERRORS[e.code] ?? 'Check the form fields.'} ${e.message}`, e.code === 'schema_violation' || e.code === 'bad_payload');
@@ -103,11 +102,12 @@ function encodeForm(event) {
   decodeString();
 }
 
-function showEncodeError(text, inData) {
+function showEncodeError(text, inContent) {
   $('encode-error').textContent = text;
-  if (inData) {
-    $('data').setAttribute('aria-invalid', 'true');
-    $('data').focus();
+  if (inContent) {
+    const field = $(encodesText() ? 'meta' : 'data');
+    field.setAttribute('aria-invalid', 'true');
+    field.focus();
   }
 }
 
@@ -127,6 +127,8 @@ function decodeString() {
   showMessage(input, result);
 }
 
+const metaText = b => b.metadataType === TEXT && typeof b.data === 'string' ? b.data : undefined;
+
 function describeBlock(b, baseText) {
   const entry = element('article', undefined, 'entry');
   if (b.status === 'error') {
@@ -135,9 +137,9 @@ function describeBlock(b, baseText) {
     return entry;
   }
 
-  const type = typeOf(b.metadataType);
-  entry.append(element('h3', type ? `Metadata: ${type.name}` : `Metadata of unknown type ${b.metadataType}`));
-  if (type) entry.append(element('p', type.description, 'soft'));
+  const type = typeOf(b.metadataType), text = metaText(b);
+  entry.append(element('h3', text !== undefined ? 'Meta text' : type ? `Metadata: ${type.name}` : `Metadata of unknown type ${b.metadataType}`));
+  if (type && text === undefined) entry.append(element('p', type.description, 'soft'));
 
   const problems = b.warnings.map(w => `${WARNINGS[w]} (${w})`);
   if (type) {
@@ -149,17 +151,18 @@ function describeBlock(b, baseText) {
     list.append(...problems.map(p => element('li', p)));
     entry.append(list);
   }
-  if (b.data !== undefined) entry.append(element('pre', format(b.data)));
+  if (text !== undefined) entry.append(element('p', text, 'meta-text'));
+  else if (b.data !== undefined) entry.append(element('pre', format(b.data)));
 
   const usable = !b.warnings.includes('invalid_anchor') && !b.warnings.includes('anchor_changed');
   const fragment = b.anchor.type === 1 || b.anchor.type === 2 ? ATME.anchorText(baseText, b.anchor) : null;
   const symbols = b.source.end - b.source.start;
   const flags = [b.flags & ATME.FLAG_CRITICAL && 'critical', b.flags & ATME.FLAG_SENSITIVE && 'contains_sensitive_data'].filter(Boolean);
   entry.append(facts([
-    ['Applies to', usable ? (ANCHORS[b.anchor.type] + (fragment === null ? '' : `: “${fragment}”`)) : 'nothing: the anchor cannot be trusted'],
-    ['Place in the text', b.position],
+    ...(b.anchor.type === 0 ? [] : [['Applies to', usable ? (ANCHORS[b.anchor.type] + (fragment === null ? '' : `: “${fragment}”`)) : 'nothing: the anchor cannot be trusted']]),
+    ...(b.position === [...baseText].length ? [] : [['Place in the text', b.position]]),
     ...(b.messageId === null ? [] : [['Block number', b.sequenceNo], ['message_id', b.messageId]]),
-    ['Compression', b.compression === ATME.COMPRESSION.table ? 'fragment table' : 'none'],
+    ['Compression', COMPRESSIONS[b.compression]],
     ['Block length', plural(symbols, 'symbol')],
     ...(flags.length ? [['Flags', flags.join(', ')]] : []),
   ]));
@@ -227,17 +230,16 @@ async function start() {
     $('missing').hidden = false;
     return;
   }
-  $('type').append(...ATME.metadataTypes.map(t => new Option(`${t.name} (${t.code})`, t.value)));
+  $('type').append(...ATME.metadataTypes.filter(t => t.value !== TEXT).map(t => new Option(`${t.name} (${t.code})`, t.value)));
   $('type').value = '10';
   showExample();
   onTypeChange();
-  onAnchorChange();
+  onContentChange();
 
   $('form').addEventListener('submit', encodeForm);
   $('type').addEventListener('change', onTypeChange);
   $('example').addEventListener('click', showExample);
-  $('form').addEventListener('change', e => { if (e.target.name === 'anchor') onAnchorChange(); });
-  $('selection').addEventListener('click', takeSelection);
+  $('form').addEventListener('change', e => { if (e.target.name === 'content') onContentChange(); });
   $('string').addEventListener('input', () => {
     $('action-status').textContent = '';
     decodeString();

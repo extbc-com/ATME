@@ -17,7 +17,7 @@ test('one violation in each type is found', () => {
     context: { lang: 'ru' }, entity_reference: { entities: [{ kind: 'customer', id: '1' }] },
     structured_facts: { facts: [{ name: 'x', value: 1, unit: 'kg', currency: 'EUR' }] }, classification: { priority: 'asap' },
     constraints: { rules: [] }, provenance: { system: 'crm' }, relations: { relations: [{ from: { span: [1] }, rel: 'a', to: { span: [1, 2] } }] },
-    task_context: { status: 'open' }, event: { kind: 'meeting', start: '30.12.2026' }, bundle: { items: [{ type: 10, data: {} }] },
+    task_context: { status: 'open' }, event: { kind: 'meeting', start: '30.12.2026' }, bundle: { items: [{ type: 10, data: {} }] }, text: '',
   };
   for (const t of metadataTypes) assert.notDeepEqual(validateMetadata(t.value, bad[t.name] as any), [], t.name);
 });

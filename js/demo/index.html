@@ -75,7 +75,7 @@ fieldset { border: 0; margin: 0 0 1.25rem; padding: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: .375rem; }
 .options { display: flex; flex-wrap: wrap; gap: .375rem 1.25rem; }
 
-textarea, select, input[type="number"] {
+textarea, select {
   width: 100%;
   padding: .5rem .625rem;
   border: 1px solid var(--line);
@@ -87,11 +87,7 @@ textarea, select, input[type="number"] {
 textarea { resize: vertical; field-sizing: content; min-height: 4.5rem; max-height: 26rem; overflow-wrap: anywhere; }
 #data { font: .875rem/1.5 var(--code); min-height: 9rem; }
 #string { font-family: "ATME A12", var(--text); min-height: 7rem; }
-input[type="number"] { width: 7rem; }
 [aria-invalid="true"] { border-color: var(--bad); }
-
-.range { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin-top: .75rem; }
-.range label { display: grid; gap: .25rem; font-weight: 400; }
 
 button {
   min-height: 2.5rem;
@@ -118,6 +114,7 @@ button:disabled { color: var(--soft); border-style: dashed; cursor: default; }
 #summary + #blocked + .facts { margin-block: .75rem 1.25rem; }
 .facts dt { color: var(--soft); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
+.meta-text { padding: .875rem 1rem; max-width: none; background: var(--paper); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre { margin: 0; padding: .875rem 1rem; background: var(--paper); border-radius: 4px; font: .875rem/1.5 var(--code); white-space: pre-wrap; overflow-wrap: anywhere; }
 ul { margin: 0; padding-left: 1.25rem; }
 summary { cursor: pointer; width: max-content; }
@@ -144,35 +141,37 @@ summary + pre { margin-top: .5rem; }
 
       <div class="field">
         <label for="text">Message text</label>
-        <textarea id="text" name="text" rows="2">Tomorrow we meet Acme Ltd at 3 PM</textarea>
-      </div>
-
-      <div class="field">
-        <label for="type">Metadata type</label>
-        <select id="type" name="type" aria-describedby="type-help"></select>
-        <p id="type-help" class="soft"></p>
-      </div>
-
-      <div class="field">
-        <label for="data">Data, JSON</label>
-        <textarea id="data" name="data" rows="8" spellcheck="false" autocapitalize="none" autocorrect="off" aria-describedby="encode-error"></textarea>
-        <div><button type="button" id="example">Insert the example for this type</button></div>
+        <textarea id="text" name="text" rows="2" aria-describedby="text-help">Tomorrow we meet Acme Ltd at 3 PM</textarea>
+        <p id="text-help" class="soft">Not encoded: it stands at the beginning of the string.</p>
       </div>
 
       <fieldset>
-        <legend>What the metadata applies to</legend>
+        <legend>What to encode</legend>
         <div class="options">
-          <label class="option"><input type="radio" name="anchor" value="0" checked> the whole text</label>
-          <label class="option"><input type="radio" name="anchor" value="1"> a fragment</label>
-          <label class="option"><input type="radio" name="anchor" value="2"> paragraphs</label>
-          <label class="option"><input type="radio" name="anchor" value="3"> an external object</label>
-        </div>
-        <div id="range" class="range" hidden>
-          <label><span id="start-label">Start</span> <input type="number" id="start" name="start" min="0" value="0"></label>
-          <label><span id="length-label">Length</span> <input type="number" id="length" name="length" min="1" value="1"></label>
-          <button type="button" id="selection">Use the selected text</button>
+          <label class="option"><input type="radio" name="content" value="text" checked> Meta text</label>
+          <label class="option"><input type="radio" name="content" value="data"> structured data of a registry type</label>
         </div>
       </fieldset>
+
+      <div id="text-panel" class="field">
+        <label for="meta">Meta text</label>
+        <textarea id="meta" name="meta" rows="6" aria-describedby="meta-help encode-error">The customer wants to extend the contract for two years, but asks for a lower price on support. We promised to send an offer by Friday. The next call is on Monday morning, and the sales manager will join it.</textarea>
+        <p id="meta-help" class="soft">Only this text becomes the block of dots.</p>
+      </div>
+
+      <div id="data-panel" hidden>
+        <div class="field">
+          <label for="type">Metadata type</label>
+          <select id="type" name="type" aria-describedby="type-help"></select>
+          <p id="type-help" class="soft"></p>
+        </div>
+
+        <div class="field">
+          <label for="data">Data, JSON</label>
+          <textarea id="data" name="data" rows="8" spellcheck="false" autocapitalize="none" autocorrect="off" aria-describedby="encode-error"></textarea>
+          <div><button type="button" id="example">Insert the example for this type</button></div>
+        </div>
+      </div>
 
       <fieldset>
         <legend>Flags</legend>
@@ -183,9 +182,11 @@ summary + pre { margin-top: .5rem; }
       </fieldset>
 
       <fieldset>
-        <legend>Size</legend>
+        <legend>Compression</legend>
         <div class="options">
-          <label class="option"><input type="checkbox" id="compress" name="compress"> compress English data if that makes the block shorter</label>
+          <label class="option"><input type="radio" name="compress" value="" checked> none</label>
+          <label class="option"><input type="radio" name="compress" value="pairs"> character pairs: two characters in one symbol, no table needed</label>
+          <label class="option"><input type="radio" name="compress" value="table"> table of English fragments: the shortest for English text</label>
         </div>
       </fieldset>
 
@@ -214,7 +215,7 @@ summary + pre { margin-top: .5rem; }
         <p id="summary" role="status"></p>
         <p id="blocked" class="bad" hidden>A block marked critical cannot be used. Do not process this message automatically.</p>
         <dl class="facts">
-          <dt>Base text</dt>
+          <dt>Message text</dt>
           <dd id="base-text" class="base-text"></dd>
         </dl>
         <div id="blocks"></div>

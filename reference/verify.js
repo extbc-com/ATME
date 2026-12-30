@@ -70,12 +70,30 @@ function tableUnpack(b, limit) {
   if (hex !== '' && hex !== '0') throw 'bad_compression';   // extra byte, or bits after the last number
   return Buffer.from(s, 'latin1');
 }
+// Character pairs (compression 2). A code is a digit of base64; the digits 8 9 + / are shifts. The row is printable ASCII without capitals and [\]^`{|}~.
+const digit = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'], row = [...Array(95).keys()].map(i => String.fromCharCode(32 + i)).filter(c => !/[A-Z[\\\]^`{|}~]/.test(c));
+assert.strictEqual(row.length, 60);
+function pairsPack(p) {
+  const s = [...p.toString('latin1')].map(c => row.includes(c) ? digit[row.indexOf(c)] : digit[60 + Math.floor(c.charCodeAt(0) / 64)] + digit[c.charCodeAt(0) % 64]).join('');
+  return Buffer.from(s.padEnd(Math.ceil(s.length / 4) * 4, '/'), 'base64').subarray(0, Math.ceil(s.length * .75));
+}
+function pairsUnpack(b, limit) {
+  const count = Math.floor(b.length / .75), all = Buffer.concat([b, Buffer.alloc((3 - b.length % 3) % 3, 255)]).toString('base64');
+  const parts = all.slice(0, count).match(/[89+/].|./g) ?? [], last = parts.at(-1);
+  const alone = last !== undefined && last.length === 1 && '89+/'.includes(last), read = alone ? parts.slice(0, -1) : parts;
+  if (read.length > limit) throw 'too_large';
+  if (!/^\/*$/.test(all.slice(count)) || alone && (last !== '/' || b.length % 3)) throw 'bad_compression';
+  const v = read.map(x => x.length === 1 ? row[digit.indexOf(x)] : String.fromCharCode((digit.indexOf(x[0]) - 60) * 64 + digit.indexOf(x[1])));
+  if (v.some((c, i) => read[i].length === 2 && row.includes(c))) throw 'bad_compression';
+  return Buffer.from(v.join(''), 'latin1');
+}
+const reserved = b => { const [x, y] = b.subarray(0, 3).toString('base64'); return b.length > 1 && '89+/'.includes(x) && row.includes(String.fromCharCode((digit.indexOf(x) - 60) * 64 + digit.indexOf(y))); };
 // Header fields as one string of bits. A number is split into groups of 7 bits, the lowest group first.
 const bits = (v, n) => v.toString(2).padStart(n, '0'), hexBits = h => [...h].map(d => bits(parseInt(d, 16), 4)).join('');
 const numBits = v => { const g = v.toString(2).padStart(Math.ceil(v.toString(2).length / 7) * 7, '0').match(/.{7}/g).reverse(); return g.map((x, i) => (i < g.length - 1 ? '1' : '0') + x).join(''); };
 function encodeBlock(b, name, text) {
-  const p = b.payload_hex !== undefined ? Buffer.from(b.payload_hex, 'hex') : b.payload_format === 1 ? cbor(b.data) : Buffer.from(canonJson(b.data));
-  const comp = b.compression ?? 0, t = b.metadata_type, a = b.anchor; assert([0, 3].includes(comp)); const z = comp ? tablePack(p) : p;
+  const p = b.payload_hex !== undefined ? Buffer.from(b.payload_hex, 'hex') : b.payload_format === 1 ? cbor(b.data) : Buffer.from(b.payload_format ? canonJson(b.data) : b.data);
+  const comp = b.compression ?? 0, t = b.metadata_type, a = b.anchor; assert([0, 2, 3].includes(comp)); const z = comp === 2 ? pairsPack(p) : comp ? tablePack(p) : p;
   let h = bits(b.flags, 2) + bits(a.type, 2) + bits(b.payload_format, 2) + bits(comp, 2) + (b.message_id ? '1' : '0') + '0' + (t < 63 ? bits(t, 6) : '111111' + bits(t, 16));
   if (a.type === 1 || a.type === 2) h += numBits(a.start) + numBits(a.length) + hexBits(sha(fragment(text, a)).slice(0, 8));
   if (b.message_id) h += numBits(b.sequence_no) + hexBits(b.message_id);
@@ -121,9 +139,10 @@ function header(b) {
 function content(bytes, h, limit) {
   let p = Buffer.from(bytes.subarray(h.at, h.end - 4));
   if (h.format > 2) throw 'unsupported_format';
-  if (h.compression === 2) throw 'unsupported_compression';
+  if (h.compression === 2 && reserved(p)) throw 'unsupported_compression';
   if (p.length > limit) throw 'too_large';
   if (h.compression === 3) p = tableUnpack(p, limit);
+  if (h.compression === 2) p = pairsUnpack(p, limit);
   if (h.compression === 1) {
     let z; try { z = zlib.inflateSync(p, { maxOutputLength: limit, info: true }); } catch (e) { throw e.code === 'ERR_BUFFER_TOO_LARGE' ? 'too_large' : 'bad_compression'; }
     if (z.engine.bytesWritten !== p.length) throw 'bad_compression';   // bytes after the zlib stream
@@ -131,7 +150,9 @@ function content(bytes, h, limit) {
   }
   const r = { status: 'ok', metadata_type: h.type, payload_format: h.format, compression: h.compression, flags: h.flags, anchor: h.anchor, sequence_no: h.no, message_id: h.id, payload_hex: p.toString('hex'), warnings: [] };
   if (h.format === 1) r.data = uncbor(p);
-  if (h.format === 2) try { r.data = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(p)); } catch { throw 'bad_payload'; }
+  if (h.format === 2 || h.format === 0 && R.types.some(t => t.value === h.type && t.payload_format === 0)) try {
+    r.data = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(p); if (h.format) r.data = JSON.parse(r.data);
+  } catch { throw 'bad_payload'; }
   hashes.set(r, h.hash); return r;
 }
 const hashes = new WeakMap();   // anchor_hash of the blocks that were read
@@ -203,9 +224,9 @@ for (const m of V.length_matrix.rows) for (const a of ['A8', 'A12', 'A15', 'B8']
 const ajv = new Ajv({ strict: false }), val = {};
 for (const t of R.types) val[t.name] = ajv.compile(t.schema);
 for (const t of R.types) check('schema_ok', t.name, () => assert(val[t.name](t.example), JSON.stringify(val[t.name].errors)));
-for (const it of R.types.at(-1).example.items) check('schema_ok', 'item ' + it.type, () => assert(val[R.types[it.type - 1].name](it.data)));
+for (const it of R.types.find(t => t.name === 'bundle').example.items) check('schema_ok', 'item ' + it.type, () => assert(val[R.types[it.type - 1].name](it.data)));
 const bad = { context: { lang: 'ru' }, entity_reference: { entities: [{ kind: 'customer', id: '1' }] }, structured_facts: { facts: [{ name: 'x', value: 1, unit: 'kg', currency: 'EUR' }] }, classification: { priority: 'asap' }, constraints: { rules: [] },
-  provenance: { system: 'crm' }, relations: { relations: [{ from: { span: [1] }, rel: 'a', to: { span: [1, 2] } }] }, task_context: { status: 'open' }, event: { kind: 'meeting', start: '30.12.2026' }, bundle: { items: [{ type: 10, data: {} }] } };
+  provenance: { system: 'crm' }, relations: { relations: [{ from: { span: [1] }, rel: 'a', to: { span: [1, 2] } }] }, task_context: { status: 'open' }, event: { kind: 'meeting', start: '30.12.2026' }, bundle: { items: [{ type: 10, data: {} }] }, text: '' };
 for (const [n, d] of Object.entries(bad)) check('schema_reject', n, () => assert(!val[n](d)));
 console.log(JSON.stringify(res, null, 1));
 process.exitCode = res.fail.length ? 1 : 0;

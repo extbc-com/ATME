@@ -32,9 +32,9 @@ def enc(vid, title, text, specs, n=12):
     placed, frames, inp = [], [], []
     for seq, s in enumerate(specs):
         fmt = s.get("fmt", CBOR); data = s.get("data")
-        payload = s["payload"] if "payload" in s else (cbor_enc(data) if fmt == CBOR else json_enc(data))
+        payload = s["payload"] if "payload" in s else cbor_enc(data) if fmt == CBOR else json_enc(data) if fmt == JSON else data.encode()
         if fmt == CBOR: assert cbor2.loads(payload) == data and cbor2.dumps(data, canonical=True) == payload
-        comp = s.get("comp", 0); assert not comp or len(table_enc(payload)) < len(payload), vid
+        comp = s.get("comp", 0); assert not comp or len(compressed(payload, comp)) < len(payload), vid
         a = s.get("anchor", (0, 0, 0)); pos = s.get("pos", len(text)); mid = MID if len(specs) > 1 else None
         b, f = block(payload, s["type"], n=n, fmt=fmt, comp=comp, anchor=a, text=text, seq=seq, mid=mid, flags=s.get("flags", 0))
         placed.append((pos, b)); frames.append(f)
@@ -82,7 +82,17 @@ enc("P-20", "Fragment table: two blocks, one of them not compressed", MSG,
      dict(type=TEST, fmt=RAW, payload=b"\xff\xfe\xfd")])
 far = "The next paragraph is about the client. " * 5; at = far.rindex("client")
 enc("P-21", "Range that starts after position 127, a number of 2 bytes", far, [dict(type=CODE["classification"], data={"labels": ["vip"]}, anchor=(1, at, 6))])
-lists = [table_list(bytes.fromhex(b["payload_hex"])) for v in vectors[-5:-1] for b in v["expected"]["blocks"] if b["compression"] == TABLE]
+# Character pairs, compression = 2
+enc("P-22", "Character pairs: the event from P-07", MSG, [dict(type=CODE["event"], data=EX["event"], comp=PAIRS)])
+enc("P-23", "Character pairs: text with capital letters and other characters", "",
+    [dict(type=CODE["context"], data={"topic": "Meeting with Kováč & Syn in Žilina", "summary": SUMMARY}, comp=PAIRS)])
+enc("P-24", "Character pairs: 4, 5, 6 and 7 codes leave 0, 2, 4 and 6 free bits", "", [dict(type=TEST, fmt=RAW, payload=b"abcdefg"[:n], comp=PAIRS) for n in (4, 5, 6, 7)])
+# Type text: the payload is the text itself
+enc("P-25", "Type text with the fragment table", MSG, [dict(type=TEXT, fmt=RAW, data=SUMMARY, comp=TABLE)])
+enc("P-26", "Type text with character pairs, several languages", MSG, [dict(type=TEXT, fmt=RAW, data="Wir treffen uns am Montag. Ďalší hovor je v pondelok ráno. 会议 👍", comp=PAIRS)])
+assert DIRECT[0] == 0x20 and len(DIRECT) == 60 and all(pairs_dec(pairs_enc(bytes([i, j])), 2) == bytes([i, j]) for i in range(256) for j in range(256))
+
+lists = [table_list(bytes.fromhex(b["payload_hex"])) for v in vectors[-10:-6] for b in v["expected"]["blocks"] if b["compression"] == TABLE]
 assert {len(x) % 2 for x in lists} == {0, 1}   # both with and without the 4 bits at the end
 
 
@@ -109,7 +119,13 @@ longer = lists[0][:at] + [*fragments()[0][lists[0][at]]] + lists[0][at + 1:]   #
 add("D-04", "Fragment table: a longer list than necessary", MSG + block(p17, CODE["event"], fmt=CBOR, comp=TABLE, encoded=table_pack(longer))[0], "decode_only")
 assert vectors[-1]["expected"]["blocks"][0]["data"] == EX["event"]
 
-for c, n, _, _, e in TYPES: enc(f"R-{c:02d}", f"Type 0x{c:04X} {n}", MSG if n == "relations" else "", [dict(type=c, data=e)])
+add("D-05", "Character pairs: all 256 byte values, longer than without compression", block(bytes(range(256)), TEST, comp=PAIRS)[0], "decode_only")
+assert vectors[-1]["expected"]["blocks"][0]["payload_hex"] == bytes(range(256)).hex()
+
+add("D-06", "Type text written as a CBOR string", block(cbor_enc("Café"), TEXT, fmt=CBOR)[0], "decode_only")
+assert vectors[-1]["expected"]["blocks"][0]["data"] == "Café"
+
+for c, n, _, _, e in TYPES: enc(f"R-{c:02d}", f"Type 0x{c:04X} {n}", MSG if n == "relations" else "", [dict(type=c, data=e, fmt=RAW if n == "text" else CBOR)])
 
 ok = cbor_enc({"topic": "ok"})
 def neg(vid, title, string, code, **options):
@@ -136,7 +152,8 @@ neg("N-11", "A number longer than 4 bytes", wrap(seal(data3 + b"\x82\x80\x80\x80
 neg("N-12", "A type below 63 written in the long form", wrap(seal(b"\x00\x3f\x00\x3e\x02\xab\xcd")), "bad_header")
 neg("N-13", "The symbols end inside anchor_hash", wrap(b"\x14\x02\x00\x01\xab\xcd"), "truncated")
 neg("N-14", "payload_format = 3", mk(fmt=3), "unsupported_format")
-neg("N-15", "compression = 2", mk(comp=2, encoded=b"\xab\xcd"), "unsupported_compression")
+RESERVED = pairs_pack([60, 0x20])      # a space written with a shift
+neg("N-15", "Character pairs: a start that is kept for other methods", mk(comp=PAIRS, encoded=RESERVED + b"\xab\xcd"), "unsupported_compression")
 neg("N-16", "The data is over the limit (16 bytes in this vector)", mk(bytes(17)), "too_large", limit=16)
 neg("N-17", "The length in the header is less than the data", wrap(seal(data3 + b"\x01\xab\xcd\xef")), "bad_length")
 neg("N-18", "Non-zero padding bits", mk(b"\xab").replace(mk(b"\xab")[-2], chr(ord(mk(b"\xab")[-2]) | 1)), "bad_padding")
@@ -176,6 +193,13 @@ odd = bytearray(table_pack(two_entries + [0x2E])); odd[-1] |= 1
 negt("N-42", "the last 4 bits are not zero", bytes(odd), "bad_compression")
 negt("N-43", "the decompressed data is over the limit (10 bytes in this vector)", table_pack(two_entries), "too_large", limit=10)
 neg("N-44", "Two blocks without message_id: each is a message of its own (a quote)", mk(ok, 1, fmt=CBOR) + mk(ok, 1, fmt=CBOR)[1:], "mixed_message_id")
+negp = lambda vid, title, encoded, code, **o: neg(vid, "Character pairs: " + title, mk(b"", TEST, comp=PAIRS, encoded=encoded), code, **o)
+negp("N-45", "the free bits at the end are not ones", pairs_enc(b"abcde")[:-1] + bytes([pairs_enc(b"abcde")[-1] & 0xFE]), "bad_compression")
+negp("N-46", "a shift without the next code", pairs_pack(pairs_codes(b"abc") + [61]), "bad_compression")
+negp("N-47", "a character of the row is written with a shift", pairs_pack(pairs_codes(b"ab") + [61, 0x61 & 63]), "bad_compression")
+negp("N-48", "extra byte at the end", pairs_enc(b"abcd") + b"\xff", "bad_compression")
+negp("N-49", "the decompressed data is over the limit (10 bytes in this vector)", pairs_enc(b"the meeting"), "too_large", limit=10)
+neg("N-50", "Type text: invalid UTF-8", mk("Café".encode()[:-1], TEXT), "bad_payload")
 
 # ---------- B8: Braille ----------
 b8 = lambda p=b"\xab\xcd", ty=TEST, **k: block(p, ty, n=B8, **k)[0]
@@ -211,7 +235,8 @@ neg8("B-18", "More blocks than the limit (1 in this vector)", "T" + good8 + b8(s
 at = dots.index("·")
 neg8("B-19", "U+2800 instead of “·”: not in the alphabet, the block is cut", "T" + dots.replace("·", "\u2800", 1), ["truncated"], "T\u2800" + dots[at + 1:])
 neg8("B-20", "Fragment table in a Braille block", "T" + b8(p17, CODE["event"], fmt=CBOR, comp=TABLE) + "Z", ["ok"], "TZ")
-neg8("B-21", "“·” and Braille text after a block with an unknown compression stay in the text", "T" + b8(comp=2, encoded=b"\xab\xcd") + "·\u2803Z", ["unsupported_compression"], "T·\u2803Z")
+neg8("B-21", "“·” and Braille text after a block with an unknown compression stay in the text", "T" + b8(comp=PAIRS, encoded=RESERVED) + "·\u2803Z", ["unsupported_compression"], "T·\u2803Z")
+neg8("B-22", "Character pairs in a Braille block", "T" + b8(p17, CODE["event"], fmt=CBOR, comp=PAIRS) + "Z", ["ok"], "TZ")
 assert not any("\u2800" in v["string"] for v in vectors if v["id"] != "B-19")
 
 prim = []
@@ -234,7 +259,7 @@ for L in (0, 1, 2, 3, 7, 8, 15, 16, 127, 128, 255, 256, 1024, 16383, 16384, 1048
     matrix.append(row)
 
 for h in ("", "41", "abcdef", "000000", "ffffff"): prim.append(dict(alphabet="B8", bytes_hex=h, code_points=[f"U+{ord(c):04X}" for c in pack(bytes.fromhex(h), B8)]))
-doc = dict(spec="ATME-1.0", date="2026-12-29", decoder_limit_bytes=MAX_PAYLOAD, decoder_max_blocks=MAX_BLOCKS,
+doc = dict(spec="ATME-1.0", date="2026-12-30", decoder_limit_bytes=MAX_PAYLOAD, decoder_max_blocks=MAX_BLOCKS,
            note="PUA and invisible characters are written as \\uXXXX. position, stray_service and anchor are counted in code points of the base text.",
            crc32=crcs, packing=prim, vectors=vectors,
            length_matrix=dict(rule="payload[i] = (i*31+7) mod 256; metadata_type 0xFFFF, raw, compression 0, flags 0, anchor 0, a single block", rows=matrix))

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { decode } from '../src/index.ts';
 import { compress } from '../src/fragments.ts';
+import { pack } from '../src/pairs.ts';
 import { a12, a12Symbols, b8, b8Symbols, header, random, seal, vectorsFile } from './util.ts';
 
 const ERRORS = new Set(['too_many_blocks', 'unsupported_alphabet', 'truncated', 'bad_symbol', 'unsupported_version', 'bad_header', 'bad_length',
@@ -68,10 +69,21 @@ test('20 000 damaged lists of the fragment table with a correct CRC', () => {
   assert.ok(seen.get('bad_compression')! > 1000 && seen.get('bad_payload')! > 1000, JSON.stringify([...seen]));
 });
 
+test('20 000 damaged character pairs with a correct CRC', () => {
+  const r = random(8), seen = new Map<string, number>();
+  const packed = payloads.map(pack);
+  for (let i = 0; i < 20_000; i++) {
+    const e = [...r.pick(packed)], at = r.next() < .3 ? e.length - 1 : r.int(e.length);
+    if (r.next() < .6) e[at] = r.int(256); else e.splice(at, r.int(3), r.int(256));
+    check((r.next() < .5 ? a12 : b8)(new Uint8Array(), { compression: 2, encoded: Uint8Array.from(e) }), seen);
+  }
+  assert.ok(seen.get('bad_compression')! > 1000 && seen.get('bad_payload')! > 1000 && seen.get('ok')! > 1000, JSON.stringify([...seen]));
+});
+
 test('20 000 damaged headers with a correct CRC', () => {
   const r = random(11), seen = new Map<string, number>();
   for (let i = 0; i < 20_000; i++) {
-    const h = [...header(r.pick([2, 127, 128]), { type: r.pick([1, 62, 63, 0x8001]), format: 0, flags: r.int(4), anchor: [r.int(4), r.pick([0, 127, 20000]), r.int(300)],
+    const h = [...header(r.pick([2, 127, 128]), { type: r.pick([1, 11, 62, 63, 0x8001]), format: 0, flags: r.int(4), anchor: [r.int(4), r.pick([0, 127, 20000]), r.int(300)],
       ...(r.next() < .5 ? { sequenceNo: r.pick([0, 1, 130]) } : {}) })];
     const at = r.int(h.length);
     if (r.next() < .6) h[at] = r.int(256); else h.splice(at, r.int(3), r.int(256));

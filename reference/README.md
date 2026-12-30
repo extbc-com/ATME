@@ -44,6 +44,6 @@ The first three commands compare the result with the files in `../docs` and do n
 3. For the registry, run `python registry.py --write`; for the font, `python mkfont.py --write`.
 4. Repeat the check and update the specification.
 
-The fragment table must not change either: old messages could not be read. A table for another language needs its own value of `compression`.
+The fragment table must not change either: old messages could not be read. All four values of `compression` are taken. A new method, such as a table for another language, takes one of the starts that `compression = 2` keeps for this (specification, 8.3).
 
 Published vectors must not change. The exception is another version of zlib: it may compress the same data differently, and then `gen_vectors.py` reports differences in D-01, N-23 and N-36 (specification, 8.3).

@@ -1,6 +1,6 @@
 {
  "spec": "ATME-1.0",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "decoder_limit_bytes": 1048576,
  "decoder_max_blocks": 64,
  "note": "PUA and invisible characters are written as \\uXXXX. position, stray_service and anchor are counted in code points of the base text.",
@@ -1727,6 +1727,410 @@
    }
   },
   {
+   "id": "P-22",
+   "title": "Character pairs: the event from P-07",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "data": {
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "tz": "Europe/Bratislava",
+       "participants": [
+        {
+         "kind": "customer",
+         "ns": "crm",
+         "id": "C-1042"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "06095cfa48f5ef2f45db3c3198ff42ce2d6ad2d8b78a5b2abe5a2e9a6d6abe89b4d62cf5e7c65241258d45235343d51155a41069040b41169042dc62cf5aa4ab18afd74f81fa38ea967f433514144a3bf4924cee96caaf969936d35c2e9b3fdec311f8"
+   ],
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue260\ueb5c\uf1a4\ueaf5\uf0f2\uf145\uefb3\uee31\ueb8f\uf142\ueee2\uef6a\uef2d\ueab7\ueaa5\ued2a\uede5\uec2e\ueba6\uef6a\uede8\uebb4\uef62\ueef5\uf07c\ue852\ue612\ue78d\ue652\ue553\ue63d\ue711\ue75a\ue610\ue890\ue60b\ue611\ue890\ue62d\uee62\ueef5\ueca4\uecb1\ueaaf\uef74\uf181\uf1a3\ueaea\ueb67\uf143\ue551\ue614\ue6a3\uedf4\ueb24\ueeee\ueb6c\uecaf\ueb69\ueb36\uef35\uee2e\uebb3\uf1de\uee31\ue3f8\ue001",
+   "expected": {
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-23",
+   "title": "Character pairs: text with capital letters and other characters",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "data": {
+       "topic": "Meeting with Kováč & Syn in Žilina",
+       "summary": "The customer wants to extend the contract for two years, but asks for a lower price on support and a fixed response time. We promised to send an offer by Friday. The next call is on Monday morning, and the sales manager will join it."
+      }
+     }
+    ]
+   },
+   "frames_hex": [
+    "0601e501fa29b5c31aa4e45f4d9a6d6abe8038ab5a40f4bc37fc3fa1fc4f8d00603d4fabc0aaf03f17ef6ab6abe2a34daeba2cfae7fa7d529980936d35c2e9b30388afd74035c009b9d66be5035a66024c2fd738a4d409f0cc0d78c00ea68b3d0c023db5022d2cd009f0cc0880b70e26cc0c73aa4980c2f034db1c70cf5022be5022027ab99a50339b4c70bf4980d6aba6380f57980c73c2eab49a5035c00d26be5022bc0c279e6cc08fa03d1b3aa58ba380f54a6602f9b9d40922b6d02ad00c2f03d370be58ba02ec33beabe83008af940d69980d22b66d00ba2be2a26cc0e2ab6d02bc2abc0ab53b1c72d737"
+   ],
+   "string": "\ue000\ue011\ue260\ue3e5\ue21f\uec29\ued5c\ue51a\uec4e\ue65f\ue6d9\uec6d\ue8ab\uf080\ue58a\ued5a\ue60f\ue6bc\ue57f\uee3f\uec1f\uee4f\uead0\ue260\ue5d4\uf1ab\uee0a\uecf0\ue5f1\ue9ef\ue8ab\ue8ab\uf02a\ue54d\ueceb\uec2c\uf1ae\ue9fa\ue9d5\ue499\uea09\ue56d\ue55c\ue4e9\ued30\ue588\uecfd\ue940\ue55c\ue209\ued9d\ue86b\uf050\ue55a\ue860\ue44c\ue4fd\ue938\uec4d\ue609\uf10c\uee0d\ue98c\ue20e\uec68\ued3d\ue2c0\ue43d\ued50\ue42d\ue4cd\ue209\uf10c\uee08\uea0b\ue90e\ue46c\uee0c\ue93a\uec49\uea0c\ue4f0\ue54d\ued1c\ue90c\uf150\ue42b\uf050\ue420\ue47a\ued99\uec50\ue539\ued4c\ue90b\uf149\uea0d\ue8ab\uec63\uea0f\ue779\uea0c\ue93c\ue4ea\ued49\uec50\ue55c\ue20d\ue46b\uf050\ue42b\uee0c\ue479\uf06c\uee08\uf1a0\ue5d1\ued3a\uec58\ueda3\uea0f\ue74a\ue860\ue4f9\ued9d\ue609\ue42b\ue8d0\ue4ad\ue20c\ue4f0\ue5d3\ue90b\uf058\ueda0\ue4ec\ue53b\uf0ab\uf083\ue208\uecf9\ue60d\ue899\uea0d\ue42b\ue86d\ue20b\uec2b\uf02a\ue46c\uee0e\ue4ab\ue8d0\ue4bc\ue4ab\uee0a\ued53\ued1c\ue92d\ue937\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 1,
+      "payload_format": 1,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "a265746f70696378254d656574696e672077697468204b6f76c3a1c48d20262053796e20696e20c5bd696c696e616773756d6d61727978e954686520637573746f6d65722077616e747320746f20657874656e642074686520636f6e747261637420666f722074776f2079656172732c206275742061736b7320666f722061206c6f776572207072696365206f6e20737570706f727420616e64206120666978656420726573706f6e73652074696d652e2057652070726f6d6973656420746f2073656e6420616e206f66666572206279204672696461792e20546865206e6578742063616c6c206973206f6e204d6f6e646179206d6f726e696e672c20616e64207468652073616c6573206d616e616765722077696c6c206a6f696e2069742e",
+      "warnings": [],
+      "data": {
+       "topic": "Meeting with Kováč & Syn in Žilina",
+       "summary": "The customer wants to extend the contract for two years, but asks for a lower price on support and a fixed response time. We promised to send an offer by Friday. The next call is on Monday morning, and the sales manager will join it."
+      },
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-24",
+   "title": "Character pairs: 4, 5, 6 and 7 codes leave 0, 2, 4 and 6 free bits",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c",
+      "payload_hex": "61626364"
+     },
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c",
+      "payload_hex": "6162636465"
+     },
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 2,
+      "message_id": "0f1e2d3c",
+      "payload_hex": "616263646566"
+     },
+     {
+      "position": 0,
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 3,
+      "message_id": "0f1e2d3c",
+      "payload_hex": "61626364656667"
+     }
+    ]
+   },
+   "frames_hex": [
+    "02bfffff000f1e2d3c038a3925189baff7",
+    "02bfffff010f1e2d3c048a39259bcbfcee7f",
+    "02bfffff020f1e2d3c058a39259a7f996c9786",
+    "02bfffff030f1e2d3c068a39259a7a3fb71c2a85"
+   ],
+   "string": "\ue000\ue011\ue22b\uf1ff\uf1f0\ue20f\ue3e2\uef3c\ue238\uec39\ue451\uea9b\uecff\ue900\ue001\ue000\ue011\ue22b\uf1ff\uf1f0\ue30f\ue3e2\uef3c\ue248\uec39\ue459\uedcb\uf1ce\uf07f\ue001\ue000\ue011\ue22b\uf1ff\uf1f0\ue40f\ue3e2\uef3c\ue258\uec39\ue459\uec7f\ueb96\uee97\uea60\ue001\ue000\ue011\ue22b\uf1ff\uf1f0\ue50f\ue3e2\uef3c\ue268\uec39\ue459\uec7a\ue5fb\ue91c\ue4a8\ue700\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": "0f1e2d3c",
+      "payload_hex": "61626364",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     },
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 1,
+      "message_id": "0f1e2d3c",
+      "payload_hex": "6162636465",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     },
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 2,
+      "message_id": "0f1e2d3c",
+      "payload_hex": "616263646566",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     },
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 3,
+      "message_id": "0f1e2d3c",
+      "payload_hex": "61626364656667",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-25",
+   "title": "Type text with the fragment table",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 11,
+      "payload_format": 0,
+      "compression": 3,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "data": "The customer wants to extend the contract for two years, but asks for a lower price on support and a fixed response time. We promised to send an offer by Friday. The next call is on Monday morning, and the sales manager will join it."
+     }
+    ]
+   },
+   "frames_hex": [
+    "030b4bb7e33b8db3daf950647ec31d4218a594b99524807342354bedd69e62b7aa2104196eff5e8411b16af84472720b6252b31419db5f72bb511eab1765cf99370bd22597bc607291852ddc1527febe5841"
+   ],
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue230\ued4b\ued7e\ue53b\ueadb\ue5da\uf195\ue264\ue9ec\ue51d\ue621\ueaa5\ueb4b\ueb95\ue448\ue273\ue623\ue74b\uf0dd\ue89e\ue82b\ue9aa\ue410\ue619\ue8ef\uf15e\uea41\ue3b1\ue8af\uea44\ue927\ue40b\ue825\ue4b3\ue341\uebdb\ue7f7\ue4bb\ue711\uf0ab\ue376\ue7cf\ueb93\ue90b\uef22\ue797\uedc6\ue272\ueb18\ue72d\uefc1\ue727\uf1eb\uf058\ue610\ue001",
+   "expected": {
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 11,
+      "payload_format": 0,
+      "compression": 3,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "54686520637573746f6d65722077616e747320746f20657874656e642074686520636f6e747261637420666f722074776f2079656172732c206275742061736b7320666f722061206c6f776572207072696365206f6e20737570706f727420616e64206120666978656420726573706f6e73652074696d652e2057652070726f6d6973656420746f2073656e6420616e206f66666572206279204672696461792e20546865206e6578742063616c6c206973206f6e204d6f6e646179206d6f726e696e672c20616e64207468652073616c6573206d616e616765722077696c6c206a6f696e2069742e",
+      "warnings": [],
+      "data": "The customer wants to extend the contract for two years, but asks for a lower price on support and a fixed response time. We promised to send an offer by Friday. The next call is on Monday morning, and the sales manager will join it.",
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "P-26",
+   "title": "Type text with character pairs, several languages",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
+    "blocks": [
+     {
+      "position": 33,
+      "metadata_type": 11,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "data": "Wir treffen uns am Montag. Ďalší hovor je v pondelok ráno. 会议 👍"
+     }
+    ]
+   },
+   "frames_hex": [
+    "020b47f57ab3035ce69e79af036bf4022b80f4dc2fd62a0e03f13e3a2b7f17e87f0feb40a70df0cc0ae6037031c2f966b70b00cff0fe86fc0e03f93ef3e6bfa3ebbeb80ff0f9ff91f8df54fae80c"
+   ],
+   "string": "Tomorrow we meet Acme Ltd at 3 PM\ue000\ue011\ue220\ued47\uf157\uecb3\ue235\ueee6\uebe7\uebaf\ue236\uedf4\ue222\ued80\uf14d\uee2f\uef62\uec0e\ue23f\ue33e\ue5a2\ued7f\ue37e\uea7f\ue2fe\ued40\uec70\ueff0\ueec0\uece6\ue237\ue231\uee2f\ueb66\ued70\ued00\ueeff\ue2fe\uea6f\uee0e\ue23f\ueb3e\uf13e\ue8bf\uec3e\uedbe\ued80\uf1f0\uf19f\uf191\uf18d\uf154\uf1ae\uea0c\ue001",
+   "expected": {
+    "base_text": "Tomorrow we meet Acme Ltd at 3 PM",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 11,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "576972207472656666656e20756e7320616d204d6f6e7461672e20c48e616cc5a1c3ad20686f766f72206a65207620706f6e64656c6f6b2072c3a16e6f2e20e4bc9ae8aeae20f09f918d",
+      "warnings": [],
+      "data": "Wir treffen uns am Montag. Ďalší hovor je v pondelok ráno. 会议 👍",
+      "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
    "id": "D-01",
    "title": "zlib compression (decoding only)",
    "mode": "decode_only",
@@ -1956,6 +2360,67 @@
        ]
       },
       "position": 33
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "D-05",
+   "title": "Character pairs: all 256 byte values, longer than without compression",
+   "mode": "decode_only",
+   "string": "\ue000\ue011\ue223\uf1ff\uf1fd\ue502\uf100\uf101\uf102\uf103\uf104\uf105\uf106\uf107\uf108\uf109\uf10a\uf10b\uf10c\uf10d\uf10e\uf10f\uf110\uf111\uf112\uf113\uf114\uf115\uf116\uf117\uf118\uf119\uf11a\uf11b\uf11c\uf11d\uf11e\uf11f\ue201\ue283\ue305\ue387\ue409\ue48b\ue50d\ue58f\ue611\ue693\ue715\ue797\ue819\ue89b\ue91d\ue99f\uea3d\ue27d\ue2bd\ue2fd\ue33d\ue37d\ue3bd\ue3fd\ue43d\ue47d\ue4bd\ue4fd\ue53d\ue57d\ue5bd\ue5fd\ue63d\ue67d\ue6bd\ue6fd\ue73d\ue77d\ue7bd\ue7fd\ue83d\ue87d\ue8bd\ue8fd\ue93d\ue97d\ue9a1\uf160\ueaa3\ueb25\ueba7\uec29\uecab\ued2d\uedaf\uee31\ueeb3\uef35\uefb7\uf039\uf0bb\uf17b\uf17c\uf17d\uf17e\uf17f\uf180\uf181\uf182\uf183\uf184\uf185\uf186\uf187\uf188\uf189\uf18a\uf18b\uf18c\uf18d\uf18e\uf18f\uf190\uf191\uf192\uf193\uf194\uf195\uf196\uf197\uf198\uf199\uf19a\uf19b\uf19c\uf19d\uf19e\uf19f\uf1a0\uf1a1\uf1a2\uf1a3\uf1a4\uf1a5\uf1a6\uf1a7\uf1a8\uf1a9\uf1aa\uf1ab\uf1ac\uf1ad\uf1ae\uf1af\uf1b0\uf1b1\uf1b2\uf1b3\uf1b4\uf1b5\uf1b6\uf1b7\uf1b8\uf1b9\uf1ba\uf1bb\uf1bc\uf1bd\uf1be\uf1bf\uf1c0\uf1c1\uf1c2\uf1c3\uf1c4\uf1c5\uf1c6\uf1c7\uf1c8\uf1c9\uf1ca\uf1cb\uf1cc\uf1cd\uf1ce\uf1cf\uf1d0\uf1d1\uf1d2\uf1d3\uf1d4\uf1d5\uf1d6\uf1d7\uf1d8\uf1d9\uf1da\uf1db\uf1dc\uf1dd\uf1de\uf1df\uf1e0\uf1e1\uf1e2\uf1e3\uf1e4\uf1e5\uf1e6\uf1e7\uf1e8\uf1e9\uf1ea\uf1eb\uf1ec\uf1ed\uf1ee\uf1ef\uf1f0\uf1f1\uf1f2\uf1f3\uf1f4\uf1f5\uf1f6\uf1f7\uf1f8\uf1f9\uf1fa\uf1fb\uf1fc\uf1fd\uf1fe\uf1ff\ue638\ue5d0\uf080\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 65535,
+      "payload_format": 0,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "warnings": [
+       "unknown_type"
+      ],
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
+   "id": "D-06",
+   "title": "Type text written as a CBOR string",
+   "mode": "decode_only",
+   "string": "\ue000\ue011\ue240\ued06\ue854\ue561\ue86c\ue5a9\ue622\uea68\ueab0\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 11,
+      "payload_format": 1,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "65436166c3a9",
+      "warnings": [],
+      "data": "Café",
+      "position": 0
      }
     ],
     "stray_service": []
@@ -2722,6 +3187,60 @@
    }
   },
   {
+   "id": "R-11",
+   "title": "Type 0x000B text",
+   "mode": "encode_decode",
+   "input": {
+    "alphabet": "A12",
+    "base_text": "",
+    "blocks": [
+     {
+      "position": 0,
+      "metadata_type": 11,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "data": "Call back on Monday."
+     }
+    ]
+   },
+   "frames_hex": [
+    "000b1443616c6c206261636b206f6e204d6f6e6461792e787bd94b"
+   ],
+   "string": "\ue000\ue011\ue200\ued14\ue636\ue36c\ue8c2\ue262\ue816\ue56b\ue406\uf16e\ue404\uef6f\ue8e6\ue661\ue992\uf078\ue9bd\ueb4b\ue001",
+   "expected": {
+    "base_text": "",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 11,
+      "payload_format": 0,
+      "compression": 0,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "43616c6c206261636b206f6e204d6f6e6461792e",
+      "warnings": [],
+      "data": "Call back on Monday.",
+      "position": 0
+     }
+    ],
+    "stray_service": []
+   }
+  },
+  {
    "id": "N-01",
    "title": "No END",
    "mode": "decode_only",
@@ -2985,9 +3504,9 @@
   },
   {
    "id": "N-15",
-   "title": "compression = 2",
+   "title": "Character pairs: a start that is kept for other methods",
    "mode": "decode_only",
-   "string": "T\ue000\ue011\ue223\uf1ff\uf1f0\ue4ab\ueed4\ue21c\ued51\ue500\ue001",
+   "string": "T\ue000\ue011\ue223\uf1ff\uf1f0\ue6f2\ue2fa\uedcd\ueb87\ue778\uf1b0\ue001",
    "expected": {
     "base_text": "T",
     "blocks": [
@@ -3790,6 +4309,123 @@
    "checks": "mixed_message_id"
   },
   {
+   "id": "N-45",
+   "title": "Character pairs: the free bits at the end are not ones",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue223\uf1ff\uf1f0\ue68a\ue592\ue79a\ue661\ue918\ue580\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_compression",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_compression"
+  },
+  {
+   "id": "N-46",
+   "title": "Character pairs: a shift without the next code",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue223\uf1ff\uf1f0\ue58a\ue593\uefff\ue979\ue3fc\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_compression",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_compression"
+  },
+  {
+   "id": "N-47",
+   "title": "Character pairs: a character of the row is written with a shift",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue223\uf1ff\uf1f0\ue58a\ue5f6\ue3cb\uf102\ueda5\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_compression",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_compression"
+  },
+  {
+   "id": "N-48",
+   "title": "Character pairs: extra byte at the end",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue223\uf1ff\uf1f0\ue68a\ue592\ue7ff\ue9bc\uf18d\uf0f0\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_compression",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_compression"
+  },
+  {
+   "id": "N-49",
+   "title": "Character pairs: the decompressed data is over the limit (10 bytes in this vector)",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue223\uf1ff\uf1f0\uebd6\ueb98\ue2ba\ue89b\ue7aa\uf1a3\uf196\ue4a5\ue8d5\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "too_large",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "options": {
+    "limit_bytes": 10
+   },
+   "checks": "too_large"
+  },
+  {
+   "id": "N-50",
+   "title": "Type text: invalid UTF-8",
+   "mode": "decode_only",
+   "string": "T\ue000\ue011\ue200\ued04\ue636\ue366\uee3f\ue555\uea09\ue400\ue001",
+   "expected": {
+    "base_text": "T",
+    "blocks": [
+     {
+      "status": "error",
+      "error": "bad_payload",
+      "flags": 0,
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "bad_payload"
+  },
+  {
    "id": "B-01",
    "title": "Event P-07 in Braille signs",
    "mode": "encode_decode",
@@ -4543,7 +5179,7 @@
    "id": "B-21",
    "title": "“·” and Braille text after a block with an unknown compression stay in the text",
    "mode": "decode_only",
-   "string": "T⡁⡔⡍⡅⠂⠿⣿⣿⠂⢫⣍⡀⠜⢵⠓·⠃Z",
+   "string": "T⡁⡔⡍⡅⠂⠿⣿⣿⠂⣲⠏⡞⠏⣰⢒·⠃Z",
    "expected": {
     "base_text": "T·⠃Z",
     "blocks": [
@@ -4557,6 +5193,48 @@
     "stray_service": []
    },
    "checks": "unsupported_compression"
+  },
+  {
+   "id": "B-22",
+   "title": "Character pairs in a Braille block",
+   "mode": "decode_only",
+   "string": "T⡁⡔⡍⡅⠆⠉⡜⣺⡈⣵⣯⠯⡅⣛⠼⠱⢘⣿⡂⣎⠭⡪⣒⣘⢷⢊⡛⠪⢾⡚⠮⢚⡭⡪⢾⢉⢴⣖⠬⣵⣧⣆⡒⡁⠥⢍⡅⠣⡓⡃⣕⠑⡕⢤⠐⡩⠄⠋⡁⠖⢐⡂⣜⡢⣏⡚⢤⢫⠘⢯⣗⡏⢁⣺⠸⣪⢖⡿⡃⠵⠔⠔⡊⠻⣴⢒⡌⣮⢖⣊⢯⢖⢙⠶⣓⡜⠮⢛⠿⣞⣃⠑⣸Z",
+   "expected": {
+    "base_text": "TZ",
+    "blocks": [
+     {
+      "status": "ok",
+      "metadata_type": 9,
+      "payload_format": 1,
+      "compression": 2,
+      "flags": 0,
+      "anchor": {
+       "type": 0,
+       "start": 0,
+       "length": 0
+      },
+      "sequence_no": 0,
+      "message_id": null,
+      "payload_hex": "a462747a714575726f70652f4272617469736c617661646b696e64676d656574696e676573746172747819323032362d31322d33305431353a30303a30302b30313a30306c7061727469636970616e747381a362696466432d31303432626e736363726d646b696e6468637573746f6d6572",
+      "warnings": [],
+      "data": {
+       "tz": "Europe/Bratislava",
+       "kind": "meeting",
+       "start": "2026-12-30T15:00:00+01:00",
+       "participants": [
+        {
+         "id": "C-1042",
+         "ns": "crm",
+         "kind": "customer"
+        }
+       ]
+      },
+      "position": 1
+     }
+    ],
+    "stray_service": []
+   },
+   "checks": "ok"
   }
  ],
  "length_matrix": {

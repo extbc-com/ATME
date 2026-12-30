@@ -1,13 +1,15 @@
-import { encodeCbor, hasLoneSurrogate } from './cbor.ts';
+import { encodeCbor, encodeUtf8, hasLoneSurrogate } from './cbor.ts';
 import { compress } from './fragments.ts';
 import { MAX_PAYLOAD_LENGTH, KNOWN_FLAGS, writeFrame } from './frame.ts';
-import { isBaseType, typeCode, validateMetadata } from './registry.ts';
+import { pack } from './pairs.ts';
+import { isBaseType, isTextType, typeCode, validateMetadata } from './registry.ts';
 import { END, SELECTOR_A12, START, packA12 } from './symbols.ts';
 import { anchorHash, anchorText, codePointLength, escapeText, sliceCodePoints } from './text.ts';
 import { ANCHOR, AtmeError, COMPRESSION, FORMAT, type BlockInput, type EncodeOptions, type JsonValue } from './types.ts';
 
 const OPENING = String.fromCharCode(START, SELECTOR_A12);
 const CLOSING = String.fromCharCode(END);
+const METHODS = new Map([['pairs', pack], ['table', compress]]);
 
 /**
  * Adds A12 blocks to a text. If there are several, they get one message_id and numbers in the order of their places in the string (3.8).
@@ -15,6 +17,7 @@ const CLOSING = String.fromCharCode(END);
  */
 export function encode(baseText: string, blocks: readonly BlockInput[], options: EncodeOptions = {}): string {
   if (hasLoneSurrogate(baseText)) throw new AtmeError('invalid_text', 'a lone surrogate');
+  if (options.compress !== undefined && !METHODS.has(options.compress)) throw invalid(`compress ${options.compress}`);
   const messageId = blocks.length > 1 ? parseMessageId(options.messageId ?? randomMessageId()) : null;
   const textLength = codePointLength(baseText);
 
@@ -42,19 +45,22 @@ function encodeBlock(baseText: string, block: BlockInput, sequenceNo: number, me
   const fragment = Number.isInteger(anchor.start) && Number.isInteger(anchor.length) && anchor.start >= 0 ? anchorText(baseText, anchor) : null;
   if (fragment === null) throw new AtmeError('invalid_anchor', JSON.stringify(anchor));
 
-  const payload = block.payload ?? encodeCbor(checkData(metadataType, block.data!));
+  const payload = block.payload ?? encodeData(metadataType, checkData(metadataType, block.data!));
   if (block.payload && isBaseType(metadataType)) throw invalid(`raw payload is not allowed for ${typeCode(metadataType)}`);
   if (payload.length > MAX_PAYLOAD_LENGTH) throw new AtmeError('too_large', `${payload.length} bytes`);
 
-  const payloadFormat = block.payload ? FORMAT.raw : FORMAT.cbor;
-  const short = options.compress ? compress(payload) : payload, useTable = short.length < payload.length;
+  const payloadFormat = block.payload || isTextType(metadataType) ? FORMAT.raw : FORMAT.cbor;
+  const short = options.compress && METHODS.get(options.compress)!(payload), useShort = short !== undefined && short.length < payload.length;
   const withHash = anchor.type === ANCHOR.range || anchor.type === ANCHOR.paragraphs;
   const fields = {
-    flags, metadataType, payloadFormat, compression: useTable ? COMPRESSION.table : COMPRESSION.none,
+    flags, metadataType, payloadFormat, compression: useShort ? COMPRESSION[options.compress!] : COMPRESSION.none,
     anchor, anchorHash: withHash ? anchorHash(fragment) : null, sequenceNo, messageId,
   };
-  return OPENING + packA12(writeFrame(fields, useTable ? short : payload)) + CLOSING;
+  return OPENING + packA12(writeFrame(fields, useShort ? short : payload)) + CLOSING;
 }
+
+/** The schema of a text type guarantees that the data is a string. */
+const encodeData = (metadataType: number, data: JsonValue) => isTextType(metadataType) ? encodeUtf8(data as string) : encodeCbor(data);
 
 function checkData(metadataType: number, data: JsonValue): JsonValue {
   const isMap = typeof data === 'object' && data !== null && !Array.isArray(data);

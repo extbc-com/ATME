@@ -17,6 +17,7 @@ POOL = [0xE000, 0xE001, 0xE002, 0xE010, 0xE011, 0xE012, 0xE013, 0xE05A, 0xE141, 
 strings = [v["string"] for v in V["vectors"] if len(v["string"]) < 700]
 strings += [s for s in strings if "\u2841" in s] * 3
 data = [b["data"] for v in V["vectors"] for b in v["expected"]["blocks"] if b.get("payload_format") == CBOR]
+plain = ["Call back on Monday.", "Ďalší hovor je v pondelok ráno.", "会议 👍 naïve"]
 text_only = [{"topic": "Café", "labels": ["a", "b"], "on": True, "none": None}]   # no numbers: parsers differ in how they show 1.0
 
 
@@ -45,18 +46,19 @@ def damage(b):
 
 
 def damaged_payload():
-    """A payload that is wrong but has a correct checksum: tests CBOR, JSON, zlib and the fragment table themselves."""
+    """A payload that is wrong but has a correct checksum: tests CBOR, JSON and the kinds of compression themselves."""
     k = r.random(); n = r.choice((8, 12, 15, B8))
     if k < .5: return "T" + block(damage(cbor_enc(r.choice(data))), 1, n=n, fmt=CBOR)[0]
+    if k < .55: return "T" + block(damage(r.choice(plain).encode()), TEXT, n=n, fmt=RAW)[0]
     if k < .75: return "T" + block(damage(json_enc(r.choice(text_only))), 1, n=n, fmt=JSON)[0]
     p = cbor_enc(r.choice(data))
-    if k < .875: return "T" + block(p, 1, n=n, fmt=CBOR, comp=ZLIB, encoded=damage(zlib.compress(p)))[0]
-    return "T" + block(p, 1, n=n, fmt=CBOR, comp=TABLE, encoded=damage(table_enc(p)))[0]
+    comp = r.choice((ZLIB, PAIRS, PAIRS, TABLE))
+    return "T" + block(p, 1, n=n, fmt=CBOR, comp=comp, encoded=damage(compressed(p, comp)))[0]
 
 
 def damaged_header():
     """A wrong or unusual header with a correct checksum: tests the reading of the fields themselves."""
-    h = header(r.choice((1, 9, 62, 63, 0x8001)), r.choice((2, 127, 128)), fmt=RAW, comp=r.choice((0, 0, 0, 2, 3)), flags=r.randrange(4),
+    h = header(r.choice((1, 9, 11, 62, 63, 0x8001)), r.choice((2, 127, 128)), fmt=RAW, comp=r.choice((0, 0, 0, 2, 3)), flags=r.randrange(4),
                anchor=(r.randrange(4), r.choice((0, 3, 127, 128, 20000)), r.choice((0, 1, 200))), check=r.randbytes(4), seq=r.choice((0, 1, 130)), mid=r.choice((None, r.randbytes(4))))
     size = h[-1] if h[-1] < 128 and h[-2:] != b"\x80\x01" else 128
     if r.random() < .8: h = damage(h)
@@ -64,20 +66,20 @@ def damaged_header():
     return "Text " + symbols(seal(h + r.randbytes(size)), r.choice((8, 12, 15, B8))) + "end"
 
 
-def table_block(i):
-    """Random fragments and bytes: both encoders must choose the same list."""
+def compressed_block(i, comp):
+    """Random fragments and bytes: both encoders must write the same bytes."""
     p = b""
-    while len(table_enc(p)) >= len(p):   # an encoder compresses only if the result is shorter
+    while len(compressed(p, comp)) >= len(p):   # an encoder compresses only if the result is shorter
         p = b"".join(r.choice(fragments()[0]) if r.random() < .9 else r.randbytes(2) for _ in range(r.randint(3, 40)))
-    s, f = block(p, 0xFFFF, comp=TABLE)
-    b = dict(position=0, metadata_type=0xFFFF, payload_format=RAW, compression=TABLE, flags=0, anchor=dict(type=0, start=0, length=0),
+    s, f = block(p, 0xFFFF, comp=comp)
+    b = dict(position=0, metadata_type=0xFFFF, payload_format=RAW, compression=comp, flags=0, anchor=dict(type=0, start=0, length=0),
              sequence_no=0, message_id=None, payload_hex=p.hex())
     return dict(id=f"F{i}", title="", mode="encode_decode", input=dict(alphabet="A12", base_text="", blocks=[b]), frames_hex=[f.hex()], string=s, expected=decode(s))
 
 
 out = []
 for i in range(count):
-    if i % 10 == 9: out.append(table_block(i)); continue
+    if i % 10 == 9: out.append(compressed_block(i, PAIRS if i % 20 == 9 else TABLE)); continue
     s = damaged_payload() if i % 3 == 2 else damaged_header() if i % 6 == 1 else damaged_string()
     out.append(dict(id=f"F{i}", title="", mode="decode_only", string=s, expected=decode(s)))
 V["vectors"] = out

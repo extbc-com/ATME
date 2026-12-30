@@ -1,6 +1,6 @@
 import { metadataTypes } from './registry.data.ts';
 import { checkSchema, type Schema } from './schema.ts';
-import type { JsonValue } from './types.ts';
+import { FORMAT, type JsonValue } from './types.ts';
 
 /** An entry of docs/atme1-registry.json. */
 export interface MetadataType {
@@ -11,6 +11,8 @@ export interface MetadataType {
   status: string;
   schema_id: string;
   description: string;
+  /** The format that the encoder writes: CBOR, or raw for a type whose payload is the text itself. */
+  payload_format: number;
   schema: Schema;
   example: JsonValue;
 }
@@ -21,6 +23,9 @@ const byValue = new Map(metadataTypes.map(t => [t.value, t]));
 const BUNDLE = 0x000A;
 
 export const isBaseType = (metadataType: number) => byValue.has(metadataType);
+
+/** The payload of such a type is the text itself, without CBOR (8.2). */
+export const isTextType = (metadataType: number) => byValue.get(metadataType)?.payload_format === FORMAT.raw;
 
 export const typeCode = (metadataType: number) => '0x' + metadataType.toString(16).toUpperCase().padStart(4, '0');
 

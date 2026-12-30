@@ -26,7 +26,7 @@ test('blocks are not compressed unless the application asks for it', () => {
 });
 
 test('compress: English text gets shorter and is restored', () => {
-  const plain = encode('', [{ metadataType: 1, data: { topic: TEXT } }]), short = encode('', [{ metadataType: 1, data: { topic: TEXT } }], { compress: true });
+  const plain = encode('', [{ metadataType: 1, data: { topic: TEXT } }]), short = encode('', [{ metadataType: 1, data: { topic: TEXT } }], { compress: 'table' });
   assert.ok(short.length < plain.length * .8, `${short.length} and ${plain.length}`);
   const b = only(short);
   assert.equal(b.compression, COMPRESSION.table);
@@ -37,7 +37,7 @@ test('compress: English text gets shorter and is restored', () => {
 test('compress: data that would not get shorter is written as it is', () => {
   const topic = '\u0417\u0430\u0432\u0442\u0440\u0430 \u6771\u4eac';
   for (const o of [{ metadataType: 1, data: { topic } }, { metadataType: 0xFFFF, payload: Uint8Array.of(1, 2, 3) }, { metadataType: 0xFFFF, payload: new Uint8Array() }]) {
-    assert.equal(only(encode('', [o], { compress: true })).compression, COMPRESSION.none);
+    assert.equal(only(encode('', [o], { compress: 'table' })).compression, COMPRESSION.none);
   }
 });
 

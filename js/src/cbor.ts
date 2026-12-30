@@ -3,8 +3,23 @@ import { AtmeError, type JsonValue } from './types.ts';
 
 const MAX_DEPTH = 16;
 const LONE_SURROGATE = /\p{Surrogate}/u;
+const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 
 export const hasLoneSurrogate = (s: string) => LONE_SURROGATE.test(s);
+
+export function encodeUtf8(s: string, path = 'data'): Uint8Array {
+  if (hasLoneSurrogate(s)) fail(path, 'a lone surrogate in the string');
+  return new TextEncoder().encode(s);
+}
+
+/** Throws bad_payload if the bytes are not valid UTF-8. */
+export function decodeUtf8(bytes: Uint8Array): string {
+  try {
+    return utf8.decode(bytes);
+  } catch {
+    throw new AtmeError('bad_payload');
+  }
+}
 
 /** Deterministic encoding (RFC 8949, 4.2.1). */
 export function encodeCbor(value: JsonValue): Uint8Array {
@@ -22,9 +37,8 @@ function encodeItem(v: unknown, depth: number, path: string): Uint8Array {
     return v >= 0 ? head(0, v) : head(1, -1 - v);
   }
   if (typeof v === 'string') {
-    if (hasLoneSurrogate(v)) fail(path, 'a lone surrogate in the string');
-    const utf8 = new TextEncoder().encode(v);
-    return concat([head(3, utf8.length), utf8]);
+    const bytes = encodeUtf8(v, path);
+    return concat([head(3, bytes.length), bytes]);
   }
   if (Array.isArray(v)) {
     const chunks = [head(4, v.length)];
@@ -72,7 +86,6 @@ function concat(chunks: Uint8Array[]): Uint8Array {
 
 /** Throws bad_payload for everything outside the subset. Accepts any order of keys and numbers that are not in the shortest form. */
 export function decodeCbor(bytes: Uint8Array): JsonValue {
-  const utf8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
   let at = 0;
   const bad = (): never => { throw new AtmeError('bad_payload'); };
 
@@ -97,12 +110,7 @@ export function decodeCbor(bytes: Uint8Array): JsonValue {
     }
     if (n > bytes.length - at) bad();         // every element takes at least one byte
     if (major === 3) {
-      at += n;
-      try {
-        return utf8.decode(bytes.subarray(at - n, at));
-      } catch {
-        return bad();
-      }
+      return decodeUtf8(bytes.subarray(at, at += n));
     }
     if (major === 4) return Array.from({ length: n }, () => item(depth + 1));
     if (major === 5) {

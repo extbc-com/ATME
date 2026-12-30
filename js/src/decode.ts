@@ -5,7 +5,7 @@ import {
   brailleByte, isBraille, isData, isInserted, isSelector, isService, unpackA12,
 } from './symbols.ts';
 import { anchorHash, anchorText } from './text.ts';
-import { AtmeError, FLAG_CRITICAL, FORMAT, type Block, type BlockErrorCode, type DecodeOptions, type DecodeResult, type DecodedBlock, type JsonValue } from './types.ts';
+import { AtmeError, FLAG_CRITICAL, type Block, type BlockErrorCode, type DecodeOptions, type DecodeResult, type DecodedBlock, type JsonValue } from './types.ts';
 
 const DEFAULT_MAX_PAYLOAD_LENGTH = 1 << 20;
 const DEFAULT_MAX_BLOCKS = 64;
@@ -181,5 +181,5 @@ export function unusableCriticalBlocks(result: DecodeResult): Block[] {
 
 function isUsable(b: Block): boolean {
   if (b.status === 'error' || b.warnings.includes('unknown_type')) return false;
-  return !isBaseType(b.metadataType) || b.payloadFormat === FORMAT.cbor && validateMetadata(b.metadataType, b.data).length === 0;
+  return !isBaseType(b.metadataType) || b.data !== undefined && validateMetadata(b.metadataType, b.data).length === 0;
 }

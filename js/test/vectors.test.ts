@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
-import { decode, encode, type Block, type BlockInput, type DecodeResult } from '../src/index.ts';
+import { decode, encode, type Block, type BlockInput, type DecodeResult, type EncodeOptions } from '../src/index.ts';
 import { packA12 } from '../src/symbols.ts';
 import { b8, vectorsFile } from './util.ts';
 
@@ -15,6 +15,8 @@ const UNSUPPORTED: Record<string, string> = {
   'D-01': 'unsupported_compression', 'N-23': 'unsupported_compression', 'N-36': 'unsupported_compression',
   'P-15': 'unsupported_alphabet', 'P-16': 'unsupported_alphabet',
 };
+
+const METHODS: Record<number, EncodeOptions['compress']> = { 2: 'pairs', 3: 'table' };
 
 /** Result with the field names used in the vectors. */
 function toSpec(r: DecodeResult) {
@@ -31,11 +33,11 @@ function toSpec(r: DecodeResult) {
 function fromSpec(b: any): BlockInput {
   return {
     metadataType: b.metadata_type, position: b.position, anchor: b.anchor, flags: b.flags,
-    ...(b.payload_format === 0 ? { payload: Buffer.from(b.payload_hex, 'hex') } : { data: b.data }),
+    ...('payload_hex' in b ? { payload: Buffer.from(b.payload_hex, 'hex') } : { data: b.data }),
   };
 }
 
-test('100 vectors are present', () => assert.equal(vectorsFile.vectors.length, 100));
+test('115 vectors are present', () => assert.equal(vectorsFile.vectors.length, 115));
 
 for (const v of vectorsFile.vectors) {
   test(`decode ${v.id}: ${v.title}`, () => {
@@ -50,7 +52,7 @@ for (const v of vectorsFile.vectors) {
   if (v.mode === 'encode_decode' && v.input.alphabet === 'A12' && !UNSUPPORTED[v.id]) {
     test(`encode ${v.id}`, () => {
       const got = encode(v.input.base_text, v.input.blocks.map(fromSpec), {
-        messageId: v.input.blocks[0].message_id ?? undefined, compress: v.input.blocks.some((b: any) => b.compression === 3),
+        messageId: v.input.blocks[0].message_id ?? undefined, compress: METHODS[Math.max(...v.input.blocks.map((b: any) => b.compression))],
       });
       assert.equal(got, v.string);
     });

@@ -3,8 +3,8 @@ export type JsonValue = null | boolean | number | string | JsonValue[] | { [key:
 /** payload_format values of the header. This library reads and writes raw and CBOR. */
 export const FORMAT = { raw: 0, cbor: 1, json: 2 } as const;
 
-/** compression values of the header. This library reads and writes none and table (8.3). */
-export const COMPRESSION = { none: 0, zlib: 1, table: 3 } as const;
+/** compression values of the header. This library reads and writes all except zlib (8.3). */
+export const COMPRESSION = { none: 0, zlib: 1, pairs: 2, table: 3 } as const;
 
 /** Bits of the flags field (4.2). */
 export const FLAG_CRITICAL = 1;
@@ -61,7 +61,7 @@ export interface DecodedBlock extends BlockPlace {
   messageId: string | null;
   /** The data after decompression. */
   payload: Uint8Array;
-  /** Present for CBOR. Untrusted input: the CRC does not protect from forgery. */
+  /** Present for CBOR and, as a string, for the type text. Untrusted input: the CRC does not protect from forgery. */
   data?: JsonValue;
   warnings: WarningCode[];
 }
@@ -93,7 +93,7 @@ export interface DecodeOptions {
 
 export interface BlockInput {
   metadataType: number;
-  /** Metadata, written as CBOR. Give either data or payload. */
+  /** Metadata, written as CBOR; a string for the type text. Give either data or payload. */
   data?: JsonValue;
   /** Raw bytes. Not allowed for the types of the base registry. */
   payload?: Uint8Array;
@@ -109,8 +109,8 @@ export interface EncodeOptions {
   /** 8 hex digits, written only if there are several blocks. Default: random. */
   messageId?: string;
   /**
-   * Compress with the table of English fragments every block that gets shorter. Default false:
-   * a decoder without this optional feature cannot read such blocks.
+   * Compress every block that gets shorter: 'table' with the table of English fragments, 'pairs' with character pairs,
+   * which need no table and save less. Default: no compression, because a decoder without this optional feature cannot read such blocks.
    */
-  compress?: boolean;
+  compress?: 'pairs' | 'table';
 }

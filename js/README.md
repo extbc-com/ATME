@@ -41,6 +41,15 @@ Without a bundler, load `dist/atme.global.js` with an ordinary `<script>` tag: t
 | `anchorText(text, anchor)` | The fragment the anchor points to, or `null` |
 | `codePointIndex(text, offset)` | Converts a JavaScript offset (UTF-16) to code points. Needed for `anchor` and `position` if the text has emoji |
 
+### Plain text
+
+```js
+const string = encode('Tomorrow we meet Acme Ltd at 3 PM', [{ metadataType: 11, data: 'Call back on Monday.' }]);
+console.log(decode(string).blocks[0].data);  // Call back on Monday.
+```
+
+Type 11, `text`, is for a note without fields. Its data is a string, and the block holds only the text itself, so it is the shortest way to add a text.
+
 ### Several blocks
 
 If a string has several blocks, `encode` gives them numbers and one `messageId`, 4 random bytes written as 8 hexadecimal digits. The decoder uses them to notice lost blocks and quotes from other messages. To set the value yourself, pass `{ messageId: '0f1e2d3c' }`. A single block has no such field: its `messageId` is `null`, and the same input always gives the same string.
@@ -48,10 +57,15 @@ If a string has several blocks, `encode` gives them numbers and one `messageId`,
 ### Shorter blocks
 
 ```js
-const string = encode(text, blocks, { compress: true });
+const string = encode(text, blocks, { compress: 'table' });
 ```
 
-With `compress`, every block that gets shorter is written with the table of English fragments (specification, 8.3). It helps most with English text: a block with 250 characters becomes about half as long. Data that would not get shorter is written as usual, so the option never makes a block longer. The decoder of this library always reads such blocks. Compression is optional in the format, and a decoder without it answers `unsupported_compression`, so the option is off by default.
+| `compress` | How it works | A block with 250 characters of English text |
+|---|---|---|
+| `'table'` | One A12 symbol stands for a fragment from the table of 4,096 English fragments | About half as long |
+| `'pairs'` | One A12 symbol stands for two characters. The codes follow from a rule, so a decoder needs no table | About 20% shorter |
+
+Both are described in the specification, 8.3. Data that would not get shorter, for example text in capital letters, is written as usual, so the option never makes a block longer. The decoder of this library always reads such blocks. Compression is optional in the format, and a decoder without it answers `unsupported_compression`, so the option is off by default.
 
 `source.start` and `source.end` of a block are its place in the original string, in UTF-16 units. An application can use them to collapse the block or hide it from a screen reader.
 
@@ -73,7 +87,7 @@ Optional features are not implemented, and the decoder answers them with an erro
 You need a Node.js version that runs TypeScript without a build.
 
 ```
-npm test                                  types, vectors, schemas, 150,000 damaged strings
+npm test                                  types, vectors, schemas, 170,000 damaged strings
 python ../reference/fuzz.py 20000 1       prepare strings for comparison with the reference
 npm run crosscheck                        compare the decoder and the encoder with the reference
 npm run registry                          update the built-in registry from docs/atme1-registry.json

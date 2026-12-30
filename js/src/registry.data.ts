@@ -9,6 +9,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.context/1",
   "description": "Context of the message: topic, role of the author, subject area.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.context/1",
@@ -133,6 +134,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.entity_reference/1",
   "description": "References to external objects: customer, product, document, person.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.entity_reference/1",
@@ -235,6 +237,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.structured_facts/1",
   "description": "Facts and attributes as name and value pairs.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.structured_facts/1",
@@ -381,6 +384,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.classification/1",
   "description": "Category, labels, priority, document class.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.classification/1",
@@ -522,6 +526,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.constraints/1",
   "description": "Limits on interpretation and preferences. Not commands.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.constraints/1",
@@ -648,6 +653,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.provenance/1",
   "description": "Origin of the data: source, system, author, time.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.provenance/1",
@@ -762,6 +768,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.relations/1",
   "description": "Relations between objects and fragments of the text.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.relations/1",
@@ -889,6 +896,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.task_context/1",
   "description": "Description of a task for further processing. Does not start any action.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.task_context/1",
@@ -1015,6 +1023,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.event/1",
   "description": "Event: meeting, call, deadline, reminder, travel.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.event/1",
@@ -1175,6 +1184,7 @@ export const metadataTypes: readonly MetadataType[] = [
   "status": "permanent",
   "schema_id": "org.atme.bundle/1",
   "description": "Several records of different types in one block with a shared anchor.",
+  "payload_format": 1,
   "schema": {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
    "title": "org.atme.bundle/1",
@@ -1307,5 +1317,21 @@ export const metadataTypes: readonly MetadataType[] = [
     }
    ]
   }
+ },
+ {
+  "code": "0x000B",
+  "value": 11,
+  "name": "text",
+  "status": "permanent",
+  "schema_id": "org.atme.text/1",
+  "description": "Plain text without fields. The payload is the text itself in UTF-8.",
+  "payload_format": 0,
+  "schema": {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+   "title": "org.atme.text/1",
+   "type": "string",
+   "minLength": 1
+  },
+  "example": "Call back on Monday."
  }
 ];

@@ -12,13 +12,14 @@ B8 = 28                       # Braille mode: byte 0 = U+00B7, bytes 1..255 = U+
 DOT = 0xB7                    # U+2800 (blank) is not used: messengers turn it into a space
 BRL = "".join(chr(0x2800 + x) for x in b"ATME")      # start of a Braille block, not a part of the frame
 RAW, CBOR, JSON = 0, 1, 2
-ZLIB, TABLE = 1, 3              # compression; 2 is not assigned
+ZLIB, PAIRS, TABLE = 1, 2, 3    # compression
 MAX_INT = 2**53 - 1
 MAX_PAYLOAD = 1 << 20          # default decoder limit; format maximum is 16 MiB
 MAX_BLOCKS = 64               # default limit of blocks per string
 MAX_NUMBER = (1 << 28) - 1    # numbers in the header take 1 to 4 bytes
 LONG_TYPE = 63                # types from 63 up are written in two more bytes
-KNOWN = set(range(1, 11))
+KNOWN = set(range(1, 12))
+TEXT = 0x000B                 # the payload is the text itself, raw
 crc = zlib.crc32
 
 
@@ -147,6 +148,53 @@ def table_dec(e, limit):
     return b"".join(entries[i] for i in numbers)
 
 
+# ---------- character pairs, compression = 2 ----------
+DIRECT = bytes(range(0x20, 0x41)) + b"_" + bytes(range(0x61, 0x7B))   # codes 0 to 59; 60 to 63 and the next code give any other byte
+
+
+def pairs_codes(b):
+    return [c for x in b for c in ([DIRECT.index(x)] if x in DIRECT else [60 + (x >> 6), x & 63])]
+
+
+def pairs_pack(codes):
+    full = codes + [63] * (-len(codes) % 4)     # the free bits are ones
+    return b"".join((a << 18 | b << 12 | c << 6 | d).to_bytes(3, "big") for a, b, c, d in zip(*[iter(full)] * 4))[:(len(codes) * 6 + 7) // 8]
+
+
+def pairs_enc(b):
+    return pairs_pack(pairs_codes(b))
+
+
+def pairs_read(e):
+    """All codes of 6 bits; the free bits at the end are completed with ones."""
+    full = e + b"\xff" * (-len(e) % 3)
+    return [(full[i] << 16 | full[i + 1] << 8 | full[i + 2]) >> s & 63 for i in range(0, len(full), 3) for s in (18, 12, 6, 0)]
+
+
+def pairs_reserved(e):
+    """A character of the row written with a shift at the very start: kept for other methods."""
+    a, b = pairs_read(e[:2])[:2] if len(e) > 1 else (0, 0)
+    return a >= 60 and ((a - 60) << 6 | b) in DIRECT
+
+
+def pairs_dec(e, limit):
+    codes = pairs_read(e); n = len(e) * 8 // 6; out = bytearray(); k = 0
+    bad = any(c != 63 for c in codes[n:])
+    while k < n:
+        c = codes[k]; k += 1
+        if c < 60: out.append(DIRECT[c]); continue
+        if k == n: bad |= c != 63 or len(e) % 3 != 0; break     # only 3 bytes can end with a free code
+        x = (c - 60) << 6 | codes[k]; k += 1
+        out.append(x); bad |= x in DIRECT
+    if len(out) > limit: raise AtmeError("too_large")
+    if bad: raise AtmeError("bad_compression")
+    return bytes(out)
+
+
+def compressed(b, comp):
+    return {0: lambda b: b, ZLIB: lambda b: zlib.compress(b, 9), PAIRS: pairs_enc, TABLE: table_enc}[comp](b)
+
+
 # ---------- symbols ----------
 def pack(data, n):
     if n == B8: return "".join(chr(0x2800 + x if x else DOT) for x in data)
@@ -197,7 +245,7 @@ def symbols(frame, n):
 
 def block(payload, mtype, *, n=12, comp=0, encoded=None, text=None, anchor=(0, 0, 0), **fields):
     """text: the base text, needed for the check of a fragment or paragraphs. Returns the string and the frame."""
-    if encoded is None: encoded = table_enc(payload) if comp == TABLE else zlib.compress(payload, 9) if comp else payload
+    if encoded is None: encoded = compressed(payload, comp)
     if text is not None and anchor[0] in (1, 2): fields["check"] = anchor_hash(fragment(text, anchor))
     frame = seal(header(mtype, len(encoded), comp=comp, anchor=anchor, **fields) + encoded)
     return symbols(frame, n), frame
@@ -315,9 +363,10 @@ def read_header(b):
 def read_payload(f, frame, limit):
     fmt, comp, enc = f["fmt"], f["comp"], frame[f["start"]:-4]
     if fmt > 2: raise AtmeError("unsupported_format")
-    if comp not in (0, ZLIB, TABLE): raise AtmeError("unsupported_compression")
+    if comp == PAIRS and pairs_reserved(enc): raise AtmeError("unsupported_compression")
     if len(enc) > limit: raise AtmeError("too_large")
     if comp == TABLE: payload = table_dec(enc, limit)
+    elif comp == PAIRS: payload = pairs_dec(enc, limit)
     elif comp == ZLIB:
         d = zlib.decompressobj()
         try: payload = d.decompress(enc, limit + 1)
@@ -328,10 +377,13 @@ def read_payload(f, frame, limit):
     data = None
     if fmt == CBOR: data = cbor_dec(payload)
     elif fmt == JSON: data = json_dec(payload)
+    elif f["mtype"] == TEXT:
+        try: data = payload.decode("utf-8")
+        except UnicodeDecodeError: raise AtmeError("bad_payload")
     r = dict(status="ok", metadata_type=f["mtype"], payload_format=fmt, compression=comp, flags=f["flags"],
              anchor=dict(type=f["atype"], start=f["astart"], length=f["alen"]), sequence_no=f["seq"], message_id=f["mid"],
              payload_hex=payload.hex(), warnings=[], check=f["check"])
-    if fmt: r["data"] = data
+    if fmt or f["mtype"] == TEXT: r["data"] = data
     return r
 
 

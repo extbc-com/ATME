@@ -77,18 +77,20 @@ TYPES = [
      {"items": [{"type": 9, "data": {"kind": "meeting", "start": "2026-12-30T15:00:00+01:00", "tz": "Europe/Bratislava",
                                      "participants": [CLIENT]}},
                 {"type": 4, "data": {"priority": "normal"}}, {"type": 6, "data": {"source": "user"}}]}),
+    (0x000B, "text", "Plain text without fields. The payload is the text itself in UTF-8.",
+     {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "org.atme.text/1", **T}, "Call back on Monday."),
 ]
 RANGES = [
-    ("0x0000", "Not assigned"), ("0x0001–0x000A", "Base registry of ATME-1.0"),
-    ("0x000B–0x00FF", "Reserved for the base registry"), ("0x0100–0x7FFF", "Registered extensions"),
+    ("0x0000", "Not assigned"), ("0x0001–0x000B", "Base registry of ATME-1.0"),
+    ("0x000C–0x00FF", "Reserved for the base registry"), ("0x0100–0x7FFF", "Registered extensions"),
     ("0x8000–0xFEFF", "Private types (vendor-specific)"), ("0xFF00–0xFFFF", "Experiments and tests; not for production data"),
 ]
 
 def registry():
-    return {"registry": "ATME metadata_type", "spec": "ATME-1.0", "date": "2026-12-29",
+    return {"registry": "ATME metadata_type", "spec": "ATME-1.0", "date": "2026-12-30",
             "ranges": [{"range": r.replace("–", "-"), "use": u} for r, u in RANGES],
             "types": [{"code": f"0x{c:04X}", "value": c, "name": n, "status": "permanent", "schema_id": f"org.atme.{n}/1",
-                       "description": d, "schema": s, "example": e} for c, n, d, s, e in TYPES]}
+                       "description": d, "payload_format": 0 if isinstance(e, str) else 1, "schema": s, "example": e} for c, n, d, s, e in TYPES]}
 
 if __name__ == "__main__":
     path = Path(__file__).resolve().parent.parent / "docs" / "atme1-registry.json"

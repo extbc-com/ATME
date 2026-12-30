@@ -1,7 +1,9 @@
 // The binary frame: a header of variable length, the payload and a checksum (4). It is the same in all alphabets.
 import { crc32 } from './checksum.ts';
-import { decodeCbor } from './cbor.ts';
+import { decodeCbor, decodeUtf8 } from './cbor.ts';
 import { decompress } from './fragments.ts';
+import { isReserved, unpack } from './pairs.ts';
+import { isTextType } from './registry.ts';
 import { ANCHOR, AtmeError, COMPRESSION, FLAG_CRITICAL, FLAG_SENSITIVE, FORMAT, type Anchor, type JsonValue } from './types.ts';
 
 /** Limit of the format (4.3). */
@@ -127,8 +129,10 @@ export function checkCrc(bytes: Uint8Array, { end }: Header): void {
 export function readPayload(bytes: Uint8Array, h: Header, maxPayloadLength: number): { payload: Uint8Array; data?: JsonValue } {
   const encoded = bytes.slice(h.payloadStart, h.end - CRC_LENGTH);
   if (h.payloadFormat !== FORMAT.raw && h.payloadFormat !== FORMAT.cbor) throw new AtmeError('unsupported_format');
-  if (h.compression !== COMPRESSION.none && h.compression !== COMPRESSION.table) throw new AtmeError('unsupported_compression');
+  if (h.compression === COMPRESSION.zlib || h.compression === COMPRESSION.pairs && isReserved(encoded)) throw new AtmeError('unsupported_compression');
   if (encoded.length > maxPayloadLength) throw new AtmeError('too_large');
-  const payload = h.compression === COMPRESSION.table ? decompress(encoded, maxPayloadLength) : encoded;
-  return h.payloadFormat === FORMAT.cbor ? { payload, data: decodeCbor(payload) } : { payload };
+  const payload = h.compression === COMPRESSION.table ? decompress(encoded, maxPayloadLength)
+    : h.compression === COMPRESSION.pairs ? unpack(encoded, maxPayloadLength) : encoded;
+  if (h.payloadFormat === FORMAT.cbor) return { payload, data: decodeCbor(payload) };
+  return isTextType(h.metadataType) ? { payload, data: decodeUtf8(payload) } : { payload };
 }
